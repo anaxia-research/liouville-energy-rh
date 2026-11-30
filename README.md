@@ -80,8 +80,8 @@ section 5 of [`corollaries/README.md`](corollaries/README.md).
 
 ### Number fields
 
-These theorems are the parts of the number-field sections of the paper (Part V) that do not
-need Hecke L-functions, class field theory or the Chebotarev density theorem. Mathlib has
+These theorems are the parts of Sections 42 and 43 of the paper (Part V, number fields) that
+do not need Hecke L-functions, class field theory or the Chebotarev density theorem. Mathlib has
 none of these, so the two inputs that use them enter as explicit hypotheses: Liu's
 half-plane (every Hecke L-function over every number field is zero-free on Re s > B♭) and
 the effective Chebotarev inequality of Frei, Sofos and Widmer (Theorem 43.7 of the paper).
@@ -96,7 +96,7 @@ the namespace `ReadableRH.NumberFields`, in
 | Exponents of Part V | `inv_δflat_lt_eight`, `inv_two_δflat_lt_four`, `subconvex_exponent`, `langTrotter_exponent`, `interp_exponent` | 7.99 < 1/δ♭ < 8 and 1/(2δ♭) < 4; the subconvexity exponent (2B♭ − 1)/4 lies in [0.187443, 1/4); (3 + B♭)/4 = 1 − δ♭/4 < 0.96873; the Phragmén–Lindelöf interpolation exponent is (σ_R − σ)/2. |
 | Lemma 43.8 (threshold) | `exists_threshold` | For 0 < δ ≤ 1 and C > 0 there is A ≥ e¹⁶ such that C T (log x)² ≤ x^δ whenever T ≥ e and x ≥ A T^{1/δ} (log T)^{2/δ}. |
 | Lemma 43.9 (ramified primes) | `card_mul_log_two_le` | A finite set of prime ideals of norm at least 2 has at most (1/log 2) Σ log N𝔭 elements. |
-| Theorem 43.10 (primes that do not split completely) | `nonsplit_count` | From the Chebotarev inequalities for K/K and for the class {1} of L/K, Lemma 43.9 and Minkowski's bound, at least x/(4 log x) prime ideals of norm at most x are unramified and not split completely, for every x past the threshold of Lemma 43.8. |
+| Theorem 43.10 (primes that do not split completely) | `nonsplit_count` | From the Chebotarev inequalities for K/K and for the class {1} of L/K, the bound for the ramified prime ideals that Lemma 43.9 gives and the bound for the degree (all three taken as hypotheses), at least x/(4 log x) prime ideals of norm at most x are unramified and not split completely, for every x past the threshold of Lemma 43.8. |
 | Corollary 43.13 (least prime ideal in a ray class) | `rayclass_count` | From the Chebotarev inequality for one class of the ray class field, at least x/(4h log x) prime ideals of norm at most x lie in the class, and more than √x + 2 log Q of them, for every x past the threshold. |
 | Corollary 43.6 (matrix counts) | `card_trace_le`, `card_GL2`, `trace_ratio_le` | A trace class of GL₂(𝔽_p) has at most p³ elements, \|GL₂(𝔽_p)\| = (p² − 1)(p² − p), and for p ≥ 3 the ratio is at most 2/p. |
 
@@ -116,7 +116,10 @@ the discriminant bounds of Odlyzko and Poitou. Mathlib has no Hecke or Artin L-f
 the theorem of Axiom Math, Brauer's induction theorem for Artin L-functions and the explicit
 formula of Weil and Poitou are not formalized. The finite steps of these arguments are
 checked in the namespace `ReadableRH.TotallyRealCM`, in
-[`ReadableRH/TotallyRealCM.lean`](ReadableRH/TotallyRealCM.lean).
+[`ReadableRH/TotallyRealCM.lean`](ReadableRH/TotallyRealCM.lean). Appendix R of the paper
+gives the calculations of Section 44 in full and proves (Proposition R.2) that this input
+reaches exactly the Artin L-functions on which complex conjugation acts as a scalar, so that
+the first field outside its reach is ℚ(∛2).
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
