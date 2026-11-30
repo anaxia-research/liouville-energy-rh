@@ -20,3 +20,6 @@ import ReadableRH
 #print axioms ReadableRH.least_mills_constant_of_gap
 #print axioms ReadableRH.millsConst_le
 #print axioms ReadableRH.floor_millsConst_pow
+#print axioms ReadableRH.fibre_sum_eq_zero
+#print axioms ReadableRH.coset_sum_eq_zero
+#print axioms ReadableRH.abelianization_of_eq_iff
