@@ -78,6 +78,15 @@ Zhang's Lemma 6.1, in which the exponent 1/2 appears (`balance_core`, `zhang_lem
 tail (`rate_pos`, `gamma_rate_pos`, `gamma_k_bounds`, `gamma_window`, `gamma_final`). See
 section 5 of [`corollaries/README.md`](corollaries/README.md).
 
+### Number fields
+
+This theorem takes no hypothesis. It is the algebraic step that separates the part of a
+Dedekind zeta function seen by Dirichlet characters from the part they cannot see.
+
+| Statement | Lean theorem | What is proved |
+|---|---|---|
+| Coset identity | `ReadableRH.coset_sum_eq_zero`, `ReadableRH.fibre_sum_eq_zero`, `ReadableRH.abelianization_of_eq_iff` | If a function f on a finite group G is orthogonal to every one-dimensional character of G, then f sums to 0 over every coset of the commutator subgroup [G, G]. More generally, a function orthogonal to every character of a finite abelian group A along a map G → A sums to 0 over every fibre. |
+
 ### Consequences of the zero-free half-plane
 
 Each theorem below takes the zero-free half-plane Re s > 1/2 for all Dirichlet
@@ -135,6 +144,7 @@ ReadableRH/
   QRH.lean              zero-free half-planes Re s > θ, θ ≥ 1/2
   Powers.lean           primes between consecutive powers, from the gap bound
   Mills.lean            the least Mills constant, from primes between cubes
+  CosetIdentity.lean    coset identity for the commutator subgroup
   Main.lean             window bound ⇒ RH and GRH
 Axioms.lean             #print axioms for the theorems above
 corollaries/            consequences (Lean 4.34.1); list in corollaries/README.md
