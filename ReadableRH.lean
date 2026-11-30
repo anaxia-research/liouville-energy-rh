@@ -7,3 +7,5 @@ import ReadableRH.Mills
 import ReadableRH.CosetIdentity
 import ReadableRH.NumberFields
 import ReadableRH.TotallyRealCM
+import ReadableRH.CMClassNumber
+import ReadableRH.CMDegreeBound
