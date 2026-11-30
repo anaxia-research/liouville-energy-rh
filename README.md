@@ -1,4 +1,4 @@
-# Proof of the Riemann, Generalized Riemann and Abelian Extended Riemann Hypotheses: Lean formalization
+# Proof of the Riemann, Generalized Riemann and Extended Riemann Hypotheses for Totally Real and CM Fields: Lean formalization
 
 **Deep Bhattacharjee**\* and **Ushashi Bhattacharya**
 
@@ -100,6 +100,34 @@ the namespace `ReadableRH.NumberFields`, in
 | Corollary 43.13 (least prime ideal in a ray class) | `rayclass_count` | From the Chebotarev inequality for one class of the ray class field, at least x/(4h log x) prime ideals of norm at most x lie in the class, and more than √x + 2 log Q of them, for every x past the threshold. |
 | Corollary 43.6 (matrix counts) | `card_trace_le`, `card_GL2`, `trace_ratio_le` | A trace class of GL₂(𝔽_p) has at most p³ elements, \|GL₂(𝔽_p)\| = (p² − 1)(p² − p), and for p ≥ 3 the ratio is at most 2/p. |
 
+### Totally real and CM fields
+
+The extended Riemann hypothesis for totally real and CM fields is the theorem of Axiom Math
+(arXiv:2611.01389, Theorems 1.1, 1.3 and 1.4; Theorem 44.1 of the paper): every Hecke
+L-function of a totally real field whose character has the same sign at every real place,
+and the Dedekind zeta function of every CM field, is zero-free on Re s > 1/2. It rests on
+the averaged Colmez conjecture (Yuan–Zhang; Andreatta, Goren, Howard and Madapusi Pera), the
+Brumer–Stark conjecture (Dasgupta–Kakde) and the work of Dasgupta, Kakde, Silliman and
+Wang. Section 44 of the paper derives from it the Riemann hypothesis for the Artin
+L-functions of extensions L/K with L totally real or CM, for every even two-dimensional
+representation of Gal(Q̄/Q), the Chebotarev theorem with square-root error and the least
+prime of Bach and Sorenson, small generators of the class group of a totally real field, and
+the discriminant bounds of Odlyzko and Poitou. Mathlib has no Hecke or Artin L-functions, so
+the theorem of Axiom Math, Brauer's induction theorem for Artin L-functions and the explicit
+formula of Weil and Poitou are not formalized. The finite steps of these arguments are
+checked in the namespace `ReadableRH.TotallyRealCM`, in
+[`ReadableRH/TotallyRealCM.lean`](ReadableRH/TotallyRealCM.lean).
+
+| Statement | Lean theorem | What is proved |
+|---|---|---|
+| Corollary 44.6 (even two-dimensional representations) | `matrix_two_eq_pm_one` | A 2 × 2 complex matrix A with A² = 1 and det A = 1 is 1 or −1, so complex conjugation acts as a scalar in every even two-dimensional representation. |
+| Corollary 44.6 (images of odd order) | `eq_one_of_sq_eq_one_of_odd_card` | In a finite group of odd order, an element with g² = 1 is 1. |
+| Corollary 44.6 (one complex conjugation) | `eq_of_faithful`, `central_of_faithful` | Under a faithful representation, all complex conjugations with the same scalar image are one element, and that element is central. |
+| Corollary 44.8 (generators of the class group) | `closure_eq_top_of_characters` | A subset of a finite commutative group on which no nontrivial character is identically 1 generates the group. |
+| Theorem 44.9 (test function) | `G_zero`, `G_one`, `hasDerivAt_G`, `G_antitoneOn`, `G_nonneg`, `G_le_one`, `one_sub_G_le` | G(u) = (1 − u) cos πu + (sin πu)/π has G(0) = 1, G(1) = 0, G′(u) = −π(1 − u) sin πu, is decreasing with 0 ≤ G ≤ 1 on [0, 1], and 1 − G(u) ≤ π²u²/2 there. |
+| Theorem 44.9 (kernels) | `inv_two_sinh_le`, `inv_two_cosh_le`, `eight_sinh_lt`, `tail_constant` | 1/(2 sinh(x/2)) ≤ e^{−x/2}/(1 − e^{−4}) for x ≥ 4, 1/(2 cosh(x/2)) ≤ e^{−x/2}, 8 sinh(b/2) < 4e^{b/2} and 2/(1 − e^{−4}) ≤ 2.04. |
+| Theorem 44.9 (final inequality) | `disc_bound` | From the explicit formula (taken as a hypothesis) with nonnegative sums over zeros and prime ideals, log Δ_K / n ≥ γ + c + πr₁/(2n) − (83.05 + 76.51 r₁/n)/b² − 4.04 e^{−b/2} − 4e^{b/2}/n. |
+
 ### Consequences of the zero-free half-plane
 
 Each theorem below takes the zero-free half-plane Re s > 1/2 for all Dirichlet
@@ -160,6 +188,7 @@ ReadableRH/
   CosetIdentity.lean    coset identity for the commutator subgroup
   NumberFields.lean     Liu's constant, exponents, threshold and counting steps of Part V,
                         matrix counts in GL₂(𝔽_p)
+  TotallyRealCM.lean    complex conjugation, characters and the test function of Section 44
   Main.lean             window bound ⇒ RH and GRH
 Axioms.lean             #print axioms for the theorems above
 corollaries/            consequences (Lean 4.34.1); list in corollaries/README.md
