@@ -1,4 +1,4 @@
-# Proof of the Riemann and Generalized Riemann Hypotheses: Lean formalization
+# Proof of the Riemann, Generalized Riemann and Abelian Extended Riemann Hypotheses: Lean formalization
 
 **Deep Bhattacharjee**\* and **Ushashi Bhattacharya**
 
@@ -80,12 +80,25 @@ section 5 of [`corollaries/README.md`](corollaries/README.md).
 
 ### Number fields
 
-This theorem takes no hypothesis. It is the algebraic step that separates the part of a
-Dedekind zeta function seen by Dirichlet characters from the part they cannot see.
+These theorems are the parts of the number-field sections of the paper (Part V) that do not
+need Hecke L-functions, class field theory or the Chebotarev density theorem. Mathlib has
+none of these, so the two inputs that use them enter as explicit hypotheses: Liu's
+half-plane (every Hecke L-function over every number field is zero-free on Re s > B♭) and
+the effective Chebotarev inequality of Frei, Sofos and Widmer (Theorem 43.7 of the paper).
+Everything else in the arguments below is checked. All names except the first row are in
+the namespace `ReadableRH.NumberFields`, in
+[`ReadableRH/NumberFields.lean`](ReadableRH/NumberFields.lean).
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
 | Coset identity | `ReadableRH.coset_sum_eq_zero`, `ReadableRH.fibre_sum_eq_zero`, `ReadableRH.abelianization_of_eq_iff` | If a function f on a finite group G is orthogonal to every one-dimensional character of G, then f sums to 0 over every coset of the commutator subgroup [G, G]. More generally, a function orthogonal to every character of a finite abelian group A along a map G → A sums to 0 over every fibre. |
+| Liu's constant B♭ | `exists_liu_root`, `Bflat`, `liuPoly_Bflat`, `δflat_bounds` | Liu's quartic 133488B⁴ − 376596B³ + 384534B² − 167541B + 26231 has a root B♭ in [0.874886, 0.874887], so δ♭ = 1 − B♭ lies in [0.125113, 0.125114]. |
+| Exponents of Part V | `inv_δflat_lt_eight`, `inv_two_δflat_lt_four`, `subconvex_exponent`, `langTrotter_exponent`, `interp_exponent` | 7.99 < 1/δ♭ < 8 and 1/(2δ♭) < 4; the subconvexity exponent (2B♭ − 1)/4 lies in [0.187443, 1/4); (3 + B♭)/4 = 1 − δ♭/4 < 0.96873; the Phragmén–Lindelöf interpolation exponent is (σ_R − σ)/2. |
+| Lemma 43.8 (threshold) | `exists_threshold` | For 0 < δ ≤ 1 and C > 0 there is A ≥ e¹⁶ such that C T (log x)² ≤ x^δ whenever T ≥ e and x ≥ A T^{1/δ} (log T)^{2/δ}. |
+| Lemma 43.9 (ramified primes) | `card_mul_log_two_le` | A finite set of prime ideals of norm at least 2 has at most (1/log 2) Σ log N𝔭 elements. |
+| Theorem 43.10 (primes that do not split completely) | `nonsplit_count` | From the Chebotarev inequalities for K/K and for the class {1} of L/K, Lemma 43.9 and Minkowski's bound, at least x/(4 log x) prime ideals of norm at most x are unramified and not split completely, for every x past the threshold of Lemma 43.8. |
+| Corollary 43.13 (least prime ideal in a ray class) | `rayclass_count` | From the Chebotarev inequality for one class of the ray class field, at least x/(4h log x) prime ideals of norm at most x lie in the class, and more than √x + 2 log Q of them, for every x past the threshold. |
+| Corollary 43.6 (matrix counts) | `card_trace_le`, `card_GL2`, `trace_ratio_le` | A trace class of GL₂(𝔽_p) has at most p³ elements, \|GL₂(𝔽_p)\| = (p² − 1)(p² − p), and for p ≥ 3 the ratio is at most 2/p. |
 
 ### Consequences of the zero-free half-plane
 
@@ -145,6 +158,8 @@ ReadableRH/
   Powers.lean           primes between consecutive powers, from the gap bound
   Mills.lean            the least Mills constant, from primes between cubes
   CosetIdentity.lean    coset identity for the commutator subgroup
+  NumberFields.lean     Liu's constant, exponents, threshold and counting steps of Part V,
+                        matrix counts in GL₂(𝔽_p)
   Main.lean             window bound ⇒ RH and GRH
 Axioms.lean             #print axioms for the theorems above
 corollaries/            consequences (Lean 4.34.1); list in corollaries/README.md
