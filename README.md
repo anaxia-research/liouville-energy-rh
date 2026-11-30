@@ -131,6 +131,34 @@ the first field outside its reach is ℚ(∛2).
 | Theorem 44.9 (kernels) | `inv_two_sinh_le`, `inv_two_cosh_le`, `eight_sinh_lt`, `tail_constant` | 1/(2 sinh(x/2)) ≤ e^{−x/2}/(1 − e^{−4}) for x ≥ 4, 1/(2 cosh(x/2)) ≤ e^{−x/2}, 8 sinh(b/2) < 4e^{b/2} and 2/(1 − e^{−4}) ≤ 2.04. |
 | Theorem 44.9 (final inequality) | `disc_bound` | From the explicit formula (taken as a hypothesis) with nonnegative sums over zeros and prime ideals, log Δ_K / n ≥ γ + c + πr₁/(2n) − (83.05 + 76.51 r₁/n)/b² − 4.04 e^{−b/2} − 4e^{b/2}/n. |
 
+### CM fields of small relative class number
+
+Theorem 44.10 of the paper: for every CM field K of degree 2n, log h⁻(K) > 0.2766 n − 13.797.
+So h⁻(K) ≥ 2 once [K : ℚ] ≥ 100, and every CM field with class number one has degree at most
+98 (Lee and Kwon obtained 104 under the extended Riemann hypothesis). The proof uses the
+Riemann hypothesis for ζ_K and ζ_k, k the maximal totally real subfield, from the theorem of
+Axiom Math, through the Hadamard product of the completed zeta function, the explicit formula
+with the test functions sech(x/2)/(1 + (x/b)²) and G(x/b_O), and the class number formula.
+These analytic steps are not formalized. The inequalities between single terms of the zero
+sums, the combination with Δ_K ≥ Δ_k², and the final arithmetic are checked in the namespace
+`ReadableRH.CMDegreeBound`, in [`ReadableRH/CMDegreeBound.lean`](ReadableRH/CMDegreeBound.lean);
+the transcendental constants (three integrals, a supremum, gamma and digamma values) enter as
+hypotheses with the enclosures computed in ball arithmetic by `julia/cm/cm_degree_bound.jl` in
+[Openproblemsforfieldsmedal1](https://github.com/anaxia-research/Openproblemsforfieldsmedal1).
+The namespace `ReadableRH.CMClassNumber`, in
+[`ReadableRH/CMClassNumber.lean`](ReadableRH/CMClassNumber.lean), checks the finite facts
+behind Remark 44.16 about the list of normal CM fields with class number one of Hofmann and
+Sircana (arXiv:2011.12089).
+
+| Statement | Lean theorem | What is proved |
+|---|---|---|
+| Lemma 44.12 (single terms) | `dist_sq_identity`, `log_one_add_ge`, `term_lower`, `term_upper`, `recip_bound` | (s − 1/2)² + y = (1/4 + y) + s(s − 1); log(1 + z) ≥ z/(1 + z); for 0 ≤ x ≤ 1/2, a² ≥ 1/4, y ≥ 0: x(y − a²)/(a² + y)² ≤ log(1 + x/(1/4 + y)) ≤ x/(1/4 + y); and (1/2)/(1/4 + y) ≤ (2σ₁ − 1)(σ₁ − 1/2)/((σ₁ − 1/2)² + y) for σ₁ ≥ 1. |
+| Theorem 44.10 (combination, (44.7)) | `combine` | If αL − βL_k + R ≤ Q with α ≥ 0, L ≥ 2L_k, L_k ≥ P and 2α − β ≥ 0, then (2α − β)P + R ≤ Q. |
+| Proposition 44.15 (final arithmetic) | `a_pos`, `slope`, `const0`, `V_pos` | The coefficient a is positive, and from the enclosures of the constants (with Mathlib's bounds for π and log 2) the slope of V(n) exceeds 0.2766, its constant term exceeds −13.797, and V(n) > 0 for every n ≥ 50. |
+| Remark 44.16 (centre of S₃) | `perm3_center_trivial` | The symmetric group on three letters has trivial centre, so the Hilbert class field of ℚ(√−23) has no central complex conjugation. |
+| Remark 44.16 (discriminant bounds) | `disc_bound_16` … `disc_bound_96`, `disc_bound_56_short`, `disc_bound_88_short`, `disc_bound_56_fixed`, `disc_bound_88_fixed` | α(d)^d ≤ B(d) for the root-discriminant bounds of Lee and Kwon in nine degrees; for d = 56 and d = 88 the stated bounds 10^103 and 10^152 lie below α(d)^d, and 10^104 and 10^153 cover them. |
+| Remark 44.16 (counts) | `sum_hOne`, `sum_hMinusOne`, `split_hOne`, `split_hMinusOne` | The tables of Hofmann and Sircana add up to 227 normal CM fields with class number one and 368 with relative class number one, split 172 + 55 and 302 + 66 into abelian and non-abelian fields. |
+
 ### Consequences of the zero-free half-plane
 
 Each theorem below takes the zero-free half-plane Re s > 1/2 for all Dirichlet
