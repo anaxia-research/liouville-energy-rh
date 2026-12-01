@@ -10,15 +10,15 @@ Artin L-functions, so that theorem, Brauer's induction theorem for Artin
 L-functions and the explicit formula of Weil and Poitou are not formalized
 here. What is checked:
 
-* Corollary 44.6, complex conjugation: a `2 × 2` complex matrix `A` with
+* Corollary 44.10, complex conjugation: a `2 × 2` complex matrix `A` with
   `A * A = 1` and `det A = 1` is `1` or `-1`; an element of order dividing `2`
   in a group of odd order is trivial; under a faithful homomorphism, two
   elements sent to the same central element are equal and that element is
   central in the source.
-* Corollary 44.8, the character criterion: a subset of a finite commutative
+* Corollary 44.12, the character criterion: a subset of a finite commutative
   group on which no nontrivial character is identically `1` generates the
   group.
-* Theorem 44.9, the test function `G(u) = (1 - u) cos(πu) + sin(πu)/π`:
+* Theorem 44.13, the test function `G(u) = (1 - u) cos(πu) + sin(πu)/π`:
   its derivative, `G 0 = 1`, `G 1 = 0`, `0 ≤ G ≤ 1` and
   `1 - G u ≤ π² u² / 2` on `[0, 1]`; the bounds for `1/(2 sinh(x/2))`,
   `1/(2 cosh(x/2))` and `8 sinh(b/2)`; and the final inequality, with the
@@ -29,7 +29,7 @@ namespace ReadableRH.TotallyRealCM
 
 open Real
 
-/-! ## Complex conjugation (Corollary 44.6) -/
+/-! ## Complex conjugation (Corollary 44.10) -/
 
 /-- A `2 × 2` complex matrix of square `1` and determinant `1` is `± 1`. -/
 theorem matrix_two_eq_pm_one (A : Matrix (Fin 2) (Fin 2) ℂ) (h : A * A = 1)
@@ -109,7 +109,7 @@ theorem central_of_faithful {G M : Type*} [Monoid G] [Monoid M] (ρ : G →* M)
   apply hρ
   rw [map_mul, map_mul, hs]
 
-/-! ## Characters and generation (Corollary 44.8) -/
+/-! ## Characters and generation (Corollary 44.12) -/
 
 /-- If no nontrivial character of a finite commutative group is identically `1`
 on `S`, then `S` generates the group. -/
@@ -138,7 +138,7 @@ theorem closure_eq_top_of_characters {G : Type*} [CommGroup G] [Finite G]
     (QuotientGroup.eq_one_iff s).mpr (Subgroup.subset_closure hsS)
   simp [φ, this]
 
-/-! ## The test function (Theorem 44.9) -/
+/-! ## The test function (Theorem 44.13) -/
 
 /-- The test function on `[0, 1]`. -/
 noncomputable def G (u : ℝ) : ℝ := (1 - u) * cos (π * u) + sin (π * u) / π
@@ -283,7 +283,7 @@ theorem tail_constant : 2 / (1 - exp (-4)) ≤ 2.04 := by
   rw [div_le_iff₀ hpos]
   nlinarith [exp_pos (-4)]
 
-/-- The last step of Theorem 44.9: the explicit formula, with nonnegative sums
+/-- The last step of Theorem 44.13: the explicit formula, with nonnegative sums
 over zeros and prime ideals and the bounds for the three integrals, gives the
 lower bound for `log rd_K = log Δ_K / n`. -/
 theorem disc_bound {logD n r₁ γ c T₁ T₂ T₃ Z P b : ℝ} (hn : 0 < n) (hr₁ : 0 ≤ r₁)

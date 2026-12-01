@@ -10,3 +10,4 @@ import ReadableRH.TotallyRealCM
 import ReadableRH.CMClassNumber
 import ReadableRH.CMDegreeBound
 import ReadableRH.BrumerStarkTwo
+import ReadableRH.TwoGroupsAndReach
