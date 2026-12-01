@@ -1,4 +1,4 @@
-# Proof of the Riemann, Generalized Riemann and Extended Riemann Hypotheses for Totally Real and CM Fields: Lean formalization
+# Proof of the Riemann, Generalized Riemann and Extended Riemann Hypotheses over ℚ^cm: Lean formalization
 
 **Deep Bhattacharjee**\* and **Ushashi Bhattacharya**
 
@@ -123,17 +123,17 @@ the first field outside its reach is ℚ(∛2).
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
-| Corollary 44.6 (even two-dimensional representations) | `matrix_two_eq_pm_one` | A 2 × 2 complex matrix A with A² = 1 and det A = 1 is 1 or −1, so complex conjugation acts as a scalar in every even two-dimensional representation. |
-| Corollary 44.6 (images of odd order) | `eq_one_of_sq_eq_one_of_odd_card` | In a finite group of odd order, an element with g² = 1 is 1. |
-| Corollary 44.6 (one complex conjugation) | `eq_of_faithful`, `central_of_faithful` | Under a faithful representation, all complex conjugations with the same scalar image are one element, and that element is central. |
-| Corollary 44.8 (generators of the class group) | `closure_eq_top_of_characters` | A subset of a finite commutative group on which no nontrivial character is identically 1 generates the group. |
-| Theorem 44.9 (test function) | `G_zero`, `G_one`, `hasDerivAt_G`, `G_antitoneOn`, `G_nonneg`, `G_le_one`, `one_sub_G_le` | G(u) = (1 − u) cos πu + (sin πu)/π has G(0) = 1, G(1) = 0, G′(u) = −π(1 − u) sin πu, is decreasing with 0 ≤ G ≤ 1 on [0, 1], and 1 − G(u) ≤ π²u²/2 there. |
-| Theorem 44.9 (kernels) | `inv_two_sinh_le`, `inv_two_cosh_le`, `eight_sinh_lt`, `tail_constant` | 1/(2 sinh(x/2)) ≤ e^{−x/2}/(1 − e^{−4}) for x ≥ 4, 1/(2 cosh(x/2)) ≤ e^{−x/2}, 8 sinh(b/2) < 4e^{b/2} and 2/(1 − e^{−4}) ≤ 2.04. |
-| Theorem 44.9 (final inequality) | `disc_bound` | From the explicit formula (taken as a hypothesis) with nonnegative sums over zeros and prime ideals, log Δ_K / n ≥ γ + c + πr₁/(2n) − (83.05 + 76.51 r₁/n)/b² − 4.04 e^{−b/2} − 4e^{b/2}/n. |
+| Corollary 44.10 (even two-dimensional representations) | `matrix_two_eq_pm_one` | A 2 × 2 complex matrix A with A² = 1 and det A = 1 is 1 or −1, so complex conjugation acts as a scalar in every even two-dimensional representation. |
+| Corollary 44.10 (images of odd order) | `eq_one_of_sq_eq_one_of_odd_card` | In a finite group of odd order, an element with g² = 1 is 1. |
+| Corollary 44.10 (one complex conjugation) | `eq_of_faithful`, `central_of_faithful` | Under a faithful representation, all complex conjugations with the same scalar image are one element, and that element is central. |
+| Corollary 44.12 (generators of the class group) | `closure_eq_top_of_characters` | A subset of a finite commutative group on which no nontrivial character is identically 1 generates the group. |
+| Theorem 44.13 (test function) | `G_zero`, `G_one`, `hasDerivAt_G`, `G_antitoneOn`, `G_nonneg`, `G_le_one`, `one_sub_G_le` | G(u) = (1 − u) cos πu + (sin πu)/π has G(0) = 1, G(1) = 0, G′(u) = −π(1 − u) sin πu, is decreasing with 0 ≤ G ≤ 1 on [0, 1], and 1 − G(u) ≤ π²u²/2 there. |
+| Theorem 44.13 (kernels) | `inv_two_sinh_le`, `inv_two_cosh_le`, `eight_sinh_lt`, `tail_constant` | 1/(2 sinh(x/2)) ≤ e^{−x/2}/(1 − e^{−4}) for x ≥ 4, 1/(2 cosh(x/2)) ≤ e^{−x/2}, 8 sinh(b/2) < 4e^{b/2} and 2/(1 − e^{−4}) ≤ 2.04. |
+| Theorem 44.13 (final inequality) | `disc_bound` | From the explicit formula (taken as a hypothesis) with nonnegative sums over zeros and prime ideals, log Δ_K / n ≥ γ + c + πr₁/(2n) − (83.05 + 76.51 r₁/n)/b² − 4.04 e^{−b/2} − 4e^{b/2}/n. |
 
 ### CM fields of small relative class number
 
-Theorem 44.10 of the paper: for every CM field K of degree 2n, log h⁻(K) > 0.2766 n − 13.797.
+Theorem 44.14 of the paper: for every CM field K of degree 2n, log h⁻(K) > 0.2766 n − 13.797.
 So h⁻(K) ≥ 2 once [K : ℚ] ≥ 100, and every CM field with class number one has degree at most
 98 (Lee and Kwon obtained 104 under the extended Riemann hypothesis). The proof uses the
 Riemann hypothesis for ζ_K and ζ_k, k the maximal totally real subfield, from the theorem of
@@ -147,17 +147,35 @@ hypotheses with the enclosures computed in ball arithmetic by `julia/cm/cm_degre
 [Openproblemsforfieldsmedal1](https://github.com/anaxia-research/Openproblemsforfieldsmedal1).
 The namespace `ReadableRH.CMClassNumber`, in
 [`ReadableRH/CMClassNumber.lean`](ReadableRH/CMClassNumber.lean), checks the finite facts
-behind Remark 44.16 about the list of normal CM fields with class number one of Hofmann and
+behind Remark 44.20 about the list of normal CM fields with class number one of Hofmann and
 Sircana (arXiv:2011.12089).
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
-| Lemma 44.12 (single terms) | `dist_sq_identity`, `log_one_add_ge`, `term_lower`, `term_upper`, `recip_bound` | (s − 1/2)² + y = (1/4 + y) + s(s − 1); log(1 + z) ≥ z/(1 + z); for 0 ≤ x ≤ 1/2, a² ≥ 1/4, y ≥ 0: x(y − a²)/(a² + y)² ≤ log(1 + x/(1/4 + y)) ≤ x/(1/4 + y); and (1/2)/(1/4 + y) ≤ (2σ₁ − 1)(σ₁ − 1/2)/((σ₁ − 1/2)² + y) for σ₁ ≥ 1. |
-| Theorem 44.10 (combination, (44.7)) | `combine` | If αL − βL_k + R ≤ Q with α ≥ 0, L ≥ 2L_k, L_k ≥ P and 2α − β ≥ 0, then (2α − β)P + R ≤ Q. |
-| Proposition 44.15 (final arithmetic) | `a_pos`, `slope`, `const0`, `V_pos` | The coefficient a is positive, and from the enclosures of the constants (with Mathlib's bounds for π and log 2) the slope of V(n) exceeds 0.2766, its constant term exceeds −13.797, and V(n) > 0 for every n ≥ 50. |
-| Remark 44.16 (centre of S₃) | `perm3_center_trivial` | The symmetric group on three letters has trivial centre, so the Hilbert class field of ℚ(√−23) has no central complex conjugation. |
-| Remark 44.16 (discriminant bounds) | `disc_bound_16` … `disc_bound_96`, `disc_bound_56_short`, `disc_bound_88_short`, `disc_bound_56_fixed`, `disc_bound_88_fixed` | α(d)^d ≤ B(d) for the root-discriminant bounds of Lee and Kwon in nine degrees; for d = 56 and d = 88 the stated bounds 10^103 and 10^152 lie below α(d)^d, and 10^104 and 10^153 cover them. |
-| Remark 44.16 (counts) | `sum_hOne`, `sum_hMinusOne`, `split_hOne`, `split_hMinusOne` | The tables of Hofmann and Sircana add up to 227 normal CM fields with class number one and 368 with relative class number one, split 172 + 55 and 302 + 66 into abelian and non-abelian fields. |
+| Lemma 44.16 (single terms) | `dist_sq_identity`, `log_one_add_ge`, `term_lower`, `term_upper`, `recip_bound` | (s − 1/2)² + y = (1/4 + y) + s(s − 1); log(1 + z) ≥ z/(1 + z); for 0 ≤ x ≤ 1/2, a² ≥ 1/4, y ≥ 0: x(y − a²)/(a² + y)² ≤ log(1 + x/(1/4 + y)) ≤ x/(1/4 + y); and (1/2)/(1/4 + y) ≤ (2σ₁ − 1)(σ₁ − 1/2)/((σ₁ − 1/2)² + y) for σ₁ ≥ 1. |
+| Theorem 44.14 (combination, (44.8)) | `combine` | If αL − βL_k + R ≤ Q with α ≥ 0, L ≥ 2L_k, L_k ≥ P and 2α − β ≥ 0, then (2α − β)P + R ≤ Q. |
+| Proposition 44.19 (final arithmetic) | `a_pos`, `slope`, `const0`, `V_pos` | The coefficient a is positive, and from the enclosures of the constants (with Mathlib's bounds for π and log 2) the slope of V(n) exceeds 0.2766, its constant term exceeds −13.797, and V(n) > 0 for every n ≥ 50. |
+| Remark 44.20 (centre of S₃) | `perm3_center_trivial` | The symmetric group on three letters has trivial centre, so the Hilbert class field of ℚ(√−23) has no central complex conjugation. |
+| Remark 44.20 (discriminant bounds) | `disc_bound_16` … `disc_bound_96`, `disc_bound_56_short`, `disc_bound_88_short`, `disc_bound_56_fixed`, `disc_bound_88_fixed` | α(d)^d ≤ B(d) for the root-discriminant bounds of Lee and Kwon in nine degrees; for d = 56 and d = 88 the stated bounds 10^103 and 10^152 lie below α(d)^d, and 10^104 and 10^153 cover them. |
+| Remark 44.20 (counts) | `sum_hOne`, `sum_hMinusOne`, `split_hOne`, `split_hMinusOne` | The tables of Hofmann and Sircana add up to 227 normal CM fields with class number one and 368 with relative class number one, split 172 + 55 and 302 + 66 into abelian and non-abelian fields. |
+
+### Brumer–Stark at the prime 2: inclusion implies equality
+
+Appendix T of the paper reduces the input of Axiom Math at the prime 2 to the theorem of
+Dasgupta, Kakde, Silliman and Wang on Fitting ideals of Ritter–Weiss modules, and Theorem T.6
+proves in full the step of that theorem which turns an inclusion of Fitting ideals into an
+equality. The proof compares orders of finite modules with the class number formula. Mathlib
+has no Ritter–Weiss modules, Stickelberger elements or L-values at s = 0, so those inputs
+are not formalized; the finite algebraic steps are checked in the namespace
+`ReadableRH.BrumerStarkTwo`, in [`ReadableRH/BrumerStarkTwo.lean`](ReadableRH/BrumerStarkTwo.lean).
+
+| Statement | Lean theorem | What is proved |
+|---|---|---|
+| Theorem T.6, Step 1 (every inequality is an equality) | `eq_of_le_of_prod_eq`, `eq_of_le_of_prod_eq_nat` | If 0 < a_i ≤ b_i for every i in a finite set and the products agree, then a_i = b_i for every i (over ℝ and over ℕ). |
+| Theorem T.6, Step 1 (units 1 − σ_v) | `cyclotomic_eval_one_dvd`, `cyclotomic_eval_one_odd` | Φ_m(1) divides m for m > 1, so it is odd for odd m > 1, and 1 − ζ is a 2-adic unit for every root of unity ζ ≠ 1 of odd order. |
+| Theorem T.6, Step 2 (equality of ideals) | `ideal_eq_of_le_of_card_eq` | If I ≤ J are ideals with R/I finite and #(R/I) = #(R/J), then I = J. |
+| Theorem T.6, Step 3 (lifting units) | `isUnit_of_isUnit_surj` | In a local ring, an element whose image under a surjection onto a nonzero ring is a unit is a unit. |
+| Lemma T.8 (cyclic groups) | `cyclic_unique_order_two`, `cyclic_subgroup_even_mem` | A finite cyclic group has at most one element of order two, and every subgroup of even order contains it. |
 
 ### Consequences of the zero-free half-plane
 
@@ -220,6 +238,9 @@ ReadableRH/
   NumberFields.lean     Liu's constant, exponents, threshold and counting steps of Part V,
                         matrix counts in GL₂(𝔽_p)
   TotallyRealCM.lean    complex conjugation, characters and the test function of Section 44
+  CMDegreeBound.lean    single terms, combination step and final arithmetic of Theorem 44.14
+  CMClassNumber.lean    discriminant bounds, counts and the centre of S₃ (Remark 44.20)
+  BrumerStarkTwo.lean   finite steps of Theorem T.6 (Brumer–Stark at the prime 2, step (2))
   Main.lean             window bound ⇒ RH and GRH
 Axioms.lean             #print axioms for the theorems above
 corollaries/            consequences (Lean 4.34.1); list in corollaries/README.md

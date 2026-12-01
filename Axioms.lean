@@ -85,3 +85,11 @@ import ReadableRH
 #print axioms ReadableRH.CMDegreeBound.combine
 #print axioms ReadableRH.CMDegreeBound.a_pos
 #print axioms ReadableRH.CMDegreeBound.V_pos
+#print axioms ReadableRH.BrumerStarkTwo.eq_of_le_of_prod_eq
+#print axioms ReadableRH.BrumerStarkTwo.eq_of_le_of_prod_eq_nat
+#print axioms ReadableRH.BrumerStarkTwo.cyclotomic_eval_one_dvd
+#print axioms ReadableRH.BrumerStarkTwo.cyclotomic_eval_one_odd
+#print axioms ReadableRH.BrumerStarkTwo.ideal_eq_of_le_of_card_eq
+#print axioms ReadableRH.BrumerStarkTwo.isUnit_of_isUnit_surj
+#print axioms ReadableRH.BrumerStarkTwo.cyclic_unique_order_two
+#print axioms ReadableRH.BrumerStarkTwo.cyclic_subgroup_even_mem
