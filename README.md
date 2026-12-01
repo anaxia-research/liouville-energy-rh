@@ -116,8 +116,8 @@ the discriminant bounds of Odlyzko and Poitou. Mathlib has no Hecke or Artin L-f
 the theorem of Axiom Math, Brauer's induction theorem for Artin L-functions and the explicit
 formula of Weil and Poitou are not formalized. The finite steps of these arguments are
 checked in the namespace `ReadableRH.TotallyRealCM`, in
-[`ReadableRH/TotallyRealCM.lean`](ReadableRH/TotallyRealCM.lean). Appendix R of the paper
-gives the calculations of Section 44 in full and proves (Proposition R.2) that this input
+[`ReadableRH/TotallyRealCM.lean`](ReadableRH/TotallyRealCM.lean). Appendix Q of the paper
+gives the calculations of Section 44 in full and proves (Proposition Q.2) that this input
 reaches exactly the Artin L-functions on which complex conjugation acts as a scalar, so that
 the first field outside its reach is ℚ(∛2).
 
@@ -133,7 +133,7 @@ the first field outside its reach is ℚ(∛2).
 
 ### CM fields of small relative class number
 
-Theorem 44.14 of the paper: for every CM field K of degree 2n, log h⁻(K) > 0.2766 n − 13.797.
+Theorem 44.16 of the paper: for every CM field K of degree 2n, log h⁻(K) > 0.2766 n − 13.797.
 So h⁻(K) ≥ 2 once [K : ℚ] ≥ 100, and every CM field with class number one has degree at most
 98 (Lee and Kwon obtained 104 under the extended Riemann hypothesis). The proof uses the
 Riemann hypothesis for ζ_K and ζ_k, k the maximal totally real subfield, from the theorem of
@@ -147,35 +147,71 @@ hypotheses with the enclosures computed in ball arithmetic by `julia/cm/cm_degre
 [Openproblemsforfieldsmedal1](https://github.com/anaxia-research/Openproblemsforfieldsmedal1).
 The namespace `ReadableRH.CMClassNumber`, in
 [`ReadableRH/CMClassNumber.lean`](ReadableRH/CMClassNumber.lean), checks the finite facts
-behind Remark 44.20 about the list of normal CM fields with class number one of Hofmann and
+behind Remark 44.22 about the list of normal CM fields with class number one of Hofmann and
 Sircana (arXiv:2011.12089).
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
-| Lemma 44.16 (single terms) | `dist_sq_identity`, `log_one_add_ge`, `term_lower`, `term_upper`, `recip_bound` | (s − 1/2)² + y = (1/4 + y) + s(s − 1); log(1 + z) ≥ z/(1 + z); for 0 ≤ x ≤ 1/2, a² ≥ 1/4, y ≥ 0: x(y − a²)/(a² + y)² ≤ log(1 + x/(1/4 + y)) ≤ x/(1/4 + y); and (1/2)/(1/4 + y) ≤ (2σ₁ − 1)(σ₁ − 1/2)/((σ₁ − 1/2)² + y) for σ₁ ≥ 1. |
-| Theorem 44.14 (combination, (44.8)) | `combine` | If αL − βL_k + R ≤ Q with α ≥ 0, L ≥ 2L_k, L_k ≥ P and 2α − β ≥ 0, then (2α − β)P + R ≤ Q. |
-| Proposition 44.19 (final arithmetic) | `a_pos`, `slope`, `const0`, `V_pos` | The coefficient a is positive, and from the enclosures of the constants (with Mathlib's bounds for π and log 2) the slope of V(n) exceeds 0.2766, its constant term exceeds −13.797, and V(n) > 0 for every n ≥ 50. |
-| Remark 44.20 (centre of S₃) | `perm3_center_trivial` | The symmetric group on three letters has trivial centre, so the Hilbert class field of ℚ(√−23) has no central complex conjugation. |
-| Remark 44.20 (discriminant bounds) | `disc_bound_16` … `disc_bound_96`, `disc_bound_56_short`, `disc_bound_88_short`, `disc_bound_56_fixed`, `disc_bound_88_fixed` | α(d)^d ≤ B(d) for the root-discriminant bounds of Lee and Kwon in nine degrees; for d = 56 and d = 88 the stated bounds 10^103 and 10^152 lie below α(d)^d, and 10^104 and 10^153 cover them. |
-| Remark 44.20 (counts) | `sum_hOne`, `sum_hMinusOne`, `split_hOne`, `split_hMinusOne` | The tables of Hofmann and Sircana add up to 227 normal CM fields with class number one and 368 with relative class number one, split 172 + 55 and 302 + 66 into abelian and non-abelian fields. |
+| Lemma 44.18 (single terms) | `dist_sq_identity`, `log_one_add_ge`, `term_lower`, `term_upper`, `recip_bound` | (s − 1/2)² + y = (1/4 + y) + s(s − 1); log(1 + z) ≥ z/(1 + z); for 0 ≤ x ≤ 1/2, a² ≥ 1/4, y ≥ 0: x(y − a²)/(a² + y)² ≤ log(1 + x/(1/4 + y)) ≤ x/(1/4 + y); and (1/2)/(1/4 + y) ≤ (2σ₁ − 1)(σ₁ − 1/2)/((σ₁ − 1/2)² + y) for σ₁ ≥ 1. |
+| Theorem 44.16 (combination, (44.9)) | `combine` | If αL − βL_k + R ≤ Q with α ≥ 0, L ≥ 2L_k, L_k ≥ P and 2α − β ≥ 0, then (2α − β)P + R ≤ Q. |
+| Proposition 44.21 (final arithmetic) | `a_pos`, `slope`, `const0`, `V_pos` | The coefficient a is positive, and from the enclosures of the constants (with Mathlib's bounds for π and log 2) the slope of V(n) exceeds 0.2766, its constant term exceeds −13.797, and V(n) > 0 for every n ≥ 50. |
+| Remark 44.22 (centre of S₃) | `perm3_center_trivial` | The symmetric group on three letters has trivial centre, so the Hilbert class field of ℚ(√−23) has no central complex conjugation. |
+| Remark 44.22 (discriminant bounds) | `disc_bound_16` … `disc_bound_96`, `disc_bound_56_short`, `disc_bound_88_short`, `disc_bound_56_fixed`, `disc_bound_88_fixed` | α(d)^d ≤ B(d) for the root-discriminant bounds of Lee and Kwon in nine degrees; for d = 56 and d = 88 the stated bounds 10^103 and 10^152 lie below α(d)^d, and 10^104 and 10^153 cover them. |
+| Remark 44.22 (counts) | `sum_hOne`, `sum_hMinusOne`, `split_hOne`, `split_hMinusOne` | The tables of Hofmann and Sircana add up to 227 normal CM fields with class number one and 368 with relative class number one, split 172 + 55 and 302 + 66 into abelian and non-abelian fields. |
 
 ### Brumer–Stark at the prime 2: inclusion implies equality
 
-Appendix T of the paper reduces the input of Axiom Math at the prime 2 to the theorem of
-Dasgupta, Kakde, Silliman and Wang on Fitting ideals of Ritter–Weiss modules, and Theorem T.6
+Appendix S of the paper reduces the input of Axiom Math at the prime 2 to the theorem of
+Dasgupta, Kakde, Silliman and Wang on Fitting ideals of Ritter–Weiss modules, and Theorem S.13
 proves in full the step of that theorem which turns an inclusion of Fitting ideals into an
-equality. The proof compares orders of finite modules with the class number formula. Mathlib
-has no Ritter–Weiss modules, Stickelberger elements or L-values at s = 0, so those inputs
-are not formalized; the finite algebraic steps are checked in the namespace
-`ReadableRH.BrumerStarkTwo`, in [`ReadableRH/BrumerStarkTwo.lean`](ReadableRH/BrumerStarkTwo.lean).
+equality. The proof compares orders of finite modules with the class number formula. When the
+Galois group is a 2-group, Lemma S.18 obtains the orders of the components directly from the
+class number formula, and Corollary S.19 then needs the inclusion for one field and one pair
+only. Mathlib has no Ritter–Weiss modules, Stickelberger elements or L-values at s = 0, so
+those inputs are not formalized; the finite algebraic steps are checked in the namespace
+`ReadableRH.BrumerStarkTwo`, in [`ReadableRH/BrumerStarkTwo.lean`](ReadableRH/BrumerStarkTwo.lean),
+and, for the rows on Lemma S.18 and Corollary S.19, in the namespace
+`ReadableRH.TwoGroupsAndReach`, in [`ReadableRH/TwoGroupsAndReach.lean`](ReadableRH/TwoGroupsAndReach.lean).
+The orbits of Lemma S.18 are orbits of the Galois group, which acts on the values of a
+character by ζ ↦ ζ^k; the Lean theorems give the orbit under these powers, and the fact that
+every odd k occurs (the irreducibility of the cyclotomic polynomial Φ_{2^n} over ℚ₂) is not
+formalized.
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
-| Theorem T.6, Step 1 (every inequality is an equality) | `eq_of_le_of_prod_eq`, `eq_of_le_of_prod_eq_nat` | If 0 < a_i ≤ b_i for every i in a finite set and the products agree, then a_i = b_i for every i (over ℝ and over ℕ). |
-| Theorem T.6, Step 1 (units 1 − σ_v) | `cyclotomic_eval_one_dvd`, `cyclotomic_eval_one_odd` | Φ_m(1) divides m for m > 1, so it is odd for odd m > 1, and 1 − ζ is a 2-adic unit for every root of unity ζ ≠ 1 of odd order. |
-| Theorem T.6, Step 2 (equality of ideals) | `ideal_eq_of_le_of_card_eq` | If I ≤ J are ideals with R/I finite and #(R/I) = #(R/J), then I = J. |
-| Theorem T.6, Step 3 (lifting units) | `isUnit_of_isUnit_surj` | In a local ring, an element whose image under a surjection onto a nonzero ring is a unit is a unit. |
-| Lemma T.8 (cyclic groups) | `cyclic_unique_order_two`, `cyclic_subgroup_even_mem` | A finite cyclic group has at most one element of order two, and every subgroup of even order contains it. |
+| Theorem S.13, Step 1 (every inequality is an equality) | `eq_of_le_of_prod_eq`, `eq_of_le_of_prod_eq_nat` | If 0 < a_i ≤ b_i for every i in a finite set and the products agree, then a_i = b_i for every i (over ℝ and over ℕ). |
+| Theorem S.13, Step 1 (units 1 − σ_v) | `cyclotomic_eval_one_dvd`, `cyclotomic_eval_one_odd` | Φ_m(1) divides m for m > 1, so it is odd for odd m > 1, and 1 − ζ is a 2-adic unit for every root of unity ζ ≠ 1 of odd order. |
+| Theorem S.13, Step 2 (equality of ideals) | `ideal_eq_of_le_of_card_eq` | If I ≤ J are ideals with R/I finite and #(R/I) = #(R/J), then I = J. |
+| Theorem S.13, Step 3 (lifting units) | `isUnit_of_isUnit_surj` | In a local ring, an element whose image under a surjection onto a nonzero ring is a unit is a unit. |
+| Lemma S.15 (cyclic groups) | `cyclic_unique_order_two`, `cyclic_subgroup_even_mem` | A finite cyclic group has at most one element of order two, and every subgroup of even order contains it. |
+| Lemma S.18 (the element c) | `existsUnique_orderOf_eq_two`, `orderOf_pow_two_pow_pred`, `mem_of_ne_bot`, `mem_of_exists_apply_ne_one` | A cyclic group of order 2^n, n ≥ 1, has exactly one element c of order 2, namely g^(2^(n−1)) for a generator g. Every nontrivial subgroup contains c, so every decomposition group on which a character is nontrivial contains c. |
+| Lemma S.18 (odd characters) | `injective_iff_apply_ne_one`, `apply_eq_neg_one_iff_injective` | A character α of such a group is faithful if and only if α(c) ≠ 1, and, with values in a domain in which 2 ≠ 0, if and only if α(c) = −1. |
+| Lemma S.18 (one orbit) | `exists_odd_pow_eq`, `card_injective_characters` | Any two odd characters with values in a domain differ by an odd power, β = α^k, so the odd characters form one orbit under g ↦ g^k with k odd; if there is one, there are exactly 2^(n−1). |
+| Corollary S.19 (Step 2 of Theorem S.13 for one field and one pair) | `eq_one_of_prod_eq_one`, `norm_eq_one_of_norm_prod_eq`, `isUnit_of_card_quotient_eq_one` | If 0 ≤ b_i ≤ 1 and ∏ b_i = 1, then every b_i = 1. So \|∏ α(Θy)\| = \|∏ α(Θ)\| ≠ 0 with \|α(y)\| ≤ 1 for every α in an orbit gives \|α(y)\| = 1 for every α in it, in any normed field. If #(R/yR) = 1, then y is a unit. |
+
+### The reach of the method over an arbitrary number field
+
+Section 45 of the paper finds where the method of Part II stops. Theorem 45.9: ζ_K(s)^a is a
+product of powers of Dirichlet L-functions only when K is abelian. Proposition 45.10: if
+ρ ≅ ρ ⊗ κ, where κ is the quadratic character of an imaginary quadratic field K, then the
+character of ρ vanishes off Gal(M/K); for a ring class character ψ of order at least 3,
+Ind ψ is irreducible and isomorphic to its twist by κ, and ρ_ψ(c) is not scalar. Artin
+L-functions, the Chebotarev density theorem, the passage from ⟨χ, χ⟩ = 1 to irreducibility
+and the passage from equal characters to isomorphic representations are not formalized. The
+group theory is checked in the namespace `ReadableRH.TwoGroupsAndReach`, in
+[`ReadableRH/TwoGroupsAndReach.lean`](ReadableRH/TwoGroupsAndReach.lean). There `ind A ψ` is
+Frobenius' formula |A|⁻¹ Σ_x ψ̇(x g x⁻¹) for the character of Ind_A^G ψ (ψ̇ is ψ extended by
+zero), `permChar H g` is the number of cosets xH fixed by g, and κ : G → {±1} is a
+homomorphism with kernel A.
+
+| Statement | Lean theorem | What is proved |
+|---|---|---|
+| Theorem 45.9 (permutation character) | `ind_one_eq_permChar`, `permChar_eq_index_iff`, `le_normalCore_of_permChar_eq` | The value of Ind_H^G 1 at g is the number of cosets xH fixed by g. It equals [G : H] exactly when g lies in the normal core ⋂ xHx⁻¹ of H, so a subgroup on which the permutation character is constant lies in the core. |
+| Theorem 45.9, (i) ⇒ (ii) | `commutator_le_normalCore`, `commutator_le_of_eq_sum` | If a · Ind_H^G 1 = Σ_j n_j χ_j with a ≠ 0, integers n_j and one-dimensional characters χ_j with values in a field of characteristic 0, then [G, G] lies in the core of H, and so in H. |
+| Proposition 45.10 (i) | `eq_zero_of_mul_sign_eq`, `sum_mul_star_eq_zero` | A function χ with χκ = χ vanishes off A, so Σ_g f(g) χ(g)* = 0 for every f supported on G ∖ A. |
+| Proposition 45.10 (ii) (twist by κ) | `ind_eq_zero_of_not_mem`, `ind_mul_sign` | The character of a representation induced from a normal subgroup A vanishes off A, so Ind ψ · κ = Ind ψ. |
+| Proposition 45.10 (ii) (irreducibility) | `ind_apply_of_mem`, `norm_ind_eq_one`, `conjChar_eq_inv`, `inv_ne_self_of_three_le_orderOf`, `norm_ind_eq_one_of_inversion` | For A of index 2 and c ∉ A, the restriction of Ind ψ to A is ψ + ψ^c, and ⟨Ind ψ, Ind ψ⟩ = 1 when ψ^c ≠ ψ. If c acts on A by inversion, then ψ^c = ψ⁻¹, which differs from ψ when ψ has order at least 3. |
+| Proposition 45.10 (ii) (ρ_ψ(c) is not scalar) | `swap_matrix_props` | The matrix [[0, 1], [1, 0]] squares to 1, has the eigenvalues 1 and −1, and is not scalar. |
 
 ### Consequences of the zero-free half-plane
 
@@ -238,9 +274,12 @@ ReadableRH/
   NumberFields.lean     Liu's constant, exponents, threshold and counting steps of Part V,
                         matrix counts in GL₂(𝔽_p)
   TotallyRealCM.lean    complex conjugation, characters and the test function of Section 44
-  CMDegreeBound.lean    single terms, combination step and final arithmetic of Theorem 44.14
-  CMClassNumber.lean    discriminant bounds, counts and the centre of S₃ (Remark 44.20)
-  BrumerStarkTwo.lean   finite steps of Theorem T.6 (Brumer–Stark at the prime 2, step (2))
+  CMDegreeBound.lean    single terms, combination step and final arithmetic of Theorem 44.16
+  CMClassNumber.lean    discriminant bounds, counts and the centre of S₃ (Remark 44.22)
+  BrumerStarkTwo.lean   finite steps of Theorem S.13 (Brumer–Stark at the prime 2, step (2))
+  TwoGroupsAndReach.lean
+                        cyclic 2-groups and odd characters (Lemma S.18, Corollary S.19);
+                        induced and permutation characters (Theorem 45.9, Proposition 45.10)
   Main.lean             window bound ⇒ RH and GRH
 Axioms.lean             #print axioms for the theorems above
 corollaries/            consequences (Lean 4.34.1); list in corollaries/README.md
