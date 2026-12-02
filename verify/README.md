@@ -8,6 +8,7 @@ Two Lean developments were built from a clean clone on a Windows 11 desktop
 |---|---|---|---|---|---|
 | [lsernau/grh-lean](https://github.com/lsernau/grh-lean), folder `grh-compact` | `72fead1` | Lean 4.35.0 | 9843 | 125 min | built, 0 errors |
 | this repository, main project | `78b4629` | Lean 4.33.1 | 8863 | 20 min | built, 0 errors |
+| this repository, main project, update | `65f54d7` | Lean 4.33.1 | 8865 | 2 min (incremental) | built, 0 errors |
 
 A first attempt on the same machine with 16 parallel jobs ran out of memory
 while reading Mathlib's `.olean` files. The second attempt, with six threads,
@@ -30,11 +31,22 @@ in this repository at `78b4629`. It covers 120 theorems:
 
 No theorem depends on `sorryAx` or on any other axiom.
 
+## Update to the latest revision
+
+The same day the clone was updated to `65f54d7` and rebuilt. The rebuild
+compiled `TwoGroupsAndReach`, `CocycleCriterion`, `DoubleStarRamsey` and the root
+module, with 8865 jobs and 0 errors. `liouville-energy-rh.axioms.latest.txt` is
+the output of `lake env lean Axioms.lean` at `65f54d7`. It covers 152 theorems:
+
+- 129 depend on exactly `propext`, `Classical.choice` and `Quot.sound`;
+- 19 depend on a proper subset of them;
+- 4 depend on no axiom.
+
+No theorem depends on `sorryAx` or on any other axiom. Every module of the main
+project at `65f54d7` has now been built on this machine.
+
 ## What this build does not cover
 
-- **Modules added after `78b4629`.** `CocycleCriterion.lean` and
-  `DoubleStarRamsey.lean` were added later (`5ddea60`), so this build does not
-  cover them. Their axiom output is in `axioms.txt` at the top level.
 - **The `corollaries/` project** (Lean 4.34.1) was not built here.
 - **The two developments are independent.** `grh-lean` is Sernau's formal proof
   of the Riemann hypothesis and of the generalized Riemann hypothesis for
