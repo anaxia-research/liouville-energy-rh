@@ -1,17 +1,17 @@
 /-
-Finite steps of four results of the paper: Lemma S.18 and Corollary S.19 (step (2) of the
+Finite steps of four results of the paper: Lemma S.22 and Corollary S.23 (step (2) of the
 Brumer–Stark argument for `2`-groups, Appendix S), and Theorem 45.9 and Proposition 45.10
 (the reach of the method over an arbitrary number field, Section 45).
 
-* Cyclic `2`-groups (Lemma S.18): a cyclic group of order `2^n`, `n ≥ 1`, has exactly one
+* Cyclic `2`-groups (Lemma S.22): a cyclic group of order `2^n`, `n ≥ 1`, has exactly one
   element `c` of order `2`, namely `g^(2^(n-1))` for a generator `g`, and every nontrivial
   subgroup contains it; so every decomposition group on which a character is nontrivial
   contains `c`.
-* Odd characters (Lemma S.18): a homomorphism `α` of such a group is injective exactly when
+* Odd characters (Lemma S.22): a homomorphism `α` of such a group is injective exactly when
   `α c ≠ 1`; with values in a domain of characteristic `≠ 2` this is `α c = -1`. Any two odd
   characters differ by an odd power, `β = α^k`, so the odd characters form one orbit under the
   automorphisms `g ↦ g^k`, `k` odd; and there are exactly `2^(n-1)` of them.
-* Corollary S.19 (Step 2 of Theorem S.13): from `|∏ α(Θ y)| = |∏ α(Θ)| ≠ 0` and `|α(y)| ≤ 1`
+* Corollary S.23 (Step 2 of Theorem S.17): from `|∏ α(Θ y)| = |∏ α(Θ)| ≠ 0` and `|α(y)| ≤ 1`
   follows `|α(y)| = 1` for every `α`; and `#(R/yR) = 1` makes `y` a unit.
 * Proposition 45.10 (i): a function `f` on `G` with `f = f κ`, for a homomorphism
   `κ : G → {±1}` with kernel `A`, vanishes off `A`, so it is orthogonal to every function
@@ -37,7 +37,7 @@ namespace ReadableRH.TwoGroupsAndReach
 
 open Finset
 
-/-! ### Cyclic `2`-groups (Lemma S.18) -/
+/-! ### Cyclic `2`-groups (Lemma S.22) -/
 
 section CyclicTwo
 
@@ -225,7 +225,7 @@ theorem card_injective_characters {K : Type*} [CommRing K] [IsDomain K] {n : ℕ
 
 end CyclicTwo
 
-/-! ### Corollary S.19: Step 2 of Theorem S.13 -/
+/-! ### Corollary S.23: Step 2 of Theorem S.17 -/
 
 /-- If `0 ≤ b i ≤ 1` for every `i ∈ s` and `∏ b = 1`, then `b i = 1` for every `i ∈ s`. -/
 theorem eq_one_of_prod_eq_one {ι : Type*} (s : Finset ι) (b : ι → ℝ)
@@ -242,7 +242,7 @@ theorem eq_one_of_prod_eq_one {ι : Type*} (s : Finset ι) (b : ι → ℝ)
   have : b i * ∏ j ∈ s.erase i, b j ≤ b i := mul_le_of_le_one_right (h0 i hi) hrest
   linarith
 
-/-- Step 2 of Theorem S.13, which Corollary S.19 uses: if `x = Θ y`, `|∏ α(x)| = |∏ α(Θ)| ≠ 0`
+/-- Step 2 of Theorem S.17, which Corollary S.23 uses: if `x = Θ y`, `|∏ α(x)| = |∏ α(Θ)| ≠ 0`
 over the characters `α` of an orbit, and `|α(y)| ≤ 1` for each of them, then `|α(y)| = 1` for
 each of them. Here `t i = α_i(Θ)` and `y i = α_i(y)`. -/
 theorem norm_eq_one_of_norm_prod_eq {K : Type*} [NormedField K] {ι : Type*} (s : Finset ι)
@@ -253,7 +253,7 @@ theorem norm_eq_one_of_norm_prod_eq {K : Type*} [NormedField K] {ι : Type*} (s 
   rw [norm_prod] at h1
   exact eq_one_of_prod_eq_one s (fun i => ‖y i‖) (fun i _ => norm_nonneg _) hy h1
 
-/-- Step 2 of Theorem S.13: if `#(R/yR) = 1`, then `y` is a unit. -/
+/-- Step 2 of Theorem S.17: if `#(R/yR) = 1`, then `y` is a unit. -/
 theorem isUnit_of_card_quotient_eq_one {R : Type*} [CommRing R] (y : R)
     (h : Nat.card (R ⧸ Ideal.span {y}) = 1) : IsUnit y := by
   have hs : Subsingleton (R ⧸ Ideal.span {y}) := (Nat.card_eq_one_iff_unique.1 h).1
