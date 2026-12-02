@@ -305,8 +305,9 @@ four-core machine after the Mathlib cache download.
 
 ### Independent build
 
-On 2 December 2026 the main project, at `78b4629`, was built from a clean clone
-on a second machine, with 8863 jobs and 0 errors. On the same machine,
+On 2 December 2026 the main project was built from a clean clone on a second
+machine, first at `78b4629` (8863 jobs) and then at `65f54d7` (8865 jobs), both
+with 0 errors. On the same machine,
 Sernau's formal proof of the Riemann hypothesis and of the generalized Riemann
 hypothesis for Dirichlet L-functions, `lsernau/grh-lean`, was also built (9843
 jobs, 0 errors). Every theorem in both axiom reports depends only on `propext`,

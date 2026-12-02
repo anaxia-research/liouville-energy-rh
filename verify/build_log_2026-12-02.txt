@@ -27,3 +27,9 @@
 2026-12-02 18:01:36  liouville-energy-rh: lake build attempt 1 exit 0 (20 min)
 2026-12-02 18:01:53  liouville-energy-rh: axiom check exit 0 (see liouville-energy-rh.axioms.txt)
 2026-12-02 18:01:53  done
+2026-12-02 18:29:00  update run: liouville-energy-rh to latest main; LEAN_NUM_THREADS = 6
+2026-12-02 18:29:47  liouville-energy-rh: revision 78b4629883473ab8a320dddb4fc8a733ef972756 -> 65f54d749f9087bf58c801e00af3d71ce4735668; toolchain leanprover/lean4:v4.33.1
+2026-12-02 18:34:02  liouville-energy-rh: cache get exit 0 (4 min)
+2026-12-02 18:36:03  liouville-energy-rh: lake build attempt 1 exit 0 (2 min)
+2026-12-02 18:36:20  liouville-energy-rh: axiom check exit 0 (see liouville-energy-rh.axioms_update.txt)
+2026-12-02 18:36:20  update run done
