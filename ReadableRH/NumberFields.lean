@@ -11,14 +11,14 @@ Chebotarev density theorem, none of which is in Mathlib.
   `[0.874886, 0.874887]`; the exponents used in the paper (`δ♭ = 1 - B♭`, `1/δ♭ < 8`,
   `(2B♭ - 1)/4`, `(3 + B♭)/4`, `1/(2δ♭) < 4`) follow.
 * `interp_exponent`: the Phragmén–Lindelöf exponent of Theorem 43.4 (i).
-* `exists_threshold`: Lemma 43.8 (every `x ≥ A T^{1/δ} (log T)^{2/δ}` has
+* `exists_threshold`: Lemma 43.9 (every `x ≥ A T^{1/δ} (log T)^{2/δ}` has
   `x^δ ≥ C T (log x)^2`), with an explicit `A`.
-* `card_mul_log_two_le`: the counting step of Lemma 43.9.
-* `nonsplit_count`: the counting step of Theorem 43.10, from the Chebotarev inequalities of
+* `card_mul_log_two_le`: the counting step of Lemma 43.10.
+* `nonsplit_count`: the counting step of Theorem 43.11, from the Chebotarev inequalities of
   Frei, Sofos and Widmer taken as hypotheses.
-* `rayclass_count`: the counting step of Corollary 43.13, from the same inequality.
+* `rayclass_count`: the counting step of Corollary 43.14, from the same inequality.
 * `card_trace_le`, `card_GL2`, `trace_ratio_le`: the matrix counts in the proof of
-  Corollary 43.6 (a trace class of `GL₂(𝔽_p)` has at most `p³` elements, `GL₂(𝔽_p)` has
+  Corollary 43.7 (a trace class of `GL₂(𝔽_p)` has at most `p³` elements, `GL₂(𝔽_p)` has
   `(p² - 1)(p² - p)`, so the ratio is at most `2/p` for `p ≥ 3`).
 -/
 
@@ -71,7 +71,7 @@ theorem inv_δflat_lt_eight : 1 / δflat < 8 := by
 theorem inv_δflat_gt : (7.99 : ℝ) < 1 / δflat := by
   rw [lt_div_iff₀ δflat_pos]; linarith [δflat_bounds.2]
 
-/-- `1/(2δ♭) < 4`: the exponent of `|D|` in Corollary 43.14. -/
+/-- `1/(2δ♭) < 4`: the exponent of `|D|` in Corollary 43.15. -/
 theorem inv_two_δflat_lt_four : 1 / (2 * δflat) < 4 := by
   rw [div_lt_iff₀ (by linarith [δflat_pos])]; linarith [δflat_bounds.1]
 
@@ -98,7 +98,7 @@ theorem interp_exponent {σR σ : ℝ} (h : σR ≠ 1 / 2) :
   rw [h2, div_mul_eq_mul_div, div_eq_div_iff h4 two_ne_zero]
   ring
 
-/-! ## Lemma 43.8: the threshold -/
+/-! ## Lemma 43.9: the threshold -/
 
 private lemma add_le_two_mul {a b : ℝ} (ha : 1 ≤ a) (hb : 1 ≤ b) : a + b ≤ 2 * (a * b) := by
   nlinarith
@@ -173,7 +173,7 @@ private lemma exp_bound {δ C L : ℝ} (hδ : 0 < δ) (hL0 : 0 < L)
     _ ≤ (L * δ ^ 5) * L ^ 2 := mul_le_mul_of_nonneg_right key hL2
     _ = (δ * L) ^ 3 * δ ^ 2 := by ring
 
-/-- Lemma 43.8. For `0 < δ ≤ 1` and `C > 0` there is `A ≥ e¹⁶` such that every `T ≥ e` and
+/-- Lemma 43.9. For `0 < δ ≤ 1` and `C > 0` there is `A ≥ e¹⁶` such that every `T ≥ e` and
 every `x ≥ A T^{1/δ} (log T)^{2/δ}` satisfy `C T (log x)² ≤ x^δ`. -/
 theorem exists_threshold {δ C : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hC : 0 < C) :
     ∃ A : ℝ, exp 16 ≤ A ∧ ∀ T x : ℝ, exp 1 ≤ T →
@@ -265,7 +265,7 @@ theorem exists_threshold {δ C : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hC : 0 <
     linarith
   linarith
 
-/-! ## Lemma 43.9: counting ramified primes -/
+/-! ## Lemma 43.10: counting ramified primes -/
 
 /-- If every element of `S` has norm at least `2`, then `|S| log 2 ≤ ∑ log N`. -/
 theorem card_mul_log_two_le {ι : Type*} (S : Finset ι) (N : ι → ℝ)
@@ -273,11 +273,11 @@ theorem card_mul_log_two_le {ι : Type*} (S : Finset ι) (N : ι → ℝ)
   rw [← nsmul_eq_mul, ← sum_const]
   exact sum_le_sum fun i hi => log_le_log (by norm_num) (hN i hi)
 
-/-! ## Theorem 43.10: the counting step -/
+/-! ## Theorem 43.11: the counting step -/
 
-/-- The counting step of Theorem 43.10. The hypotheses `hK` and `h1` are the two inequalities
-of Theorem 43.7 (Frei, Sofos and Widmer) for `K/K` and for the class `{1}` of `L/K`; `hR` is
-Lemma 43.9; `hn` is Minkowski's bound; `hx` is Lemma 43.8 with `C = 192 c₁/δ`. Here
+/-- The counting step of Theorem 43.11. The hypotheses `hK` and `h1` are the two inequalities
+of Theorem 43.8 (Frei, Sofos and Widmer) for `K/K` and for the class `{1}` of `L/K`; `hR` is
+Lemma 43.10; `hn` is Minkowski's bound; `hx` is Lemma 43.9 with `C = 192 c₁/δ`. Here
 `ℓ = log x`, `logM = log M` and `logΔ = log Δ_K`. -/
 theorem nonsplit_count {δ c₁ x m logM logΔ nK πK π1 R Li : ℝ}
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hc : 1 ≤ c₁) (hm : 2 ≤ m) (hx1 : exp 1 ≤ x)
@@ -371,10 +371,10 @@ theorem nonsplit_count {δ c₁ x m logM logΔ nK πK π1 R Li : ℝ}
     field_simp; ring
   linarith
 
-/-! ## Corollary 43.13: the counting step -/
+/-! ## Corollary 43.14: the counting step -/
 
-/-- The counting step of Corollary 43.13. `hC` is Theorem 43.7 for the class `{σ_c}` of the ray
-class field (with `|C|/|G| = 1/h` and `log Δ_L ≤ h log Q`); `hx` is Lemma 43.8 with
+/-- The counting step of Corollary 43.14. `hC` is Theorem 43.8 for the class `{σ_c}` of the ray
+class field (with `|C|/|G| = 1/h` and `log Δ_L ≤ h log Q`); `hx` is Lemma 43.9 with
 `C = 192 c₁/δ` and `T = h log Q`. More than `√x` of the counted primes avoid the at most
 `2 log Q` primes dividing the modulus. -/
 theorem rayclass_count {δ c₁ x h logQ nK πC Li : ℝ}
@@ -462,7 +462,7 @@ theorem rayclass_count {δ c₁ x h logQ nK πC Li : ℝ}
   have hs1 : 1 ≤ √x := by rw [show (1:ℝ) = √1 by simp]; exact sqrt_le_sqrt hx1'
   nlinarith
 
-/-! ## Corollary 43.6: matrix counts in `GL₂(𝔽_p)` -/
+/-! ## Corollary 43.7: matrix counts in `GL₂(𝔽_p)` -/
 
 /-- A trace class of `GL₂(𝔽_p)` has at most `p³` elements: a matrix with given trace is
 determined by three of its entries. -/

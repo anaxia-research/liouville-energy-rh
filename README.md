@@ -84,7 +84,7 @@ These theorems are the parts of Sections 42 and 43 of the paper (Part V, number 
 do not need Hecke L-functions, class field theory or the Chebotarev density theorem. Mathlib has
 none of these, so the two inputs that use them enter as explicit hypotheses: Liu's
 half-plane (every Hecke L-function over every number field is zero-free on Re s > B♭) and
-the effective Chebotarev inequality of Frei, Sofos and Widmer (Theorem 43.7 of the paper).
+the effective Chebotarev inequality of Frei, Sofos and Widmer (Theorem 43.8 of the paper).
 Everything else in the arguments below is checked. All names except the first row are in
 the namespace `ReadableRH.NumberFields`, in
 [`ReadableRH/NumberFields.lean`](ReadableRH/NumberFields.lean).
@@ -94,11 +94,11 @@ the namespace `ReadableRH.NumberFields`, in
 | Coset identity | `ReadableRH.coset_sum_eq_zero`, `ReadableRH.fibre_sum_eq_zero`, `ReadableRH.abelianization_of_eq_iff` | If a function f on a finite group G is orthogonal to every one-dimensional character of G, then f sums to 0 over every coset of the commutator subgroup [G, G]. More generally, a function orthogonal to every character of a finite abelian group A along a map G → A sums to 0 over every fibre. |
 | Liu's constant B♭ | `exists_liu_root`, `Bflat`, `liuPoly_Bflat`, `δflat_bounds` | Liu's quartic 133488B⁴ − 376596B³ + 384534B² − 167541B + 26231 has a root B♭ in [0.874886, 0.874887], so δ♭ = 1 − B♭ lies in [0.125113, 0.125114]. |
 | Exponents of Part V | `inv_δflat_lt_eight`, `inv_two_δflat_lt_four`, `subconvex_exponent`, `langTrotter_exponent`, `interp_exponent` | 7.99 < 1/δ♭ < 8 and 1/(2δ♭) < 4; the subconvexity exponent (2B♭ − 1)/4 lies in [0.187443, 1/4); (3 + B♭)/4 = 1 − δ♭/4 < 0.96873; the Phragmén–Lindelöf interpolation exponent is (σ_R − σ)/2. |
-| Lemma 43.8 (threshold) | `exists_threshold` | For 0 < δ ≤ 1 and C > 0 there is A ≥ e¹⁶ such that C T (log x)² ≤ x^δ whenever T ≥ e and x ≥ A T^{1/δ} (log T)^{2/δ}. |
-| Lemma 43.9 (ramified primes) | `card_mul_log_two_le` | A finite set of prime ideals of norm at least 2 has at most (1/log 2) Σ log N𝔭 elements. |
-| Theorem 43.10 (primes that do not split completely) | `nonsplit_count` | From the Chebotarev inequalities for K/K and for the class {1} of L/K, the bound for the ramified prime ideals that Lemma 43.9 gives and the bound for the degree (all three taken as hypotheses), at least x/(4 log x) prime ideals of norm at most x are unramified and not split completely, for every x past the threshold of Lemma 43.8. |
-| Corollary 43.13 (least prime ideal in a ray class) | `rayclass_count` | From the Chebotarev inequality for one class of the ray class field, at least x/(4h log x) prime ideals of norm at most x lie in the class, and more than √x + 2 log Q of them, for every x past the threshold. |
-| Corollary 43.6 (matrix counts) | `card_trace_le`, `card_GL2`, `trace_ratio_le` | A trace class of GL₂(𝔽_p) has at most p³ elements, \|GL₂(𝔽_p)\| = (p² − 1)(p² − p), and for p ≥ 3 the ratio is at most 2/p. |
+| Lemma 43.9 (threshold) | `exists_threshold` | For 0 < δ ≤ 1 and C > 0 there is A ≥ e¹⁶ such that C T (log x)² ≤ x^δ whenever T ≥ e and x ≥ A T^{1/δ} (log T)^{2/δ}. |
+| Lemma 43.10 (ramified primes) | `card_mul_log_two_le` | A finite set of prime ideals of norm at least 2 has at most (1/log 2) Σ log N𝔭 elements. |
+| Theorem 43.11 (primes that do not split completely) | `nonsplit_count` | From the Chebotarev inequalities for K/K and for the class {1} of L/K, the bound for the ramified prime ideals that Lemma 43.10 gives and the bound for the degree (all three taken as hypotheses), at least x/(4 log x) prime ideals of norm at most x are unramified and not split completely, for every x past the threshold of Lemma 43.9. |
+| Corollary 43.14 (least prime ideal in a ray class) | `rayclass_count` | From the Chebotarev inequality for one class of the ray class field, at least x/(4h log x) prime ideals of norm at most x lie in the class, and more than √x + 2 log Q of them, for every x past the threshold. |
+| Corollary 43.7 (matrix counts) | `card_trace_le`, `card_GL2`, `trace_ratio_le` | A trace class of GL₂(𝔽_p) has at most p³ elements, \|GL₂(𝔽_p)\| = (p² − 1)(p² − p), and for p ≥ 3 the ratio is at most 2/p. |
 
 ### Totally real and CM fields
 
@@ -133,7 +133,7 @@ the first field outside its reach is ℚ(∛2).
 
 ### CM fields of small relative class number
 
-Theorem 44.16 of the paper: for every CM field K of degree 2n, log h⁻(K) > 0.2766 n − 13.797.
+Theorem 44.17 of the paper: for every CM field K of degree 2n, log h⁻(K) > 0.2766 n − 13.797.
 So h⁻(K) ≥ 2 once [K : ℚ] ≥ 100, and every CM field with class number one has degree at most
 98 (Lee and Kwon obtained 104 under the extended Riemann hypothesis). The proof uses the
 Riemann hypothesis for ζ_K and ζ_k, k the maximal totally real subfield, from the theorem of
@@ -147,17 +147,17 @@ hypotheses with the enclosures computed in ball arithmetic by `julia/cm/cm_degre
 [Openproblemsforfieldsmedal1](https://github.com/anaxia-research/Openproblemsforfieldsmedal1).
 The namespace `ReadableRH.CMClassNumber`, in
 [`ReadableRH/CMClassNumber.lean`](ReadableRH/CMClassNumber.lean), checks the finite facts
-behind Remark 44.22 about the list of normal CM fields with class number one of Hofmann and
+behind Remark 44.23 about the list of normal CM fields with class number one of Hofmann and
 Sircana (arXiv:2011.12089).
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
-| Lemma 44.18 (single terms) | `dist_sq_identity`, `log_one_add_ge`, `term_lower`, `term_upper`, `recip_bound` | (s − 1/2)² + y = (1/4 + y) + s(s − 1); log(1 + z) ≥ z/(1 + z); for 0 ≤ x ≤ 1/2, a² ≥ 1/4, y ≥ 0: x(y − a²)/(a² + y)² ≤ log(1 + x/(1/4 + y)) ≤ x/(1/4 + y); and (1/2)/(1/4 + y) ≤ (2σ₁ − 1)(σ₁ − 1/2)/((σ₁ − 1/2)² + y) for σ₁ ≥ 1. |
-| Theorem 44.16 (combination, (44.9)) | `combine` | If αL − βL_k + R ≤ Q with α ≥ 0, L ≥ 2L_k, L_k ≥ P and 2α − β ≥ 0, then (2α − β)P + R ≤ Q. |
-| Proposition 44.21 (final arithmetic) | `a_pos`, `slope`, `const0`, `V_pos` | The coefficient a is positive, and from the enclosures of the constants (with Mathlib's bounds for π and log 2) the slope of V(n) exceeds 0.2766, its constant term exceeds −13.797, and V(n) > 0 for every n ≥ 50. |
-| Remark 44.22 (centre of S₃) | `perm3_center_trivial` | The symmetric group on three letters has trivial centre, so the Hilbert class field of ℚ(√−23) has no central complex conjugation. |
-| Remark 44.22 (discriminant bounds) | `disc_bound_16` … `disc_bound_96`, `disc_bound_56_short`, `disc_bound_88_short`, `disc_bound_56_fixed`, `disc_bound_88_fixed` | α(d)^d ≤ B(d) for the root-discriminant bounds of Lee and Kwon in nine degrees; for d = 56 and d = 88 the stated bounds 10^103 and 10^152 lie below α(d)^d, and 10^104 and 10^153 cover them. |
-| Remark 44.22 (counts) | `sum_hOne`, `sum_hMinusOne`, `split_hOne`, `split_hMinusOne` | The tables of Hofmann and Sircana add up to 227 normal CM fields with class number one and 368 with relative class number one, split 172 + 55 and 302 + 66 into abelian and non-abelian fields. |
+| Lemma 44.19 (single terms) | `dist_sq_identity`, `log_one_add_ge`, `term_lower`, `term_upper`, `recip_bound` | (s − 1/2)² + y = (1/4 + y) + s(s − 1); log(1 + z) ≥ z/(1 + z); for 0 ≤ x ≤ 1/2, a² ≥ 1/4, y ≥ 0: x(y − a²)/(a² + y)² ≤ log(1 + x/(1/4 + y)) ≤ x/(1/4 + y); and (1/2)/(1/4 + y) ≤ (2σ₁ − 1)(σ₁ − 1/2)/((σ₁ − 1/2)² + y) for σ₁ ≥ 1. |
+| Theorem 44.17 (combination, (44.9)) | `combine` | If αL − βL_k + R ≤ Q with α ≥ 0, L ≥ 2L_k, L_k ≥ P and 2α − β ≥ 0, then (2α − β)P + R ≤ Q. |
+| Proposition 44.22 (final arithmetic) | `a_pos`, `slope`, `const0`, `V_pos` | The coefficient a is positive, and from the enclosures of the constants (with Mathlib's bounds for π and log 2) the slope of V(n) exceeds 0.2766, its constant term exceeds −13.797, and V(n) > 0 for every n ≥ 50. |
+| Remark 44.23 (centre of S₃) | `perm3_center_trivial` | The symmetric group on three letters has trivial centre, so the Hilbert class field of ℚ(√−23) has no central complex conjugation. |
+| Remark 44.23 (discriminant bounds) | `disc_bound_16` … `disc_bound_96`, `disc_bound_56_short`, `disc_bound_88_short`, `disc_bound_56_fixed`, `disc_bound_88_fixed` | α(d)^d ≤ B(d) for the root-discriminant bounds of Lee and Kwon in nine degrees; for d = 56 and d = 88 the stated bounds 10^103 and 10^152 lie below α(d)^d, and 10^104 and 10^153 cover them. |
+| Remark 44.23 (counts) | `sum_hOne`, `sum_hMinusOne`, `split_hOne`, `split_hMinusOne` | The tables of Hofmann and Sircana add up to 227 normal CM fields with class number one and 368 with relative class number one, split 172 + 55 and 302 + 66 into abelian and non-abelian fields. |
 
 ### Brumer–Stark at the prime 2: inclusion implies equality
 
@@ -232,6 +232,28 @@ says that every colouring has a monochromatic copy of H, and `ramsey H` is the l
 | Theorem 38.4 (monotonicity) | `isContained_widen`, `ramsey_le_of_isContained`, `Arrow.of_isContained` | S_c(n, m) ⊆ S_c(n, m′) for m ≤ m′, so r(S_c(n, m)) ≤ r(S_c(n, m′)). |
 | Theorem 38.4 (i), n ≥ 3p − 4 | `even_of_KKKV` | From the theorem of Karamchedu, Karamchedu, Klawe and Vindas-Meléndez for m ≥ p − 2, the even identity holds for n ≥ 3p − 4 and every m. |
 | Theorem 38.4 (i), (ii), long links | `even_of_MPY`, `odd_of_MPY`, `even_cases` | From the theorem of Montgomery, Pavez-Signé and Yan, both identities hold when n + 1 ≤ γ\|S\|; `even_cases` combines the three cases of (i). |
+
+### Goldbach numbers in short intervals and families of number fields
+
+Corollary 33.30 of the paper: under the Riemann hypothesis, every interval
+(x, x + 197 log² x] with x ≥ 2 contains an even integer that is a sum of two odd primes.
+The analytic input is Selberg's integral in the explicit form of Chirre and Hagen
+(Lemma 33.31); below 4 · 10¹⁸ the corollary follows from the verification of Goldbach's
+conjecture by Oliveira e Silva, Herzog and Pardi. Theorem 43.6 is the generalized
+Brauer–Siegel theorem for all number fields, from the zero-free region of Theorem 43.2, and
+Theorem 44.14 gives the basic inequality of Tsfasman and Vlăduţ and its consequences for
+families of totally real and CM fields. The analytic inputs are not formalized; the finite
+steps are checked in the namespace `ReadableRH.GoldbachFamilies`, in
+[`ReadableRH/GoldbachFamilies.lean`](ReadableRH/GoldbachFamilies.lean). There
+`g x u = u² (1 − u/x)` is the weight of the proof of Corollary 33.30.
+
+| Statement | Lean theorem | What is proved |
+|---|---|---|
+| Corollary 33.30 (the grid) | `pair_sum`, `grid_bounds` | If p lies in G_k = (x/2 + kh/2, x/2 + (k+1)h/2] and q in G_{−k}, then x < p + q ≤ x + h; the grid indices with \|k\| ≤ K stay inside [ax, (1 − a)x]. |
+| Corollary 33.30 (the weight) | `g_mirror_identity`, `g_mirror`, `g_mono`, `g_integral` | g(x − u) ≥ g(u) and g is increasing on [0, x/2], and ∫₀^{x/2} g = 5x³/192. |
+| Corollary 33.30 (the constants) | `log_two_e18_lt`, `h_lt`, `small_h`, `final_ineq` | log(2 · 10¹⁸) < 42.15; 197 log² x < 2 · 10⁻¹³ x for x ≥ 2 · 10¹⁸; 197 log² 2 > 94; and the final contradiction 2.5571(1 + δ) < 98.5(5/192 − 8a³/3) for δ < a = 10⁻¹³. |
+| Theorem 43.6 (Minkowski's bound) | `minkowski_step` | n/5 ≤ n(1 + ½ log(π/4)) − 1 − ½ log n for every integer n ≥ 2, the arithmetic step of g(K) ≥ n/5. |
+| Theorem 44.14 (ii) | `lp_bound`, `lp_bound_real`, `constants_cmp` | If Aφ_R + Bφ_C ≤ 1, then φ_R log 2 + φ_C log 2π ≤ (log 2π)/B, and φ_R log 2 ≤ (log 2)/A when φ_C = 0; here log 2 · B < log 2π · A for A = log √(8π) + π/4 + γ/2 and B = log 8π + γ. |
 
 ### The reach of the method over an arbitrary number field
 
@@ -329,8 +351,8 @@ ReadableRH/
   NumberFields.lean     Liu's constant, exponents, threshold and counting steps of Part V,
                         matrix counts in GL₂(𝔽_p)
   TotallyRealCM.lean    complex conjugation, characters and the test function of Section 44
-  CMDegreeBound.lean    single terms, combination step and final arithmetic of Theorem 44.16
-  CMClassNumber.lean    discriminant bounds, counts and the centre of S₃ (Remark 44.22)
+  CMDegreeBound.lean    single terms, combination step and final arithmetic of Theorem 44.17
+  CMClassNumber.lean    discriminant bounds, counts and the centre of S₃ (Remark 44.23)
   BrumerStarkTwo.lean   finite steps of Theorem S.17 (Brumer–Stark at the prime 2, step (2))
   CocycleCriterion.lean cocycles, the augmentation ideal and coinflation (Proposition S.13,
                         Lemmas S.14, S.15: the cocycle criterion (1)(d))
@@ -338,6 +360,8 @@ ReadableRH/
                         cyclic 2-groups and odd characters (Lemma S.22, Corollary S.23);
                         induced and permutation characters (Theorem 45.9, Proposition 45.10)
   DoubleStarRamsey.lean Ramsey numbers of linked double stars (Subsection 38.2)
+  GoldbachFamilies.lean Goldbach numbers in short intervals (Corollary 33.30); families of
+                        number fields (Theorems 43.6, 44.14)
   Main.lean             window bound ⇒ RH and GRH
 Axioms.lean             #print axioms for the theorems above
 corollaries/            consequences (Lean 4.34.1); list in corollaries/README.md
