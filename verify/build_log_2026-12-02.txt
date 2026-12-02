@@ -1,0 +1,29 @@
+2026-12-02 13:24:39  start; machine DESKTOP-VS7DF9S; cores 16
+2026-12-02 13:24:39  memory GB: 15.7
+2026-12-02 13:24:39  free GB on D: 107.4
+2026-12-02 13:24:39  git: git version 2.53.0.windows.2
+2026-12-02 13:24:39  elan: elan 4.2.1 (3d5138e15 2026-03-18)
+2026-12-02 13:24:39  grh-lean: cloning https://github.com/lsernau/grh-lean
+2026-12-02 13:25:28  grh-lean: revision 72fead102f663d5c7a407964a13dc0cf9d977207; toolchain leanprover/lean4:v4.35.0
+2026-12-02 13:53:10  grh-lean: cache get exit 0 (28 min)
+2026-12-02 14:05:14  grh-lean: lake build exit 1 (12 min)
+2026-12-02 14:05:14  liouville-energy-rh: cloning https://github.com/anaxia-research/liouville-energy-rh
+2026-12-02 14:06:02  liouville-energy-rh: revision 78b4629883473ab8a320dddb4fc8a733ef972756; toolchain leanprover/lean4:v4.33.1
+2026-12-02 14:17:14  liouville-energy-rh: cache get exit 0 (11 min)
+2026-12-02 14:19:08  liouville-energy-rh: lake build exit 1 (2 min)
+2026-12-02 14:19:08  done
+2026-12-02 15:26:42  start; machine DESKTOP-VS7DF9S; cores 16
+2026-12-02 15:26:42  memory GB: 15.7
+2026-12-02 15:26:42  free GB on D: 92.2
+2026-12-02 15:26:42  second run: LEAN_NUM_THREADS = 6, up to 4 attempts per project
+2026-12-02 15:26:42  git: git version 2.53.0.windows.2
+2026-12-02 15:26:42  elan: elan 4.2.1 (3d5138e15 2026-03-18)
+2026-12-02 15:26:42  grh-lean: revision 72fead102f663d5c7a407964a13dc0cf9d977207; toolchain leanprover/lean4:v4.35.0
+2026-12-02 15:32:00  grh-lean: cache get exit 0 (5 min)
+2026-12-02 17:36:43  grh-lean: lake build attempt 1 exit 0 (125 min)
+2026-12-02 17:37:03  grh-lean: axiom check exit 0 (see grh-lean.axioms.txt)
+2026-12-02 17:37:03  liouville-energy-rh: revision 78b4629883473ab8a320dddb4fc8a733ef972756; toolchain leanprover/lean4:v4.33.1
+2026-12-02 17:41:37  liouville-energy-rh: cache get exit 0 (5 min)
+2026-12-02 18:01:36  liouville-energy-rh: lake build attempt 1 exit 0 (20 min)
+2026-12-02 18:01:53  liouville-energy-rh: axiom check exit 0 (see liouville-energy-rh.axioms.txt)
+2026-12-02 18:01:53  done
