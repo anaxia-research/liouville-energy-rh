@@ -11,3 +11,5 @@ import ReadableRH.CMClassNumber
 import ReadableRH.CMDegreeBound
 import ReadableRH.BrumerStarkTwo
 import ReadableRH.TwoGroupsAndReach
+import ReadableRH.DoubleStarRamsey
+import ReadableRH.CocycleCriterion

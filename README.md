@@ -162,32 +162,76 @@ Sircana (arXiv:2011.12089).
 ### Brumer–Stark at the prime 2: inclusion implies equality
 
 Appendix S of the paper reduces the input of Axiom Math at the prime 2 to the theorem of
-Dasgupta, Kakde, Silliman and Wang on Fitting ideals of Ritter–Weiss modules, and Theorem S.13
+Dasgupta, Kakde, Silliman and Wang on Fitting ideals of Ritter–Weiss modules, and Theorem S.17
 proves in full the step of that theorem which turns an inclusion of Fitting ideals into an
 equality. The proof compares orders of finite modules with the class number formula. When the
-Galois group is a 2-group, Lemma S.18 obtains the orders of the components directly from the
-class number formula, and Corollary S.19 then needs the inclusion for one field and one pair
+Galois group is a 2-group, Lemma S.22 obtains the orders of the components directly from the
+class number formula, and Corollary S.23 then needs the inclusion for one field and one pair
 only. Mathlib has no Ritter–Weiss modules, Stickelberger elements or L-values at s = 0, so
 those inputs are not formalized; the finite algebraic steps are checked in the namespace
 `ReadableRH.BrumerStarkTwo`, in [`ReadableRH/BrumerStarkTwo.lean`](ReadableRH/BrumerStarkTwo.lean),
-and, for the rows on Lemma S.18 and Corollary S.19, in the namespace
+and, for the rows on Lemma S.22 and Corollary S.23, in the namespace
 `ReadableRH.TwoGroupsAndReach`, in [`ReadableRH/TwoGroupsAndReach.lean`](ReadableRH/TwoGroupsAndReach.lean).
-The orbits of Lemma S.18 are orbits of the Galois group, which acts on the values of a
+The orbits of Lemma S.22 are orbits of the Galois group, which acts on the values of a
 character by ζ ↦ ζ^k; the Lean theorems give the orbit under these powers, and the fact that
 every odd k occurs (the irreducibility of the cyclotomic polynomial Φ_{2^n} over ℚ₂) is not
 formalized.
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
-| Theorem S.13, Step 1 (every inequality is an equality) | `eq_of_le_of_prod_eq`, `eq_of_le_of_prod_eq_nat` | If 0 < a_i ≤ b_i for every i in a finite set and the products agree, then a_i = b_i for every i (over ℝ and over ℕ). |
-| Theorem S.13, Step 1 (units 1 − σ_v) | `cyclotomic_eval_one_dvd`, `cyclotomic_eval_one_odd` | Φ_m(1) divides m for m > 1, so it is odd for odd m > 1, and 1 − ζ is a 2-adic unit for every root of unity ζ ≠ 1 of odd order. |
-| Theorem S.13, Step 2 (equality of ideals) | `ideal_eq_of_le_of_card_eq` | If I ≤ J are ideals with R/I finite and #(R/I) = #(R/J), then I = J. |
-| Theorem S.13, Step 3 (lifting units) | `isUnit_of_isUnit_surj` | In a local ring, an element whose image under a surjection onto a nonzero ring is a unit is a unit. |
-| Lemma S.15 (cyclic groups) | `cyclic_unique_order_two`, `cyclic_subgroup_even_mem` | A finite cyclic group has at most one element of order two, and every subgroup of even order contains it. |
-| Lemma S.18 (the element c) | `existsUnique_orderOf_eq_two`, `orderOf_pow_two_pow_pred`, `mem_of_ne_bot`, `mem_of_exists_apply_ne_one` | A cyclic group of order 2^n, n ≥ 1, has exactly one element c of order 2, namely g^(2^(n−1)) for a generator g. Every nontrivial subgroup contains c, so every decomposition group on which a character is nontrivial contains c. |
-| Lemma S.18 (odd characters) | `injective_iff_apply_ne_one`, `apply_eq_neg_one_iff_injective` | A character α of such a group is faithful if and only if α(c) ≠ 1, and, with values in a domain in which 2 ≠ 0, if and only if α(c) = −1. |
-| Lemma S.18 (one orbit) | `exists_odd_pow_eq`, `card_injective_characters` | Any two odd characters with values in a domain differ by an odd power, β = α^k, so the odd characters form one orbit under g ↦ g^k with k odd; if there is one, there are exactly 2^(n−1). |
-| Corollary S.19 (Step 2 of Theorem S.13 for one field and one pair) | `eq_one_of_prod_eq_one`, `norm_eq_one_of_norm_prod_eq`, `isUnit_of_card_quotient_eq_one` | If 0 ≤ b_i ≤ 1 and ∏ b_i = 1, then every b_i = 1. So \|∏ α(Θy)\| = \|∏ α(Θ)\| ≠ 0 with \|α(y)\| ≤ 1 for every α in an orbit gives \|α(y)\| = 1 for every α in it, in any normed field. If #(R/yR) = 1, then y is a unit. |
+| Theorem S.17, Step 1 (every inequality is an equality) | `eq_of_le_of_prod_eq`, `eq_of_le_of_prod_eq_nat` | If 0 < a_i ≤ b_i for every i in a finite set and the products agree, then a_i = b_i for every i (over ℝ and over ℕ). |
+| Theorem S.17, Step 1 (units 1 − σ_v) | `cyclotomic_eval_one_dvd`, `cyclotomic_eval_one_odd` | Φ_m(1) divides m for m > 1, so it is odd for odd m > 1, and 1 − ζ is a 2-adic unit for every root of unity ζ ≠ 1 of odd order. |
+| Theorem S.17, Step 2 (equality of ideals) | `ideal_eq_of_le_of_card_eq` | If I ≤ J are ideals with R/I finite and #(R/I) = #(R/J), then I = J. |
+| Theorem S.17, Step 3 (lifting units) | `isUnit_of_isUnit_surj` | In a local ring, an element whose image under a surjection onto a nonzero ring is a unit is a unit. |
+| Lemma S.19 (cyclic groups) | `cyclic_unique_order_two`, `cyclic_subgroup_even_mem` | A finite cyclic group has at most one element of order two, and every subgroup of even order contains it. |
+| Lemma S.22 (the element c) | `existsUnique_orderOf_eq_two`, `orderOf_pow_two_pow_pred`, `mem_of_ne_bot`, `mem_of_exists_apply_ne_one` | A cyclic group of order 2^n, n ≥ 1, has exactly one element c of order 2, namely g^(2^(n−1)) for a generator g. Every nontrivial subgroup contains c, so every decomposition group on which a character is nontrivial contains c. |
+| Lemma S.22 (odd characters) | `injective_iff_apply_ne_one`, `apply_eq_neg_one_iff_injective` | A character α of such a group is faithful if and only if α(c) ≠ 1, and, with values in a domain in which 2 ≠ 0, if and only if α(c) = −1. |
+| Lemma S.22 (one orbit) | `exists_odd_pow_eq`, `card_injective_characters` | Any two odd characters with values in a domain differ by an odd power, β = α^k, so the odd characters form one orbit under g ↦ g^k with k odd; if there is one, there are exactly 2^(n−1). |
+| Corollary S.23 (Step 2 of Theorem S.17 for one field and one pair) | `eq_one_of_prod_eq_one`, `norm_eq_one_of_norm_prod_eq`, `isUnit_of_card_quotient_eq_one` | If 0 ≤ b_i ≤ 1 and ∏ b_i = 1, then every b_i = 1. So \|∏ α(Θy)\| = \|∏ α(Θ)\| ≠ 0 with \|α(y)\| ≤ 1 for every α in an orbit gives \|α(y)\| = 1 for every α in it, in any normed field. If #(R/yR) = 1, then y is a unit. |
+
+### Brumer–Stark at the prime 2: the cocycle criterion
+
+Subsection S.6 of the paper proves property (1)(d) of the Ritter–Weiss module, the cocycle
+criterion (Proposition S.13): a 1-cocycle κ : G_F → N with the stated local conditions gives
+a homomorphism of G-modules ∇ → N whose image is generated by κ(G_F) and the elements x_v.
+The proof works at one finite level L/F, where it needs three lemmas: cocycles and the
+augmentation ideal (Lemma S.14), coinflation for a normal subgroup (Lemma S.15) and duality at a
+finite level (Lemma S.16). Mathlib has no Tate sequences, idele class groups or reciprocity
+maps, so Lemma S.16 and the local symbols are not formalized; the group theory is checked
+in the namespace `ReadableRH.Cocycle`, in
+[`ReadableRH/CocycleCriterion.lean`](ReadableRH/CocycleCriterion.lean). There a group X acts on
+an abelian group A, `IsCocycle κ` says κ(gh) = κ(g) + g κ(h), `phi κ` is the map
+Σ n_g [g] ↦ Σ n_g κ(g) on ℤ[X], and `aug` is the augmentation.
+
+| Statement | Lean theorem | What is proved |
+|---|---|---|
+| Lemma S.14 (i) | `map_one`, `map_inv`, `phi_basis`, `phi_lmul`, `phi_lmul_of_aug` | κ(1) = 0 and κ(g⁻¹) = −g⁻¹κ(g); φ(g − 1) = κ(g) and φ([h]z) = ε(z)κ(h) + hφ(z), so φ is X-linear on the augmentation ideal. |
+| Lemma S.14 (i), coboundaries | `phi_coboundary_of_aug` | If κ(g) = (g − 1)x for all g, then φ(z) = zx on the augmentation ideal. |
+| Lemma S.14 (ii) | `map_mul_of_mem`, `map_mul_comm`, `map_conj`, `phi_lmul_sub_of_aug` | On a subgroup Γ acting trivially, κ is a homomorphism, κ(γγ′) = κ(γ′γ), κ(gγg⁻¹) = gκ(γ), and φ((γ − 1)z) = 0 for z in the augmentation ideal. |
+| Proposition S.13 (the finite level) | `kerOn_normal`, `map_mul_kerOn`, `map_kerOn_mul` | For a normal subgroup Γ acting trivially, the elements of Γ killed by κ form a normal subgroup K₀, and κ is constant on the cosets of K₀, so it is inflated from X/K₀. |
+| Lemma S.15 (coinflation) | `smul_normElt`, `normElt_of_fixed` | For a finite normal subgroup Γ, the norm element a ↦ Σ_{γ∈Γ} γa commutes with the action of X, and it is multiplication by \|Γ\| on elements fixed by Γ. |
+
+### Ramsey numbers of linked double stars
+
+Subsection 38.2 of the paper proves the two conjectures of Karamchedu, Karamchedu, Klawe and
+Vindas-Meléndez on the Ramsey numbers of linked double stars S_c(n, m) for long links, and the
+even one also for n ≥ 3p − 4 (Theorem 38.4). The lower bound is Burr's (Lemma 38.5), proved
+here; the upper bound for long links is the theorem of Montgomery, Pavez-Signé and Yan on
+Ramsey numbers of trees with bounded degree (Theorem 38.6), and for m ≥ p − 2 the theorem of
+Karamchedu, Karamchedu, Klawe and Vindas-Meléndez. Both published theorems enter as explicit
+hypotheses, `MPYStatement` and `KKKVStatement`, and everything else is checked in the
+namespace `ReadableRH.DoubleStar`, in
+[`ReadableRH/DoubleStarRamsey.lean`](ReadableRH/DoubleStarRamsey.lean). There `S c n m` is the
+linked double star, a colouring of K_N is a graph on `Fin N` (its red edges), `Arrow H N`
+says that every colouring has a monochromatic copy of H, and `ramsey H` is the least such N.
+
+| Statement | Lean theorem | What is proved |
+|---|---|---|
+| Lemma 38.5 (Burr's colouring) | `not_arrow_even`, `not_arrow_odd`, `le_ramsey_even`, `le_ramsey_odd`, `le_ramsey_of_not_arrow` | The colouring of K_N, N ≤ 2t₁ − 2, that is red inside two parts and blue between them has no monochromatic S_{2p}(n, m) (t₁ = p + n) or S_{2p+1}(n, m) (t₁ = p + n + m); so r(S) ≥ 2t₁ − 1. |
+| Theorem 38.4 (the trees) | `connected_S`, `card_edgeSet_S`, `isTree_S`, `degree_le` | S_c(n, m) is a tree, and its degrees are at most n + 1 when m ≤ n and c ≥ 2. |
+| Theorem 38.4 (monotonicity) | `isContained_widen`, `ramsey_le_of_isContained`, `Arrow.of_isContained` | S_c(n, m) ⊆ S_c(n, m′) for m ≤ m′, so r(S_c(n, m)) ≤ r(S_c(n, m′)). |
+| Theorem 38.4 (i), n ≥ 3p − 4 | `even_of_KKKV` | From the theorem of Karamchedu, Karamchedu, Klawe and Vindas-Meléndez for m ≥ p − 2, the even identity holds for n ≥ 3p − 4 and every m. |
+| Theorem 38.4 (i), (ii), long links | `even_of_MPY`, `odd_of_MPY`, `even_cases` | From the theorem of Montgomery, Pavez-Signé and Yan, both identities hold when n + 1 ≤ γ\|S\|; `even_cases` combines the three cases of (i). |
 
 ### The reach of the method over an arbitrary number field
 
@@ -276,10 +320,13 @@ ReadableRH/
   TotallyRealCM.lean    complex conjugation, characters and the test function of Section 44
   CMDegreeBound.lean    single terms, combination step and final arithmetic of Theorem 44.16
   CMClassNumber.lean    discriminant bounds, counts and the centre of S₃ (Remark 44.22)
-  BrumerStarkTwo.lean   finite steps of Theorem S.13 (Brumer–Stark at the prime 2, step (2))
+  BrumerStarkTwo.lean   finite steps of Theorem S.17 (Brumer–Stark at the prime 2, step (2))
+  CocycleCriterion.lean cocycles, the augmentation ideal and coinflation (Proposition S.13,
+                        Lemmas S.14, S.15: the cocycle criterion (1)(d))
   TwoGroupsAndReach.lean
-                        cyclic 2-groups and odd characters (Lemma S.18, Corollary S.19);
+                        cyclic 2-groups and odd characters (Lemma S.22, Corollary S.23);
                         induced and permutation characters (Theorem 45.9, Proposition 45.10)
+  DoubleStarRamsey.lean Ramsey numbers of linked double stars (Subsection 38.2)
   Main.lean             window bound ⇒ RH and GRH
 Axioms.lean             #print axioms for the theorems above
 corollaries/            consequences (Lean 4.34.1); list in corollaries/README.md
