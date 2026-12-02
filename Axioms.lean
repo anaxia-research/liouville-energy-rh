@@ -151,3 +151,17 @@ import ReadableRH
 #print axioms ReadableRH.Cocycle.map_kerOn_mul
 #print axioms ReadableRH.Cocycle.smul_normElt
 #print axioms ReadableRH.Cocycle.normElt_of_fixed
+#print axioms ReadableRH.GoldbachFamilies.pair_sum
+#print axioms ReadableRH.GoldbachFamilies.grid_bounds
+#print axioms ReadableRH.GoldbachFamilies.g_mirror_identity
+#print axioms ReadableRH.GoldbachFamilies.g_mirror
+#print axioms ReadableRH.GoldbachFamilies.g_mono
+#print axioms ReadableRH.GoldbachFamilies.g_integral
+#print axioms ReadableRH.GoldbachFamilies.log_two_e18_lt
+#print axioms ReadableRH.GoldbachFamilies.h_lt
+#print axioms ReadableRH.GoldbachFamilies.small_h
+#print axioms ReadableRH.GoldbachFamilies.final_ineq
+#print axioms ReadableRH.GoldbachFamilies.minkowski_step
+#print axioms ReadableRH.GoldbachFamilies.lp_bound
+#print axioms ReadableRH.GoldbachFamilies.lp_bound_real
+#print axioms ReadableRH.GoldbachFamilies.constants_cmp
