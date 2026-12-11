@@ -14,3 +14,5 @@ import ReadableRH.TwoGroupsAndReach
 import ReadableRH.DoubleStarRamsey
 import ReadableRH.CocycleCriterion
 import ReadableRH.GoldbachFamilies
+import ReadableRH.ResidualFactor
+import ReadableRH.Shuttle23
