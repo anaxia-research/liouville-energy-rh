@@ -30,8 +30,10 @@ are identical.
 Files [`GaloisGRH/Consequences.lean`](GaloisGRH/Consequences.lean),
 [`GaloisGRH/WeightTwo.lean`](GaloisGRH/WeightTwo.lean),
 [`GaloisGRH/Windows.lean`](GaloisGRH/Windows.lean),
-[`GaloisGRH/WeightTwoWindows.lean`](GaloisGRH/WeightTwoWindows.lean) and
-[`GaloisGRH/StampFunction.lean`](GaloisGRH/StampFunction.lean), namespace `GaloisGRH`.
+[`GaloisGRH/WeightTwoWindows.lean`](GaloisGRH/WeightTwoWindows.lean),
+[`GaloisGRH/FirstWindow.lean`](GaloisGRH/FirstWindow.lean),
+[`GaloisGRH/StampFunction.lean`](GaloisGRH/StampFunction.lean) and
+[`GaloisGRH/GlobalCertificate.lean`](GaloisGRH/GlobalCertificate.lean), namespace `GaloisGRH`.
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
@@ -56,7 +58,9 @@ Files [`GaloisGRH/Consequences.lean`](GaloisGRH/Consequences.lean),
 | The overlap term (Proposition 44.23) | `two_mul_abs_le_sq_add_sq` | 2\|xy\| ≤ x² + y². |
 | The window of the primes 2 and 3 (Proposition 44.23) | `window_log_four`, `abs_le_three_of_sq_le_twelve` | The integers n ≥ 2 with log n < log 4 are 2 and 3; an integer a with a² ≤ 12 has \|a\| ≤ 3 (Hasse's bound at 3). |
 | The first window in every weight (Proposition 44.25) | `one_sub_exp_neg_sub_mul_pos` | 1 − e^{−u} − u e^{−u} > 0 for u > 0, so the constant of the first window increases with the weight. |
+| The first window for every character (Proposition 44.25) | `dirichlet_even_mod_one`, `dirichlet_even_mod_two`, `neg_one_pow_odd_ne_one`, `no_odd_weight_mod_le_two` | Every Dirichlet character of modulus 1 or 2 is even, so a newform of odd weight, whose character satisfies χ(−1) = (−1)^k, has level at least 3. |
 | Bhattacharjee's stamp function (Proposition 44.26, Appendix W) | `stamp_antitone`, `antitone_neg_of_neg`, `no_uniform_positive_stamp`, `add_sq_le_two_mul` | The infimum over nested windows is non-increasing in the length; a non-increasing function negative at one length stays negative beyond it; a function tending to 0 has no positive constant below it; (a + b)² ≤ 2a² + 2b². |
+| Bhattacharjee's global certificate (Appendix X) | `margin_of_pointwise`, `mass_at_real_ordinate`, `norm_sq_le_one_add_sq`, `margins_eventually_small`, `small_of_tendsto_zero` | A pointwise margin passes to every nonnegative average (Lemma X.2(b)); at a real ordinate the mass is w·w̄ = \|w\|²; \|1/2 + iγ\|² ≤ 1 + γ²; margins below a non-increasing stamp that falls below every positive number are eventually below every positive number (Theorem X.4(iv)). |
 
 ## Building
 
@@ -69,9 +73,11 @@ lake env lean Check/AxiomsCons.lean
 lake env lean Check/AxiomsW2.lean
 lake env lean Check/AxiomsWin.lean
 lake env lean Check/AxiomsWt2.lean
+lake env lean Check/AxiomsFW.lean
+lake env lean Check/AxiomsGC.lean
 ```
 
-The library builds 10,007 jobs with no errors. The five `Check/` files print
+The library builds 10,012 jobs with no errors. The seven `Check/` files print
 the axioms of every theorem above; the output is in [`axioms.txt`](axioms.txt).
 [`Check/Compare.lean`](Check/Compare.lean) compares the comparator challenge
 statements with the solution declarations.
