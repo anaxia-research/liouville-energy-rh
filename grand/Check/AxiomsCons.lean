@@ -1,0 +1,8 @@
+import GaloisGRH.Consequences
+#print axioms GaloisGRH.riemannZeta_ne_zero_of_half_lt_re
+#print axioms GaloisGRH.LFunction_ne_zero_of_half_lt_re_of_primitive
+#print axioms GaloisGRH.LFunction_ne_zero_of_half_lt_re
+#print axioms GaloisGRH.LFunction_zero_re_eq_half
+#print axioms GaloisGRH.dedekindZeta_ne_zero
+#print axioms GaloisGRH.heckeLFunction_zero_free
+#print axioms GaloisGRH.artinLFunction_regular
