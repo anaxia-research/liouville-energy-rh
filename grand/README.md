@@ -27,8 +27,9 @@ are identical.
 
 ## Consequences proved here
 
-Files [`GaloisGRH/Consequences.lean`](GaloisGRH/Consequences.lean) and
-[`GaloisGRH/WeightTwo.lean`](GaloisGRH/WeightTwo.lean), namespace `GaloisGRH`.
+Files [`GaloisGRH/Consequences.lean`](GaloisGRH/Consequences.lean),
+[`GaloisGRH/WeightTwo.lean`](GaloisGRH/WeightTwo.lean) and
+[`GaloisGRH/Windows.lean`](GaloisGRH/Windows.lean), namespace `GaloisGRH`.
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
@@ -44,6 +45,9 @@ Files [`GaloisGRH/Consequences.lean`](GaloisGRH/Consequences.lean) and
 | Speed of the prime transport | `sato_tate_mean_sin`, `cm_mean_sin` | The Sato–Tate mean of sin θ is 8/(3π); the uniform mean on [0, π] is 2/π. |
 | The transport stays on its line | `sato_tate_mean_cos` | The Sato–Tate mean of cos θ is 0. |
 | Hodge pieces on the powers of y² = x³ − x | `hodge_pieces_sum` | Σ_{a+b=2p} C(n,a)C(n,b) = C(2n,2p). |
+| The cancellation matrix has one negative direction | `cosh_half_sub` | cosh((x − y)/2) = cosh(x/2) cosh(y/2) − sinh(x/2) sinh(y/2). |
+| The window of length 1.6 | `log_four_lt`, `lt_log_five`, `window_prime_powers` | log 4 < 1.6 < log 5; the prime powers n with log n < 1.6 are exactly 2, 3 and 4. |
+| Abelian Galois groups act regularly | `card_eq_of_comm_of_transitive`, `card_gal_eq_natDegree_of_comm` | A faithful transitive action of a group whose elements commute has trivial stabilizers; an irreducible polynomial over ℚ with abelian Galois group has a Galois group of order equal to its degree. |
 
 ## Building
 
@@ -54,9 +58,10 @@ lake build GaloisGRH
 lake env lean Check/Axioms.lean
 lake env lean Check/AxiomsCons.lean
 lake env lean Check/AxiomsW2.lean
+lake env lean Check/AxiomsWin.lean
 ```
 
-The library builds 10,007 jobs with no errors. The three `Check/` files print
+The library builds 10,007 jobs with no errors. The four `Check/` files print
 the axioms of every theorem above; the output is in [`axioms.txt`](axioms.txt).
 [`Check/Compare.lean`](Check/Compare.lean) compares the comparator challenge
 statements with the solution declarations.
