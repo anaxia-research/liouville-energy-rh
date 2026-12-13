@@ -1,4 +1,4 @@
-# Proof of the Riemann, Generalized Riemann and Extended Riemann Hypotheses over ℚ^cm: Lean formalization
+# Proof of the Grand Riemann Hypothesis: Lean formalization
 
 **Deep Bhattacharjee**\* and **Ushashi Bhattacharya**
 
@@ -18,12 +18,44 @@ egspl@proton.me, GitHub [creelie](https://github.com/creelie).
 
 This repository holds Lean 4 files only. Every theorem listed below builds with
 no `sorry` and depends only on the three standard axioms `propext`,
-`Classical.choice` and `Quot.sound` (see [`axioms.txt`](axioms.txt) and
-[`corollaries/axioms.txt`](corollaries/axioms.txt)).
+`Classical.choice` and `Quot.sound` (see [`axioms.txt`](axioms.txt),
+[`corollaries/axioms.txt`](corollaries/axioms.txt) and
+[`grand/axioms.txt`](grand/axioms.txt)).
 
 ## The conjectures and what is proved
 
-### Riemann hypothesis and generalized Riemann hypothesis
+### The Grand Riemann hypothesis
+
+Part V of the paper (Sections 43 and 44) and its Appendix U rest on OpenAI's formal proof of
+the extended Riemann hypothesis for every number field, with every finite-order Hecke and
+Artin L-function (release of 12 December 2026; Theorem 43.1 of the paper). It is in the
+separate Lake project [`grand/`](grand/README.md): OpenAI's Lean library, copied unchanged
+under the Apache License 2.0 and built here from source, together with the consequences
+proved for the paper. The comparator challenge statements and the solution declarations
+were compared in one environment and are identical. Every theorem in this table depends
+only on the three standard axioms ([`grand/axioms.txt`](grand/axioms.txt)).
+
+| Conjecture or statement | Lean theorem | What is proved |
+|---|---|---|
+| Riemann hypothesis | `OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis` | Every nontrivial zero of ζ has real part 1/2. |
+| Generalized Riemann hypothesis | `OAI.NumberTheory.GRH.generalized_riemann_hypothesis` | The same for every Dirichlet L-function. |
+| Extended Riemann hypothesis | `OAI.NumberTheory.ERH.extended_riemann_hypothesis` | The same for the Dedekind zeta function of every number field. |
+| Hecke L-functions | `OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction` | Every finite-order Hecke L-function has its zeros in the critical strip on the line. |
+| Artin L-functions (Theorem 43.7 of the paper: the Riemann hypothesis over finite Galois groups) | `OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction` | Every Artin L-function has no zero and no pole in the critical strip off the line. |
+| Zero-free half-planes (Section 43 of the paper) | `GaloisGRH.riemannZeta_ne_zero_of_half_lt_re`, `GaloisGRH.LFunction_ne_zero_of_half_lt_re`, `GaloisGRH.LFunction_zero_re_eq_half`, `GaloisGRH.dedekindZeta_ne_zero`, `GaloisGRH.heckeLFunction_zero_free`, `GaloisGRH.artinLFunction_regular` | No zero of ζ, of a Dirichlet L-function, of a Dedekind zeta function or of a Hecke L-function, and no zero or pole of an Artin L-function, with 1/2 < Re s < 1 (finitely many Euler factors omitted for Hecke and Artin L-functions). |
+| No Siegel zero | `GaloisGRH.no_siegel_zero` | No Dirichlet L-function vanishes at a real point of (1/2, 1). |
+| Weight two (Section 44 of the paper) | `GaloisGRH.sq_ne_mul_prime_pow_odd`, `GaloisGRH.gaussian_eq_of_norm_sub_eq_zero`, `GaloisGRH.hodge_pieces_sum` | a² ≠ c·p^k for a ≠ 0, k odd and p not dividing c (the parity step); two Gaussian integers whose difference has norm 0 are equal (each Frobenius map serves one prime); Σ_{a+b=2p} C(n,a)C(n,b) = C(2n,2p) (the Hodge pieces on the powers of y² = x³ − x). |
+| Prime transport (Appendix U of the paper) | `GaloisGRH.sato_tate_mean_sin`, `GaloisGRH.sato_tate_mean_cos`, `GaloisGRH.cm_mean_sin` | The Sato–Tate means of sin θ and cos θ are 8/(3π) and 0; the uniform mean of sin θ on [0, π] is 2/π. |
+
+The Riemann hypothesis in weight two (elliptic curves over ℚ and modular forms of weight two)
+is not proved: Theorem 44.16 of the paper reduces all of it to one residual statement, and
+only the finite steps above are formalized.
+
+### The window-bound route to RH and GRH
+
+Parts I and III of the paper prove RH and GRH a second way: the energy method turns a bound
+for the energy of a cyclic family on sparse windows (the window bound) into the critical line.
+That reduction is formalized in [`ReadableRH/`](ReadableRH).
 
 | Conjecture | Lean theorem | What is proved |
 |---|---|---|
@@ -80,11 +112,11 @@ section 5 of [`corollaries/README.md`](corollaries/README.md).
 
 ### Number fields
 
-These theorems are the parts of Sections 42 and 43 of the paper (Part V, number fields) that
+These theorems are the parts of Sections 39 and 40 of the paper (Part IV, the extended Riemann hypothesis) that
 do not need Hecke L-functions, class field theory or the Chebotarev density theorem. Mathlib has
 none of these, so the two inputs that use them enter as explicit hypotheses: Liu's
 half-plane (every Hecke L-function over every number field is zero-free on Re s > B♭) and
-the effective Chebotarev inequality of Frei, Sofos and Widmer (Theorem 43.8 of the paper).
+the effective Chebotarev inequality of Frei, Sofos and Widmer (Theorem 40.8 of the paper).
 Everything else in the arguments below is checked. All names except the first row are in
 the namespace `ReadableRH.NumberFields`, in
 [`ReadableRH/NumberFields.lean`](ReadableRH/NumberFields.lean).
@@ -93,22 +125,22 @@ the namespace `ReadableRH.NumberFields`, in
 |---|---|---|
 | Coset identity | `ReadableRH.coset_sum_eq_zero`, `ReadableRH.fibre_sum_eq_zero`, `ReadableRH.abelianization_of_eq_iff` | If a function f on a finite group G is orthogonal to every one-dimensional character of G, then f sums to 0 over every coset of the commutator subgroup [G, G]. More generally, a function orthogonal to every character of a finite abelian group A along a map G → A sums to 0 over every fibre. |
 | Liu's constant B♭ | `exists_liu_root`, `Bflat`, `liuPoly_Bflat`, `δflat_bounds` | Liu's quartic 133488B⁴ − 376596B³ + 384534B² − 167541B + 26231 has a root B♭ in [0.874886, 0.874887], so δ♭ = 1 − B♭ lies in [0.125113, 0.125114]. |
-| Exponents of Part V | `inv_δflat_lt_eight`, `inv_two_δflat_lt_four`, `subconvex_exponent`, `langTrotter_exponent`, `interp_exponent` | 7.99 < 1/δ♭ < 8 and 1/(2δ♭) < 4; the subconvexity exponent (2B♭ − 1)/4 lies in [0.187443, 1/4); (3 + B♭)/4 = 1 − δ♭/4 < 0.96873; the Phragmén–Lindelöf interpolation exponent is (σ_R − σ)/2. |
-| Lemma 43.9 (threshold) | `exists_threshold` | For 0 < δ ≤ 1 and C > 0 there is A ≥ e¹⁶ such that C T (log x)² ≤ x^δ whenever T ≥ e and x ≥ A T^{1/δ} (log T)^{2/δ}. |
-| Lemma 43.10 (ramified primes) | `card_mul_log_two_le` | A finite set of prime ideals of norm at least 2 has at most (1/log 2) Σ log N𝔭 elements. |
-| Theorem 43.11 (primes that do not split completely) | `nonsplit_count` | From the Chebotarev inequalities for K/K and for the class {1} of L/K, the bound for the ramified prime ideals that Lemma 43.10 gives and the bound for the degree (all three taken as hypotheses), at least x/(4 log x) prime ideals of norm at most x are unramified and not split completely, for every x past the threshold of Lemma 43.9. |
-| Corollary 43.14 (least prime ideal in a ray class) | `rayclass_count` | From the Chebotarev inequality for one class of the ray class field, at least x/(4h log x) prime ideals of norm at most x lie in the class, and more than √x + 2 log Q of them, for every x past the threshold. |
-| Corollary 43.7 (matrix counts) | `card_trace_le`, `card_GL2`, `trace_ratio_le` | A trace class of GL₂(𝔽_p) has at most p³ elements, \|GL₂(𝔽_p)\| = (p² − 1)(p² − p), and for p ≥ 3 the ratio is at most 2/p. |
+| Exponents of Part IV | `inv_δflat_lt_eight`, `inv_two_δflat_lt_four`, `subconvex_exponent`, `langTrotter_exponent`, `interp_exponent` | 7.99 < 1/δ♭ < 8 and 1/(2δ♭) < 4; the subconvexity exponent (2B♭ − 1)/4 lies in [0.187443, 1/4); (3 + B♭)/4 = 1 − δ♭/4 < 0.96873; the Phragmén–Lindelöf interpolation exponent is (σ_R − σ)/2. |
+| Lemma 40.9 (threshold) | `exists_threshold` | For 0 < δ ≤ 1 and C > 0 there is A ≥ e¹⁶ such that C T (log x)² ≤ x^δ whenever T ≥ e and x ≥ A T^{1/δ} (log T)^{2/δ}. |
+| Lemma 40.10 (ramified primes) | `card_mul_log_two_le` | A finite set of prime ideals of norm at least 2 has at most (1/log 2) Σ log N𝔭 elements. |
+| Theorem 40.11 (primes that do not split completely) | `nonsplit_count` | From the Chebotarev inequalities for K/K and for the class {1} of L/K, the bound for the ramified prime ideals that Lemma 40.10 gives and the bound for the degree (all three taken as hypotheses), at least x/(4 log x) prime ideals of norm at most x are unramified and not split completely, for every x past the threshold of Lemma 40.9. |
+| Corollary 40.14 (least prime ideal in a ray class) | `rayclass_count` | From the Chebotarev inequality for one class of the ray class field, at least x/(4h log x) prime ideals of norm at most x lie in the class, and more than √x + 2 log Q of them, for every x past the threshold. |
+| Corollary 40.7 (matrix counts) | `card_trace_le`, `card_GL2`, `trace_ratio_le` | A trace class of GL₂(𝔽_p) has at most p³ elements, \|GL₂(𝔽_p)\| = (p² − 1)(p² − p), and for p ≥ 3 the ratio is at most 2/p. |
 
 ### Totally real and CM fields
 
 The extended Riemann hypothesis for totally real and CM fields is the theorem of Axiom Math
-(arXiv:2611.01389, Theorems 1.1, 1.3 and 1.4; Theorem 44.1 of the paper): every Hecke
+(arXiv:2611.01389, Theorems 1.1, 1.3 and 1.4; Theorem 41.1 of the paper): every Hecke
 L-function of a totally real field whose character has the same sign at every real place,
 and the Dedekind zeta function of every CM field, is zero-free on Re s > 1/2. It rests on
 the averaged Colmez conjecture (Yuan–Zhang; Andreatta, Goren, Howard and Madapusi Pera), the
 Brumer–Stark conjecture (Dasgupta–Kakde) and the work of Dasgupta, Kakde, Silliman and
-Wang. Section 44 of the paper derives from it the Riemann hypothesis for the Artin
+Wang. Section 41 of the paper derives from it the Riemann hypothesis for the Artin
 L-functions of extensions L/K with L totally real or CM, for every even two-dimensional
 representation of Gal(Q̄/Q), the Chebotarev theorem with square-root error and the least
 prime of Bach and Sorenson, small generators of the class group of a totally real field, and
@@ -117,23 +149,23 @@ the theorem of Axiom Math, Brauer's induction theorem for Artin L-functions and 
 formula of Weil and Poitou are not formalized. The finite steps of these arguments are
 checked in the namespace `ReadableRH.TotallyRealCM`, in
 [`ReadableRH/TotallyRealCM.lean`](ReadableRH/TotallyRealCM.lean). Appendix Q of the paper
-gives the calculations of Section 44 in full and proves (Proposition Q.2) that this input
+gives the calculations of Section 41 in full and proves (Proposition Q.2) that this input
 reaches exactly the Artin L-functions on which complex conjugation acts as a scalar, so that
 the first field outside its reach is ℚ(∛2).
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
-| Corollary 44.10 (even two-dimensional representations) | `matrix_two_eq_pm_one` | A 2 × 2 complex matrix A with A² = 1 and det A = 1 is 1 or −1, so complex conjugation acts as a scalar in every even two-dimensional representation. |
-| Corollary 44.10 (images of odd order) | `eq_one_of_sq_eq_one_of_odd_card` | In a finite group of odd order, an element with g² = 1 is 1. |
-| Corollary 44.10 (one complex conjugation) | `eq_of_faithful`, `central_of_faithful` | Under a faithful representation, all complex conjugations with the same scalar image are one element, and that element is central. |
-| Corollary 44.12 (generators of the class group) | `closure_eq_top_of_characters` | A subset of a finite commutative group on which no nontrivial character is identically 1 generates the group. |
-| Theorem 44.13 (test function) | `G_zero`, `G_one`, `hasDerivAt_G`, `G_antitoneOn`, `G_nonneg`, `G_le_one`, `one_sub_G_le` | G(u) = (1 − u) cos πu + (sin πu)/π has G(0) = 1, G(1) = 0, G′(u) = −π(1 − u) sin πu, is decreasing with 0 ≤ G ≤ 1 on [0, 1], and 1 − G(u) ≤ π²u²/2 there. |
-| Theorem 44.13 (kernels) | `inv_two_sinh_le`, `inv_two_cosh_le`, `eight_sinh_lt`, `tail_constant` | 1/(2 sinh(x/2)) ≤ e^{−x/2}/(1 − e^{−4}) for x ≥ 4, 1/(2 cosh(x/2)) ≤ e^{−x/2}, 8 sinh(b/2) < 4e^{b/2} and 2/(1 − e^{−4}) ≤ 2.04. |
-| Theorem 44.13 (final inequality) | `disc_bound` | From the explicit formula (taken as a hypothesis) with nonnegative sums over zeros and prime ideals, log Δ_K / n ≥ γ + c + πr₁/(2n) − (83.05 + 76.51 r₁/n)/b² − 4.04 e^{−b/2} − 4e^{b/2}/n. |
+| Corollary 41.10 (even two-dimensional representations) | `matrix_two_eq_pm_one` | A 2 × 2 complex matrix A with A² = 1 and det A = 1 is 1 or −1, so complex conjugation acts as a scalar in every even two-dimensional representation. |
+| Corollary 41.10 (images of odd order) | `eq_one_of_sq_eq_one_of_odd_card` | In a finite group of odd order, an element with g² = 1 is 1. |
+| Corollary 41.10 (one complex conjugation) | `eq_of_faithful`, `central_of_faithful` | Under a faithful representation, all complex conjugations with the same scalar image are one element, and that element is central. |
+| Corollary 41.12 (generators of the class group) | `closure_eq_top_of_characters` | A subset of a finite commutative group on which no nontrivial character is identically 1 generates the group. |
+| Theorem 41.13 (test function) | `G_zero`, `G_one`, `hasDerivAt_G`, `G_antitoneOn`, `G_nonneg`, `G_le_one`, `one_sub_G_le` | G(u) = (1 − u) cos πu + (sin πu)/π has G(0) = 1, G(1) = 0, G′(u) = −π(1 − u) sin πu, is decreasing with 0 ≤ G ≤ 1 on [0, 1], and 1 − G(u) ≤ π²u²/2 there. |
+| Theorem 41.13 (kernels) | `inv_two_sinh_le`, `inv_two_cosh_le`, `eight_sinh_lt`, `tail_constant` | 1/(2 sinh(x/2)) ≤ e^{−x/2}/(1 − e^{−4}) for x ≥ 4, 1/(2 cosh(x/2)) ≤ e^{−x/2}, 8 sinh(b/2) < 4e^{b/2} and 2/(1 − e^{−4}) ≤ 2.04. |
+| Theorem 41.13 (final inequality) | `disc_bound` | From the explicit formula (taken as a hypothesis) with nonnegative sums over zeros and prime ideals, log Δ_K / n ≥ γ + c + πr₁/(2n) − (83.05 + 76.51 r₁/n)/b² − 4.04 e^{−b/2} − 4e^{b/2}/n. |
 
 ### CM fields of small relative class number
 
-Theorem 44.17 of the paper: for every CM field K of degree 2n, log h⁻(K) > 0.2766 n − 13.797.
+Theorem 41.17 of the paper: for every CM field K of degree 2n, log h⁻(K) > 0.2766 n − 13.797.
 So h⁻(K) ≥ 2 once [K : ℚ] ≥ 100, and every CM field with class number one has degree at most
 98 (Lee and Kwon obtained 104 under the extended Riemann hypothesis). The proof uses the
 Riemann hypothesis for ζ_K and ζ_k, k the maximal totally real subfield, from the theorem of
@@ -147,17 +179,17 @@ hypotheses with the enclosures computed in ball arithmetic by `julia/cm/cm_degre
 [Openproblemsforfieldsmedal1](https://github.com/anaxia-research/Openproblemsforfieldsmedal1).
 The namespace `ReadableRH.CMClassNumber`, in
 [`ReadableRH/CMClassNumber.lean`](ReadableRH/CMClassNumber.lean), checks the finite facts
-behind Remark 44.23 about the list of normal CM fields with class number one of Hofmann and
+behind Remark 41.23 about the list of normal CM fields with class number one of Hofmann and
 Sircana (arXiv:2011.12089).
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
-| Lemma 44.19 (single terms) | `dist_sq_identity`, `log_one_add_ge`, `term_lower`, `term_upper`, `recip_bound` | (s − 1/2)² + y = (1/4 + y) + s(s − 1); log(1 + z) ≥ z/(1 + z); for 0 ≤ x ≤ 1/2, a² ≥ 1/4, y ≥ 0: x(y − a²)/(a² + y)² ≤ log(1 + x/(1/4 + y)) ≤ x/(1/4 + y); and (1/2)/(1/4 + y) ≤ (2σ₁ − 1)(σ₁ − 1/2)/((σ₁ − 1/2)² + y) for σ₁ ≥ 1. |
-| Theorem 44.17 (combination, (44.9)) | `combine` | If αL − βL_k + R ≤ Q with α ≥ 0, L ≥ 2L_k, L_k ≥ P and 2α − β ≥ 0, then (2α − β)P + R ≤ Q. |
-| Proposition 44.22 (final arithmetic) | `a_pos`, `slope`, `const0`, `V_pos` | The coefficient a is positive, and from the enclosures of the constants (with Mathlib's bounds for π and log 2) the slope of V(n) exceeds 0.2766, its constant term exceeds −13.797, and V(n) > 0 for every n ≥ 50. |
-| Remark 44.23 (centre of S₃) | `perm3_center_trivial` | The symmetric group on three letters has trivial centre, so the Hilbert class field of ℚ(√−23) has no central complex conjugation. |
-| Remark 44.23 (discriminant bounds) | `disc_bound_16` … `disc_bound_96`, `disc_bound_56_short`, `disc_bound_88_short`, `disc_bound_56_fixed`, `disc_bound_88_fixed` | α(d)^d ≤ B(d) for the root-discriminant bounds of Lee and Kwon in nine degrees; for d = 56 and d = 88 the stated bounds 10^103 and 10^152 lie below α(d)^d, and 10^104 and 10^153 cover them. |
-| Remark 44.23 (counts) | `sum_hOne`, `sum_hMinusOne`, `split_hOne`, `split_hMinusOne` | The tables of Hofmann and Sircana add up to 227 normal CM fields with class number one and 368 with relative class number one, split 172 + 55 and 302 + 66 into abelian and non-abelian fields. |
+| Lemma 41.19 (single terms) | `dist_sq_identity`, `log_one_add_ge`, `term_lower`, `term_upper`, `recip_bound` | (s − 1/2)² + y = (1/4 + y) + s(s − 1); log(1 + z) ≥ z/(1 + z); for 0 ≤ x ≤ 1/2, a² ≥ 1/4, y ≥ 0: x(y − a²)/(a² + y)² ≤ log(1 + x/(1/4 + y)) ≤ x/(1/4 + y); and (1/2)/(1/4 + y) ≤ (2σ₁ − 1)(σ₁ − 1/2)/((σ₁ − 1/2)² + y) for σ₁ ≥ 1. |
+| Theorem 41.17 (combination, (41.9)) | `combine` | If αL − βL_k + R ≤ Q with α ≥ 0, L ≥ 2L_k, L_k ≥ P and 2α − β ≥ 0, then (2α − β)P + R ≤ Q. |
+| Proposition 41.22 (final arithmetic) | `a_pos`, `slope`, `const0`, `V_pos` | The coefficient a is positive, and from the enclosures of the constants (with Mathlib's bounds for π and log 2) the slope of V(n) exceeds 0.2766, its constant term exceeds −13.797, and V(n) > 0 for every n ≥ 50. |
+| Remark 41.23 (centre of S₃) | `perm3_center_trivial` | The symmetric group on three letters has trivial centre, so the Hilbert class field of ℚ(√−23) has no central complex conjugation. |
+| Remark 41.23 (discriminant bounds) | `disc_bound_16` … `disc_bound_96`, `disc_bound_56_short`, `disc_bound_88_short`, `disc_bound_56_fixed`, `disc_bound_88_fixed` | α(d)^d ≤ B(d) for the root-discriminant bounds of Lee and Kwon in nine degrees; for d = 56 and d = 88 the stated bounds 10^103 and 10^152 lie below α(d)^d, and 10^104 and 10^153 cover them. |
+| Remark 41.23 (counts) | `sum_hOne`, `sum_hMinusOne`, `split_hOne`, `split_hMinusOne` | The tables of Hofmann and Sircana add up to 227 normal CM fields with class number one and 368 with relative class number one, split 172 + 55 and 302 + 66 into abelian and non-abelian fields. |
 
 ### Brumer–Stark at the prime 2: inclusion implies equality
 
@@ -213,11 +245,11 @@ an abelian group A, `IsCocycle κ` says κ(gh) = κ(g) + g κ(h), `phi κ` is th
 
 ### Ramsey numbers of linked double stars
 
-Subsection 38.2 of the paper proves the two conjectures of Karamchedu, Karamchedu, Klawe and
+Subsection 23.2 of the paper proves the two conjectures of Karamchedu, Karamchedu, Klawe and
 Vindas-Meléndez on the Ramsey numbers of linked double stars S_c(n, m) for long links, and the
-even one also for n ≥ 3p − 4 (Theorem 38.4). The lower bound is Burr's (Lemma 38.5), proved
+even one also for n ≥ 3p − 4 (Theorem 23.4). The lower bound is Burr's (Lemma 23.5), proved
 here; the upper bound for long links is the theorem of Montgomery, Pavez-Signé and Yan on
-Ramsey numbers of trees with bounded degree (Theorem 38.6), and for m ≥ p − 2 the theorem of
+Ramsey numbers of trees with bounded degree (Theorem 23.6), and for m ≥ p − 2 the theorem of
 Karamchedu, Karamchedu, Klawe and Vindas-Meléndez. Both published theorems enter as explicit
 hypotheses, `MPYStatement` and `KKKVStatement`, and everything else is checked in the
 namespace `ReadableRH.DoubleStar`, in
@@ -227,38 +259,38 @@ says that every colouring has a monochromatic copy of H, and `ramsey H` is the l
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
-| Lemma 38.5 (Burr's colouring) | `not_arrow_even`, `not_arrow_odd`, `le_ramsey_even`, `le_ramsey_odd`, `le_ramsey_of_not_arrow` | The colouring of K_N, N ≤ 2t₁ − 2, that is red inside two parts and blue between them has no monochromatic S_{2p}(n, m) (t₁ = p + n) or S_{2p+1}(n, m) (t₁ = p + n + m); so r(S) ≥ 2t₁ − 1. |
-| Theorem 38.4 (the trees) | `connected_S`, `card_edgeSet_S`, `isTree_S`, `degree_le` | S_c(n, m) is a tree, and its degrees are at most n + 1 when m ≤ n and c ≥ 2. |
-| Theorem 38.4 (monotonicity) | `isContained_widen`, `ramsey_le_of_isContained`, `Arrow.of_isContained` | S_c(n, m) ⊆ S_c(n, m′) for m ≤ m′, so r(S_c(n, m)) ≤ r(S_c(n, m′)). |
-| Theorem 38.4 (i), n ≥ 3p − 4 | `even_of_KKKV` | From the theorem of Karamchedu, Karamchedu, Klawe and Vindas-Meléndez for m ≥ p − 2, the even identity holds for n ≥ 3p − 4 and every m. |
-| Theorem 38.4 (i), (ii), long links | `even_of_MPY`, `odd_of_MPY`, `even_cases` | From the theorem of Montgomery, Pavez-Signé and Yan, both identities hold when n + 1 ≤ γ\|S\|; `even_cases` combines the three cases of (i). |
+| Lemma 23.5 (Burr's colouring) | `not_arrow_even`, `not_arrow_odd`, `le_ramsey_even`, `le_ramsey_odd`, `le_ramsey_of_not_arrow` | The colouring of K_N, N ≤ 2t₁ − 2, that is red inside two parts and blue between them has no monochromatic S_{2p}(n, m) (t₁ = p + n) or S_{2p+1}(n, m) (t₁ = p + n + m); so r(S) ≥ 2t₁ − 1. |
+| Theorem 23.4 (the trees) | `connected_S`, `card_edgeSet_S`, `isTree_S`, `degree_le` | S_c(n, m) is a tree, and its degrees are at most n + 1 when m ≤ n and c ≥ 2. |
+| Theorem 23.4 (monotonicity) | `isContained_widen`, `ramsey_le_of_isContained`, `Arrow.of_isContained` | S_c(n, m) ⊆ S_c(n, m′) for m ≤ m′, so r(S_c(n, m)) ≤ r(S_c(n, m′)). |
+| Theorem 23.4 (i), n ≥ 3p − 4 | `even_of_KKKV` | From the theorem of Karamchedu, Karamchedu, Klawe and Vindas-Meléndez for m ≥ p − 2, the even identity holds for n ≥ 3p − 4 and every m. |
+| Theorem 23.4 (i), (ii), long links | `even_of_MPY`, `odd_of_MPY`, `even_cases` | From the theorem of Montgomery, Pavez-Signé and Yan, both identities hold when n + 1 ≤ γ\|S\|; `even_cases` combines the three cases of (i). |
 
 ### Goldbach numbers in short intervals and families of number fields
 
-Corollary 33.30 of the paper: under the Riemann hypothesis, every interval
+Corollary 47.30 of the paper: under the Riemann hypothesis, every interval
 (x, x + 197 log² x] with x ≥ 2 contains an even integer that is a sum of two odd primes.
 The analytic input is Selberg's integral in the explicit form of Chirre and Hagen
-(Lemma 33.31); below 4 · 10¹⁸ the corollary follows from the verification of Goldbach's
-conjecture by Oliveira e Silva, Herzog and Pardi. Theorem 43.6 is the generalized
-Brauer–Siegel theorem for all number fields, from the zero-free region of Theorem 43.2, and
-Theorem 44.14 gives the basic inequality of Tsfasman and Vlăduţ and its consequences for
+(Lemma 47.31); below 4 · 10¹⁸ the corollary follows from the verification of Goldbach's
+conjecture by Oliveira e Silva, Herzog and Pardi. Theorem 40.6 is the generalized
+Brauer–Siegel theorem for all number fields, from the zero-free region of Theorem 40.2, and
+Theorem 41.14 gives the basic inequality of Tsfasman and Vlăduţ and its consequences for
 families of totally real and CM fields. The analytic inputs are not formalized; the finite
 steps are checked in the namespace `ReadableRH.GoldbachFamilies`, in
 [`ReadableRH/GoldbachFamilies.lean`](ReadableRH/GoldbachFamilies.lean). There
-`g x u = u² (1 − u/x)` is the weight of the proof of Corollary 33.30.
+`g x u = u² (1 − u/x)` is the weight of the proof of Corollary 47.30.
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
-| Corollary 33.30 (the grid) | `pair_sum`, `grid_bounds` | If p lies in G_k = (x/2 + kh/2, x/2 + (k+1)h/2] and q in G_{−k}, then x < p + q ≤ x + h; the grid indices with \|k\| ≤ K stay inside [ax, (1 − a)x]. |
-| Corollary 33.30 (the weight) | `g_mirror_identity`, `g_mirror`, `g_mono`, `g_integral` | g(x − u) ≥ g(u) and g is increasing on [0, x/2], and ∫₀^{x/2} g = 5x³/192. |
-| Corollary 33.30 (the constants) | `log_two_e18_lt`, `h_lt`, `small_h`, `final_ineq` | log(2 · 10¹⁸) < 42.15; 197 log² x < 2 · 10⁻¹³ x for x ≥ 2 · 10¹⁸; 197 log² 2 > 94; and the final contradiction 2.5571(1 + δ) < 98.5(5/192 − 8a³/3) for δ < a = 10⁻¹³. |
-| Theorem 43.6 (Minkowski's bound) | `minkowski_step` | n/5 ≤ n(1 + ½ log(π/4)) − 1 − ½ log n for every integer n ≥ 2, the arithmetic step of g(K) ≥ n/5. |
-| Theorem 44.14 (ii) | `lp_bound`, `lp_bound_real`, `constants_cmp` | If Aφ_R + Bφ_C ≤ 1, then φ_R log 2 + φ_C log 2π ≤ (log 2π)/B, and φ_R log 2 ≤ (log 2)/A when φ_C = 0; here log 2 · B < log 2π · A for A = log √(8π) + π/4 + γ/2 and B = log 8π + γ. |
+| Corollary 47.30 (the grid) | `pair_sum`, `grid_bounds` | If p lies in G_k = (x/2 + kh/2, x/2 + (k+1)h/2] and q in G_{−k}, then x < p + q ≤ x + h; the grid indices with \|k\| ≤ K stay inside [ax, (1 − a)x]. |
+| Corollary 47.30 (the weight) | `g_mirror_identity`, `g_mirror`, `g_mono`, `g_integral` | g(x − u) ≥ g(u) and g is increasing on [0, x/2], and ∫₀^{x/2} g = 5x³/192. |
+| Corollary 47.30 (the constants) | `log_two_e18_lt`, `h_lt`, `small_h`, `final_ineq` | log(2 · 10¹⁸) < 42.15; 197 log² x < 2 · 10⁻¹³ x for x ≥ 2 · 10¹⁸; 197 log² 2 > 94; and the final contradiction 2.5571(1 + δ) < 98.5(5/192 − 8a³/3) for δ < a = 10⁻¹³. |
+| Theorem 40.6 (Minkowski's bound) | `minkowski_step` | n/5 ≤ n(1 + ½ log(π/4)) − 1 − ½ log n for every integer n ≥ 2, the arithmetic step of g(K) ≥ n/5. |
+| Theorem 41.14 (ii) | `lp_bound`, `lp_bound_real`, `constants_cmp` | If Aφ_R + Bφ_C ≤ 1, then φ_R log 2 + φ_C log 2π ≤ (log 2π)/B, and φ_R log 2 ≤ (log 2)/A when φ_C = 0; here log 2 · B < log 2π · A for A = log √(8π) + π/4 + γ/2 and B = log 8π + γ. |
 
 ### The reach of the method over an arbitrary number field
 
-Section 45 of the paper finds where the method of Part II stops. Theorem 45.9: ζ_K(s)^a is a
-product of powers of Dirichlet L-functions only when K is abelian. Proposition 45.10: if
+Section 42 of the paper finds where the method of Parts I and III stops. Theorem 42.9: ζ_K(s)^a is a
+product of powers of Dirichlet L-functions only when K is abelian. Proposition 42.10: if
 ρ ≅ ρ ⊗ κ, where κ is the quadratic character of an imaginary quadratic field K, then the
 character of ρ vanishes off Gal(M/K); for a ring class character ψ of order at least 3,
 Ind ψ is irreducible and isomorphic to its twist by κ, and ρ_ψ(c) is not scalar. Artin
@@ -272,16 +304,16 @@ homomorphism with kernel A.
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
-| Theorem 45.9 (permutation character) | `ind_one_eq_permChar`, `permChar_eq_index_iff`, `le_normalCore_of_permChar_eq` | The value of Ind_H^G 1 at g is the number of cosets xH fixed by g. It equals [G : H] exactly when g lies in the normal core ⋂ xHx⁻¹ of H, so a subgroup on which the permutation character is constant lies in the core. |
-| Theorem 45.9, (i) ⇒ (ii) | `commutator_le_normalCore`, `commutator_le_of_eq_sum` | If a · Ind_H^G 1 = Σ_j n_j χ_j with a ≠ 0, integers n_j and one-dimensional characters χ_j with values in a field of characteristic 0, then [G, G] lies in the core of H, and so in H. |
-| Proposition 45.10 (i) | `eq_zero_of_mul_sign_eq`, `sum_mul_star_eq_zero` | A function χ with χκ = χ vanishes off A, so Σ_g f(g) χ(g)* = 0 for every f supported on G ∖ A. |
-| Proposition 45.10 (ii) (twist by κ) | `ind_eq_zero_of_not_mem`, `ind_mul_sign` | The character of a representation induced from a normal subgroup A vanishes off A, so Ind ψ · κ = Ind ψ. |
-| Proposition 45.10 (ii) (irreducibility) | `ind_apply_of_mem`, `norm_ind_eq_one`, `conjChar_eq_inv`, `inv_ne_self_of_three_le_orderOf`, `norm_ind_eq_one_of_inversion` | For A of index 2 and c ∉ A, the restriction of Ind ψ to A is ψ + ψ^c, and ⟨Ind ψ, Ind ψ⟩ = 1 when ψ^c ≠ ψ. If c acts on A by inversion, then ψ^c = ψ⁻¹, which differs from ψ when ψ has order at least 3. |
-| Proposition 45.10 (ii) (ρ_ψ(c) is not scalar) | `swap_matrix_props` | The matrix [[0, 1], [1, 0]] squares to 1, has the eigenvalues 1 and −1, and is not scalar. |
+| Theorem 42.9 (permutation character) | `ind_one_eq_permChar`, `permChar_eq_index_iff`, `le_normalCore_of_permChar_eq` | The value of Ind_H^G 1 at g is the number of cosets xH fixed by g. It equals [G : H] exactly when g lies in the normal core ⋂ xHx⁻¹ of H, so a subgroup on which the permutation character is constant lies in the core. |
+| Theorem 42.9, (i) ⇒ (ii) | `commutator_le_normalCore`, `commutator_le_of_eq_sum` | If a · Ind_H^G 1 = Σ_j n_j χ_j with a ≠ 0, integers n_j and one-dimensional characters χ_j with values in a field of characteristic 0, then [G, G] lies in the core of H, and so in H. |
+| Proposition 42.10 (i) | `eq_zero_of_mul_sign_eq`, `sum_mul_star_eq_zero` | A function χ with χκ = χ vanishes off A, so Σ_g f(g) χ(g)* = 0 for every f supported on G ∖ A. |
+| Proposition 42.10 (ii) (twist by κ) | `ind_eq_zero_of_not_mem`, `ind_mul_sign` | The character of a representation induced from a normal subgroup A vanishes off A, so Ind ψ · κ = Ind ψ. |
+| Proposition 42.10 (ii) (irreducibility) | `ind_apply_of_mem`, `norm_ind_eq_one`, `conjChar_eq_inv`, `inv_ne_self_of_three_le_orderOf`, `norm_ind_eq_one_of_inversion` | For A of index 2 and c ∉ A, the restriction of Ind ψ to A is ψ + ψ^c, and ⟨Ind ψ, Ind ψ⟩ = 1 when ψ^c ≠ ψ. If c acts on A by inversion, then ψ^c = ψ⁻¹, which differs from ψ when ψ has order at least 3. |
+| Proposition 42.10 (ii) (ρ_ψ(c) is not scalar) | `swap_matrix_props` | The matrix [[0, 1], [1, 0]] squares to 1, has the eigenvalues 1 and −1, and is not scalar. |
 
 ### Bhattacharjee's residual factor and the discriminant −23
 
-Theorem 44.36 of the paper (Bhattacharjee's residual factor) writes ζ_K = ζ_{K₀} R_K with K₀ the largest totally
+Theorem 41.36 of the paper (Bhattacharjee's residual factor) writes ζ_K = ζ_{K₀} R_K with K₀ the largest totally
 real or CM subfield of K and R_K = ∏ L(s, ρ)^{dim ρ^H} over the irreducible ρ of G = Gal(L/ℚ) on which complex
 conjugation c is not scalar; every zero of ζ_K off the critical line is a zero of R_K. Its finite group-theoretic
 form in the two examples given after the theorem is checked in the namespace `ReadableRH.ResidualFactor`, in
@@ -289,29 +321,33 @@ form in the two examples given after the theorem is checked in the namespace `Re
 ℚ(∛2), G = S₃, c a transposition and H of order two; for ℚ(∛2, i), G = S₃ × C₂ with c = (τ, −1) and H = ⟨(τ, 1)⟩.
 The identification of these groups with the Galois groups and of ζ_K with L(s, Ind_H^G 1), and Proposition Q.2
 (D, generated by the elements g c g⁻¹ c, is normal and cuts out the largest totally real or CM subfield), are not
-formalized. Remark 45.20, Proposition 45.21 and Subsection 45.10 study the first field outside
+formalized. Remark 42.20, Proposition 42.21 and Subsection 42.10 study the first field outside
 the totally real and CM fields, the Hilbert class field of ℚ(√−23); their finite inputs are checked in the
 namespace `ReadableRH.Shuttle23`, in [`ReadableRH/Shuttle23.lean`](ReadableRH/Shuttle23.lean). The positivity
-L(σ, ψ) > 0 on (0, 1] (Proposition 45.21) and the 787 zeros of L(s, ψ) with 0 < Im s ≤ 500 on the critical line
-(Theorem 45.24) are certificates in interval arithmetic in the paper; they are new mathematics, proved in the paper,
-and not formalized in Lean. The Riemann hypothesis for L(s, ψ) beyond that height is open.
+L(σ, ψ) > 0 on (0, 1] (Proposition 42.21) and the 787 zeros of L(s, ψ) with 0 < Im s ≤ 500 on the critical line
+(Theorem 42.24), extended to the 11534 zeros with 0 < Im s ≤ 5000 (Theorem 42.33), are certificates in interval
+arithmetic in the paper; they are new mathematics, proved in the paper, and not formalized in Lean. Beyond that
+height the Riemann hypothesis for L(s, ψ), a Hecke L-function of ℚ(√−23), is a case of the extended Riemann
+hypothesis in [`grand/`](grand/README.md) (Corollary 43.5 of the paper).
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
-| Theorem 44.36, Deep Bhattacharjee's residual factor for ℚ(∛2) | `orthonormal`, `multiplicities_S3`, `multiplicities_any_transposition`, `scalar_S3` | The characters 1, sgn and ρ (fixed points minus one) of S₃ are orthonormal; with H generated by a transposition, Σ_{h∈H} χ(h) = 2 dim χ^H gives the multiplicities 1, 0, 1 of 1, sgn, ρ in Ind_H^G 1; c is scalar on 1 and sgn and not on ρ (χ_ρ(c) = 0, χ_ρ(1) = 2), so R_K = L(s, ρ). |
-| Theorem 44.36, the subgroup D for ℚ(∛2) | `commutators_S3`, `D_S3`, `HD_S3` | The elements g c g⁻¹ c are exactly the even permutations, the subgroup they generate is A₃, and H A₃ = S₃, so K₀ = ℚ. |
-| Theorem 44.36, Deep Bhattacharjee's residual factor for ℚ(∛2, i) | `multiplicities_S3C2`, `scalar_S3C2` | In S₃ × C₂ the constituents of Ind_H^G 1 are 1, χ₋₄, ρ and ρ ⊗ χ₋₄, each once, of degrees 1 + 1 + 2 + 2 = 6; c is not scalar exactly on ρ and ρ ⊗ χ₋₄, so R_K = L(s, ρ) L(s, ρ ⊗ χ₋₄), each with multiplicity one. |
-| Theorem 44.36, the subgroup D for ℚ(∛2, i) | `commutators_S3C2`, `HD_S3C2` | The elements g c g⁻¹ c are exactly the pairs (d, 1) with d even, so D = A₃ × 1, and H D = S₃ × 1, of index two: K₀ = ℚ(i). |
-| Deep Bhattacharjee's shuttle (Remark 45.20), the class group of ℚ(√−23) | `disc_m23`, `class_number_three` | x³ − x − 1 has discriminant −23, and the reduced forms of discriminant −23 are x² + xy + 6y² and 2x² ± xy + 3y², so the class number is 3. |
-| Remark 45.20 and Proposition 45.21 (the Euler factors) | `splitting_dictionary`, `ramified_23`, `nroots_small`, `bp_small` | For every prime p < 150, p ≠ 23, x³ − x − 1 has 0, 1 or 3 roots modulo p, three exactly when p is represented by x² + xy + 6y²; 23 is ramified, x³ − x − 1 ≡ (x − 3)(x − 10)²; b_p = #roots − 1 for p ≤ 13, and 59 splits completely. |
-| Proposition 45.23 (iii) (the coefficients of η(z)η(23z)) and Sturm's bound | `eta_first`, `sturm_bound` | The coefficients 1, −1, −1, 0, 0, 1, 0, 1, 0, 0, 0, 0, −1 of q ∏ (1 − qⁿ)(1 − q²³ⁿ) up to q¹³, in agreement with b_n; [SL₂(ℤ) : Γ₀(23)]/12 = 2. |
-| Proposition 45.23 (ii) (Rankin–Selberg) | `rankin_selberg`, `rho_c_not_scalar` | ρ ⊗ ρ̄ = 1 ⊕ sgn ⊕ ρ on the characters of S₃, and ρ(c) is not scalar. |
-| Proposition 45.21 and Theorem 45.24 (no real zero; the zeros up to height 500) | — | new mathematics, proved in the paper (interval-arithmetic certificates); not formalized in Lean |
+| Theorem 41.36, Deep Bhattacharjee's residual factor for ℚ(∛2) | `orthonormal`, `multiplicities_S3`, `multiplicities_any_transposition`, `scalar_S3` | The characters 1, sgn and ρ (fixed points minus one) of S₃ are orthonormal; with H generated by a transposition, Σ_{h∈H} χ(h) = 2 dim χ^H gives the multiplicities 1, 0, 1 of 1, sgn, ρ in Ind_H^G 1; c is scalar on 1 and sgn and not on ρ (χ_ρ(c) = 0, χ_ρ(1) = 2), so R_K = L(s, ρ). |
+| Theorem 41.36, the subgroup D for ℚ(∛2) | `commutators_S3`, `D_S3`, `HD_S3` | The elements g c g⁻¹ c are exactly the even permutations, the subgroup they generate is A₃, and H A₃ = S₃, so K₀ = ℚ. |
+| Theorem 41.36, Deep Bhattacharjee's residual factor for ℚ(∛2, i) | `multiplicities_S3C2`, `scalar_S3C2` | In S₃ × C₂ the constituents of Ind_H^G 1 are 1, χ₋₄, ρ and ρ ⊗ χ₋₄, each once, of degrees 1 + 1 + 2 + 2 = 6; c is not scalar exactly on ρ and ρ ⊗ χ₋₄, so R_K = L(s, ρ) L(s, ρ ⊗ χ₋₄), each with multiplicity one. |
+| Theorem 41.36, the subgroup D for ℚ(∛2, i) | `commutators_S3C2`, `HD_S3C2` | The elements g c g⁻¹ c are exactly the pairs (d, 1) with d even, so D = A₃ × 1, and H D = S₃ × 1, of index two: K₀ = ℚ(i). |
+| Deep Bhattacharjee's shuttle (Remark 42.20), the class group of ℚ(√−23) | `disc_m23`, `class_number_three` | x³ − x − 1 has discriminant −23, and the reduced forms of discriminant −23 are x² + xy + 6y² and 2x² ± xy + 3y², so the class number is 3. |
+| Remark 42.20 and Proposition 42.21 (the Euler factors) | `splitting_dictionary`, `ramified_23`, `nroots_small`, `bp_small` | For every prime p < 150, p ≠ 23, x³ − x − 1 has 0, 1 or 3 roots modulo p, three exactly when p is represented by x² + xy + 6y²; 23 is ramified, x³ − x − 1 ≡ (x − 3)(x − 10)²; b_p = #roots − 1 for p ≤ 13, and 59 splits completely. |
+| Proposition 42.23 (iii) (the coefficients of η(z)η(23z)) and Sturm's bound | `eta_first`, `sturm_bound` | The coefficients 1, −1, −1, 0, 0, 1, 0, 1, 0, 0, 0, 0, −1 of q ∏ (1 − qⁿ)(1 − q²³ⁿ) up to q¹³, in agreement with b_n; [SL₂(ℤ) : Γ₀(23)]/12 = 2. |
+| Proposition 42.23 (ii) (Rankin–Selberg) | `rankin_selberg`, `rho_c_not_scalar` | ρ ⊗ ρ̄ = 1 ⊕ sgn ⊕ ρ on the characters of S₃, and ρ(c) is not scalar. |
+| Proposition 42.21 and Theorems 42.24, 42.33 (no real zero; the zeros up to height 5000) | — | new mathematics, proved in the paper (interval-arithmetic certificates); not formalized in Lean |
 
 ### Consequences of the zero-free half-plane
 
 Each theorem below takes the zero-free half-plane Re s > 1/2 for all Dirichlet
-L-functions (`LiouvilleEnergyRH.HypothesisH`) as an explicit argument.
+L-functions (`LiouvilleEnergyRH.HypothesisH`) as an explicit argument. The half-plane itself
+is proved in [`grand/`](grand/README.md) (`GaloisGRH.LFunction_ne_zero_of_half_lt_re`); the
+two Lake projects are built separately, so the theorems here keep it as an argument.
 
 | Conjecture | Lean theorem | What is proved |
 |---|---|---|
@@ -326,17 +362,6 @@ L-functions (`LiouvilleEnergyRH.HypothesisH`) as an explicit argument.
 | Euler–Kronecker constants of ℚ(ζ_q) | `euler_kronecker_bound` | For primes q ≥ 3, the sum of L'/L(1, χ) over nonprincipal χ lies in [−C log q log log q, C log q]. |
 
 All names in this table are in the namespace `LiouvilleEnergyRH`.
-
-### The Grand Riemann hypothesis
-
-The separate Lake project [`grand/`](grand/README.md) holds the formal proof of
-the extended Riemann hypothesis for every number field, with every finite-order
-Hecke and Artin L-function, from OpenAI's release of 12 December 2026 (copied
-unchanged, Apache 2.0), together with the consequences proved for the paper:
-the zero-free half-planes for ζ, Dirichlet, Dedekind, Hecke and Artin
-L-functions, the absence of Siegel zeros, and the finite statements behind the
-weight-two section and the prime transport. Every theorem depends only on the
-three standard axioms ([`grand/axioms.txt`](grand/axioms.txt)).
 
 ## Building
 
@@ -365,6 +390,20 @@ The corollaries project contains OpenAI's Lean library for the half-plane and th
 theorem (about 4,500 files), so a first build takes about three and a half hours on a
 four-core machine after the Mathlib cache download.
 
+The Grand Riemann hypothesis is a third project, also on Lean 4.34.1:
+
+```
+cd grand
+lake exe cache get
+lake build GaloisGRH
+lake env lean Check/Axioms.lean
+lake env lean Check/AxiomsCons.lean
+lake env lean Check/AxiomsW2.lean
+```
+
+It builds 10,007 jobs with no errors; the axiom report is in
+[`grand/axioms.txt`](grand/axioms.txt).
+
 ### Independent build
 
 On 2 December 2026 the main project was built from a clean clone on a second
@@ -388,23 +427,23 @@ ReadableRH/
   Powers.lean           primes between consecutive powers, from the gap bound
   Mills.lean            the least Mills constant, from primes between cubes
   CosetIdentity.lean    coset identity for the commutator subgroup
-  NumberFields.lean     Liu's constant, exponents, threshold and counting steps of Part V,
+  NumberFields.lean     Liu's constant, exponents, threshold and counting steps of Part IV,
                         matrix counts in GL₂(𝔽_p)
-  TotallyRealCM.lean    complex conjugation, characters and the test function of Section 44
-  CMDegreeBound.lean    single terms, combination step and final arithmetic of Theorem 44.17
-  CMClassNumber.lean    discriminant bounds, counts and the centre of S₃ (Remark 44.23)
+  TotallyRealCM.lean    complex conjugation, characters and the test function of Section 41
+  CMDegreeBound.lean    single terms, combination step and final arithmetic of Theorem 41.17
+  CMClassNumber.lean    discriminant bounds, counts and the centre of S₃ (Remark 41.23)
   BrumerStarkTwo.lean   finite steps of Theorem S.17 (Brumer–Stark at the prime 2, step (2))
   CocycleCriterion.lean cocycles, the augmentation ideal and coinflation (Proposition S.13,
                         Lemmas S.14, S.15: the cocycle criterion (1)(d))
   TwoGroupsAndReach.lean
                         cyclic 2-groups and odd characters (Lemma S.22, Corollary S.23);
-                        induced and permutation characters (Theorem 45.9, Proposition 45.10)
-  DoubleStarRamsey.lean Ramsey numbers of linked double stars (Subsection 38.2)
-  ResidualFactor.lean   Bhattacharjee's residual factor for ℚ(∛2) and ℚ(∛2, i) (Theorem 44.36)
-  Shuttle23.lean        the discriminant −23: class number, splitting, η(z)η(23z) (Remark 45.20,
-                        Propositions 45.21, 45.23)
-  GoldbachFamilies.lean Goldbach numbers in short intervals (Corollary 33.30); families of
-                        number fields (Theorems 43.6, 44.14)
+                        induced and permutation characters (Theorem 42.9, Proposition 42.10)
+  DoubleStarRamsey.lean Ramsey numbers of linked double stars (Subsection 23.2)
+  ResidualFactor.lean   Bhattacharjee's residual factor for ℚ(∛2) and ℚ(∛2, i) (Theorem 41.36)
+  Shuttle23.lean        the discriminant −23: class number, splitting, η(z)η(23z) (Remark 42.20,
+                        Propositions 42.21, 42.23)
+  GoldbachFamilies.lean Goldbach numbers in short intervals (Corollary 47.30); families of
+                        number fields (Theorems 40.6, 41.14)
   Main.lean             window bound ⇒ RH and GRH
 Axioms.lean             #print axioms for the theorems above
 corollaries/            consequences (Lean 4.34.1); list in corollaries/README.md
