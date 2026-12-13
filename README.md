@@ -24,7 +24,7 @@ no `sorry` and depends only on the three standard axioms `propext`,
 
 ## The conjectures and what is proved
 
-### The Grand Riemann hypothesis over finite Galois groups
+### The Grand Riemann Hypothesis
 
 Part V of the paper (Sections 43 and 44) and its Appendix U rest on OpenAI's formal proof of
 the extended Riemann hypothesis for every number field, with every finite-order Hecke and
@@ -392,7 +392,7 @@ The corollaries project contains OpenAI's Lean library for the half-plane and th
 theorem (about 4,500 files), so a first build takes about three and a half hours on a
 four-core machine after the Mathlib cache download.
 
-The Grand Riemann hypothesis over finite Galois groups is a third project, also on Lean 4.34.1:
+The Grand Riemann Hypothesis is a third project, also on Lean 4.34.1:
 
 ```
 cd grand
@@ -458,7 +458,7 @@ corollaries/            consequences (Lean 4.34.1); list in corollaries/README.m
   OAI/                  OpenAI's Lean library: half-plane Re s > 7/8, two-point theorem
   PrimeNumberTheoremAnd/, StrongPNT/, RellichKondrachov/
                         files imported by OAI/
-grand/                  separate Lake project (Lean 4.34.1): the Grand Riemann hypothesis over finite Galois groups
+grand/                  separate Lake project (Lean 4.34.1): The Grand Riemann Hypothesis
   OAI/, ComparatorChallenges/
                         OpenAI's formal proof of the extended Riemann hypothesis
   GaloisGRH/            consequences: zero-free half-planes, no Siegel zero, weight two
