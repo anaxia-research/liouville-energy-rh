@@ -1,4 +1,4 @@
-# Proof of the Grand Riemann Hypothesis: Lean formalization
+# The Grand Riemann Hypothesis: Lean formalization
 
 This directory is a separate Lake project (Lean v4.34.1, Mathlib
 `d13f23b723b8a846827a245b89c10fc7d3f11612`). It holds Lean 4 files only. Every

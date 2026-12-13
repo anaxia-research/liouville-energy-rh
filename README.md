@@ -1,4 +1,4 @@
-# Proof of the Grand Riemann Hypothesis: Lean formalization
+# The Grand Riemann Hypothesis: Lean formalization
 
 **Deep Bhattacharjee**\* and **Ushashi Bhattacharya**
 
@@ -24,7 +24,7 @@ no `sorry` and depends only on the three standard axioms `propext`,
 
 ## The conjectures and what is proved
 
-### The Grand Riemann hypothesis
+### The Grand Riemann hypothesis over finite Galois groups
 
 Part V of the paper (Sections 43 and 44) and its Appendix U rest on OpenAI's formal proof of
 the extended Riemann hypothesis for every number field, with every finite-order Hecke and
@@ -48,7 +48,7 @@ only on the three standard axioms ([`grand/axioms.txt`](grand/axioms.txt)).
 | Prime transport (Appendix U of the paper) | `GaloisGRH.sato_tate_mean_sin`, `GaloisGRH.sato_tate_mean_cos`, `GaloisGRH.cm_mean_sin` | The Sato–Tate means of sin θ and cos θ are 8/(3π) and 0; the uniform mean of sin θ on [0, π] is 2/π. |
 
 The Riemann hypothesis in weight two (elliptic curves over ℚ and modular forms of weight two)
-is not proved: Theorem 44.16 of the paper reduces all of it to one residual statement, and
+is not proved: Theorem 44.19 of the paper reduces all of it to one residual statement, and
 only the finite steps above are formalized.
 
 ### The window-bound route to RH and GRH
@@ -390,7 +390,7 @@ The corollaries project contains OpenAI's Lean library for the half-plane and th
 theorem (about 4,500 files), so a first build takes about three and a half hours on a
 four-core machine after the Mathlib cache download.
 
-The Grand Riemann hypothesis is a third project, also on Lean 4.34.1:
+The Grand Riemann hypothesis over finite Galois groups is a third project, also on Lean 4.34.1:
 
 ```
 cd grand
@@ -456,7 +456,7 @@ corollaries/            consequences (Lean 4.34.1); list in corollaries/README.m
   OAI/                  OpenAI's Lean library: half-plane Re s > 7/8, two-point theorem
   PrimeNumberTheoremAnd/, StrongPNT/, RellichKondrachov/
                         files imported by OAI/
-grand/                  separate Lake project (Lean 4.34.1): the Grand Riemann hypothesis
+grand/                  separate Lake project (Lean 4.34.1): the Grand Riemann hypothesis over finite Galois groups
   OAI/, ComparatorChallenges/
                         OpenAI's formal proof of the extended Riemann hypothesis
   GaloisGRH/            consequences: zero-free half-planes, no Siegel zero, weight two
