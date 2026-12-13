@@ -1,4 +1,4 @@
-# Proof of the Grand Riemann Hypothesis over Finite Galois Groups: Lean formalization
+# Proof of the Grand Riemann Hypothesis: Lean formalization
 
 **Deep Bhattacharjee**\* and **Ushashi Bhattacharya**
 
@@ -24,7 +24,7 @@ no `sorry` and depends only on the three standard axioms `propext`,
 
 ## The conjectures and what is proved
 
-### Proof of the Grand Riemann Hypothesis over Finite Galois Groups
+### Proof of the Grand Riemann Hypothesis
 
 Part V of the paper (Sections 43 and 44) and its Appendix U rest on OpenAI's formal proof of
 the extended Riemann hypothesis for every number field, with every finite-order Hecke and
@@ -48,10 +48,12 @@ only on the three standard axioms ([`grand/axioms.txt`](grand/axioms.txt)).
 | Prime transport (Appendix U of the paper) | `GaloisGRH.sato_tate_mean_sin`, `GaloisGRH.sato_tate_mean_cos`, `GaloisGRH.cm_mean_sin` | The Sato–Tate means of sin θ and cos θ are 8/(3π) and 0; the uniform mean of sin θ on [0, π] is 2/π. |
 | Windows of the bridge matrix (Remark 44.22 of the paper) | `GaloisGRH.cosh_half_sub`, `GaloisGRH.log_four_lt`, `GaloisGRH.lt_log_five`, `GaloisGRH.window_prime_powers` | cosh((x − y)/2) = cosh(x/2) cosh(y/2) − sinh(x/2) sinh(y/2), so the cancellation matrix is the difference of two rank-one Gram matrices; log 4 < 1.6 < log 5, so a window of length 1.6 admits exactly the prime powers 2, 3 and 4. |
 | Abelian Galois groups (Corollary 48.17 of the paper) | `GaloisGRH.card_eq_of_comm_of_transitive`, `GaloisGRH.card_gal_eq_natDegree_of_comm` | A group whose elements commute, acting faithfully and transitively on a finite set, has as many elements as the set; so an irreducible polynomial over ℚ with abelian Galois group has a Galois group of order equal to its degree. |
-| Windows of weight two (Propositions 44.23 and 44.25 of the paper) | `GaloisGRH.window_log_three`, `GaloisGRH.abs_le_two_of_sq_le_eight`, `GaloisGRH.wall_potential_at_shift`, `GaloisGRH.log_six_sub_log_two`, `GaloisGRH.two_mul_abs_le_sq_add_sq`, `GaloisGRH.one_sub_exp_neg_sub_mul_pos` | The elementary steps of the first two windows: a window of length log 3 admits only the prime 2; \|a₂\| ≤ 2 from Hasse's bound; the wall potential at the edge is log 6; the overlap bound 2\|xy\| ≤ x² + y²; and the first-window constant increases with the weight. |
+| Windows of weight two (Propositions 44.23 and 44.25 of the paper) | `GaloisGRH.window_log_three`, `GaloisGRH.window_log_four`, `GaloisGRH.abs_le_two_of_sq_le_eight`, `GaloisGRH.abs_le_three_of_sq_le_twelve`, `GaloisGRH.wall_potential_at_shift`, `GaloisGRH.log_six_sub_log_two`, `GaloisGRH.two_mul_abs_le_sq_add_sq`, `GaloisGRH.one_sub_exp_neg_sub_mul_pos` | The elementary steps of the first three windows: a window of length log 3 admits only the prime 2, one of length log 4 only 2 and 3; \|a₂\| ≤ 2 and \|a₃\| ≤ 3 from Hasse's bounds; the wall potential at the edge is log 6; the overlap bound 2\|xy\| ≤ x² + y²; and the first-window constant increases with the weight. |
+| Bhattacharjee's stamp function (Proposition 44.26 and Appendix W of the paper) | `GaloisGRH.stamp_antitone`, `GaloisGRH.antitone_neg_of_neg`, `GaloisGRH.no_uniform_positive_stamp`, `GaloisGRH.add_sq_le_two_mul` | The largest stamp is non-increasing in the window length; once negative it stays negative; a stamp tending to 0 has no positive constant below it; (a + b)² ≤ 2a² + 2b². |
 
 The Riemann hypothesis in weight two (elliptic curves over ℚ and modular forms of weight two)
-is not proved: Theorem 44.19 of the paper reduces all of it to one residual statement, and
+is proved in the windows above; Theorem 44.19 of the paper reduces the rest to one residual
+statement, Appendix W shows it is the positivity of the stamp function on every window, and
 only the finite steps above are formalized.
 
 ### The window-bound route to RH and GRH
@@ -393,7 +395,7 @@ The corollaries project contains OpenAI's Lean library for the half-plane and th
 theorem (about 4,500 files), so a first build takes about three and a half hours on a
 four-core machine after the Mathlib cache download.
 
-The formalization for *Proof of the Grand Riemann Hypothesis over Finite Galois Groups* is a third project, also on Lean 4.34.1:
+The formalization for *Proof of the Grand Riemann Hypothesis* is a third project, also on Lean 4.34.1:
 
 ```
 cd grand

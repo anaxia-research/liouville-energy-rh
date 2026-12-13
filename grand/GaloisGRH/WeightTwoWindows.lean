@@ -1,15 +1,17 @@
 import Mathlib
 
 /-!
-# The first two windows of weight two
+# The first three windows of weight two
 
-Proposition 44.23 of the paper "Proof of the Grand Riemann Hypothesis over Finite Galois
-Groups": Weil's inequality for the L-function of every elliptic curve over ℚ holds for test
-functions supported in an interval of length `log 2` or `log 3`. The analytic estimates use the
+Proposition 44.23 of the paper "Proof of the Grand Riemann Hypothesis": Weil's inequality
+for the L-function of every elliptic curve over ℚ holds for test functions supported in an
+interval of length `log 2`, `log 3` or `log 4`. The analytic estimates use the
 following elementary facts.
 
-* In a window of length `log 3` the only prime power is `2` (`window_log_three`).
-* Hasse's bound `a₂² ≤ 8` and integrality give `|a₂| ≤ 2` (`abs_le_two_of_sq_le_eight`).
+* In a window of length `log 3` the only prime power is `2` (`window_log_three`); in a window
+  of length `log 4` the prime powers are `2` and `3` (`window_log_four`).
+* Hasse's bounds `a₂² ≤ 8`, `a₃² ≤ 12` and integrality give `|a₂| ≤ 2`, `|a₃| ≤ 3`
+  (`abs_le_two_of_sq_le_eight`, `abs_le_three_of_sq_le_twelve`).
 * The wall potential at the edge of the overlap region is `log 6`
   (`wall_potential_at_shift`), and `log 6 - log 2 = log 3` (`log_six_sub_log_two`).
 * The overlap term is bounded by the two edge masses (`two_mul_abs_le_sq_add_sq`).
@@ -30,6 +32,25 @@ theorem window_log_three (n : ℕ) (h2 : 2 ≤ n) (h : Real.log n < Real.log 3) 
     linarith
   have : n < 3 := by exact_mod_cast hn
   omega
+
+/-- In a window of length `log 4` the integers `n ≥ 2` with `log n` inside are `2` and `3`. -/
+theorem window_log_four (n : ℕ) (h2 : 2 ≤ n) (h : Real.log n < Real.log 4) : n = 2 ∨ n = 3 := by
+  have hn : (n : ℝ) < 4 := by
+    by_contra hc
+    push Not at hc
+    have := Real.log_le_log (by norm_num) hc
+    linarith
+  have : n < 4 := by exact_mod_cast hn
+  omega
+
+/-- Hasse's bound `a₃² ≤ 12` for an integer trace gives `|a₃| ≤ 3`. -/
+theorem abs_le_three_of_sq_le_twelve (a : ℤ) (h : a ^ 2 ≤ 12) : |a| ≤ 3 := by
+  by_contra hc
+  push Not at hc
+  have h4 : (4 : ℤ) ≤ |a| := by omega
+  have h16 : (4 : ℤ) ^ 2 ≤ |a| ^ 2 := pow_le_pow_left₀ (by norm_num) h4 2
+  rw [sq_abs] at h16
+  linarith
 
 /-- Hasse's bound `a₂² ≤ 8` for an integer trace gives `|a₂| ≤ 2`. -/
 theorem abs_le_two_of_sq_le_eight (a : ℤ) (h : a ^ 2 ≤ 8) : |a| ≤ 2 := by
