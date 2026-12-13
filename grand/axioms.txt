@@ -66,3 +66,8 @@
 'GaloisGRH.boundTube_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaloisGRH.boundTube_eq_univ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaloisGRH.weil_sum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.eigenvalue_im_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.re_half_add_ordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.eq_half_add_of_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.diagOp_isSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.diagOp_single' depends on axioms: [propext, Classical.choice, Quot.sound]
