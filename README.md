@@ -1,4 +1,4 @@
-# Proof of the Grand Riemann Hypothesis over Finite Galois Groups: Lean formalization
+# The Grand Riemann Hypothesis: Lean formalization
 
 **Deep Bhattacharjee**\* and **Ushashi Bhattacharya**
 
