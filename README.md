@@ -48,7 +48,7 @@ only on the three standard axioms ([`grand/axioms.txt`](grand/axioms.txt)).
 | Prime transport (Appendix U of the paper) | `GaloisGRH.sato_tate_mean_sin`, `GaloisGRH.sato_tate_mean_cos`, `GaloisGRH.cm_mean_sin` | The Sato–Tate means of sin θ and cos θ are 8/(3π) and 0; the uniform mean of sin θ on [0, π] is 2/π. |
 
 The Riemann hypothesis in weight two (elliptic curves over ℚ and modular forms of weight two)
-is not proved: Theorem 44.16 of the paper reduces all of it to one residual statement, and
+is not proved: Theorem 44.19 of the paper reduces all of it to one residual statement, and
 only the finite steps above are formalized.
 
 ### The window-bound route to RH and GRH
