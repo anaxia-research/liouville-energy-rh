@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Windows of the bridge matrix, and abelian Galois groups
 
-Remark 44.22 and Corollary 48.17 of the paper "The Grand Riemann Hypothesis".
+Remark 44.22 and Corollary 48.17 of the paper "Proof of the Grand Riemann Hypothesis over Finite Galois Groups".
 
 * The cancellation matrix `2 c² cosh((x_i - x_j)/2)` is the difference of two rank-one
   Gram matrices (`cosh_half_sub`), so it has one positive and one negative direction.
