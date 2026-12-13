@@ -52,11 +52,14 @@ only on the three standard axioms ([`grand/axioms.txt`](grand/axioms.txt)).
 | Bhattacharjee's stamp function (Proposition 44.26 and Appendix W of the paper) | `GaloisGRH.stamp_antitone`, `GaloisGRH.antitone_neg_of_neg`, `GaloisGRH.no_uniform_positive_stamp`, `GaloisGRH.add_sq_le_two_mul` | The largest stamp is non-increasing in the window length; once negative it stays negative; a stamp tending to 0 has no positive constant below it; (a + b)² ≤ 2a² + 2b². |
 | Bhattacharjee's global certificate (Appendix X of the paper) | `GaloisGRH.margin_of_pointwise`, `GaloisGRH.mass_at_real_ordinate`, `GaloisGRH.norm_sq_le_one_add_sq`, `GaloisGRH.margins_eventually_small`, `GaloisGRH.small_of_tendsto_zero` | A pointwise margin passes to every nonnegative average; at a real ordinate the mass is \|w\|²; \|1/2 + iγ\|² ≤ 1 + γ²; margins of window certificates below a stamp that falls to 0 are eventually below every positive number. |
 | The first window for every character (Proposition 44.25 of the paper) | `GaloisGRH.dirichlet_even_mod_one`, `GaloisGRH.dirichlet_even_mod_two`, `GaloisGRH.no_odd_weight_mod_le_two` | Every Dirichlet character of modulus 1 or 2 is even, so newforms of odd weight have level at least 3. |
+| Weight two in the windows and Bhattacharjee's bound tube (Appendix X, Corollaries X.8 and X.10 of the paper) | `GaloisGRH.certificate_shrink`, `GaloisGRH.wall_series`, `GaloisGRH.sealed_of_le`, `GaloisGRH.sealed_eq_Ioi_of_unbounded`, `GaloisGRH.fibre_of_le`, `GaloisGRH.boundTube_eq_univ_iff` | A certificate of length log 4 gives one of every shorter length with the same margin; the wall series Σ 2^{−(m+1)/2}/(m+1) = −log(1 − 2^{−1/2}); sealed sets and fibres of non-increasing stamps are intervals from 0, the whole half-line once they reach every length; the tube is full exactly when every fibre is. |
 
 The Riemann hypothesis in weight two (elliptic curves over ℚ and modular forms of weight two)
 is proved in the windows above; Theorem 44.19 of the paper reduces the rest to one residual
 statement, Appendix W shows it is the positivity of the stamp function on every window,
 Appendix X shows it is the positivity of the global certificate (the measure of the zeros),
+bounded below in every window up to log 4 (Corollary X.8) and equivalent to the weight-two fibre
+of Bhattacharjee's bound tube being the whole half-line (Corollary X.10),
 and only the finite steps above are formalized.
 
 ### The window-bound route to RH and GRH
