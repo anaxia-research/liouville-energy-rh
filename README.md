@@ -407,7 +407,7 @@ It builds 10,007 jobs with no errors; the axiom report is in
 ### Independent build
 
 On 2 December 2026 the main project was built from a clean clone on a second
-machine, first at `78b4629` (8863 jobs) and then at `65f54d7` (8865 jobs), both
+machine, first at `34cb505` (8863 jobs) and then at `a25d9ac` (8865 jobs), both
 with 0 errors. On the same machine,
 Sernau's formal proof of the Riemann hypothesis and of the generalized Riemann
 hypothesis for Dirichlet L-functions, `lsernau/grh-lean`, was also built (9843

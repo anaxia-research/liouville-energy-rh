@@ -7,8 +7,8 @@ Two Lean developments were built from a clean clone on a Windows 11 desktop
 | Project | Revision | Toolchain | Jobs | Time | Result |
 |---|---|---|---|---|---|
 | [lsernau/grh-lean](https://github.com/lsernau/grh-lean), folder `grh-compact` | `72fead1` | Lean 4.35.0 | 9843 | 125 min | built, 0 errors |
-| this repository, main project | `78b4629` | Lean 4.33.1 | 8863 | 20 min | built, 0 errors |
-| this repository, main project, update | `65f54d7` | Lean 4.33.1 | 8865 | 2 min (incremental) | built, 0 errors |
+| this repository, main project | `34cb505` | Lean 4.33.1 | 8863 | 20 min | built, 0 errors |
+| this repository, main project, update | `a25d9ac` | Lean 4.33.1 | 8865 | 2 min (incremental) | built, 0 errors |
 
 A first attempt on the same machine with 16 parallel jobs ran out of memory
 while reading Mathlib's `.olean` files. The second attempt, with six threads,
@@ -23,7 +23,7 @@ in `grh-compact`. Its five theorems are `riemannHypothesis`,
 only on `propext`, `Classical.choice` and `Quot.sound`.
 
 `liouville-energy-rh.axioms.txt` is the output of `lake env lean Axioms.lean`
-in this repository at `78b4629`. It covers 120 theorems:
+in this repository at `34cb505`. It covers 120 theorems:
 
 - 108 depend on exactly `propext`, `Classical.choice` and `Quot.sound`;
 - 8 depend on a proper subset of them;
@@ -33,17 +33,17 @@ No theorem depends on `sorryAx` or on any other axiom.
 
 ## Update to the latest revision
 
-The same day the clone was updated to `65f54d7` and rebuilt. The rebuild
+The same day the clone was updated to `a25d9ac` and rebuilt. The rebuild
 compiled `TwoGroupsAndReach`, `CocycleCriterion`, `DoubleStarRamsey` and the root
 module, with 8865 jobs and 0 errors. `liouville-energy-rh.axioms.latest.txt` is
-the output of `lake env lean Axioms.lean` at `65f54d7`. It covers 152 theorems:
+the output of `lake env lean Axioms.lean` at `a25d9ac`. It covers 152 theorems:
 
 - 129 depend on exactly `propext`, `Classical.choice` and `Quot.sound`;
 - 19 depend on a proper subset of them;
 - 4 depend on no axiom.
 
 No theorem depends on `sorryAx` or on any other axiom. Every module of the main
-project at `65f54d7` has now been built on this machine.
+project at `a25d9ac` has now been built on this machine.
 
 ## What this build does not cover
 
