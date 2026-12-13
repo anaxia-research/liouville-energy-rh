@@ -1,4 +1,4 @@
-# The Grand Riemann Hypothesis: Lean formalization
+# Proof of the Grand Riemann Hypothesis over Finite Galois Groups: Lean formalization
 
 This directory is a separate Lake project (Lean v4.34.1, Mathlib
 `d13f23b723b8a846827a245b89c10fc7d3f11612`). It holds Lean 4 files only. Every
@@ -28,8 +28,9 @@ are identical.
 ## Consequences proved here
 
 Files [`GaloisGRH/Consequences.lean`](GaloisGRH/Consequences.lean),
-[`GaloisGRH/WeightTwo.lean`](GaloisGRH/WeightTwo.lean) and
-[`GaloisGRH/Windows.lean`](GaloisGRH/Windows.lean), namespace `GaloisGRH`.
+[`GaloisGRH/WeightTwo.lean`](GaloisGRH/WeightTwo.lean),
+[`GaloisGRH/Windows.lean`](GaloisGRH/Windows.lean) and
+[`GaloisGRH/WeightTwoWindows.lean`](GaloisGRH/WeightTwoWindows.lean), namespace `GaloisGRH`.
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
@@ -48,6 +49,11 @@ Files [`GaloisGRH/Consequences.lean`](GaloisGRH/Consequences.lean),
 | The cancellation matrix has one negative direction | `cosh_half_sub` | cosh((x − y)/2) = cosh(x/2) cosh(y/2) − sinh(x/2) sinh(y/2). |
 | The window of length 1.6 | `log_four_lt`, `lt_log_five`, `window_prime_powers` | log 4 < 1.6 < log 5; the prime powers n with log n < 1.6 are exactly 2, 3 and 4. |
 | Abelian Galois groups act regularly | `card_eq_of_comm_of_transitive`, `card_gal_eq_natDegree_of_comm` | A faithful transitive action of a group whose elements commute has trivial stabilizers; an irreducible polynomial over ℚ with abelian Galois group has a Galois group of order equal to its degree. |
+| The window of the prime 2 (Proposition 44.23) | `window_log_three` | The only integer n ≥ 2 with log n < log 3 is n = 2. |
+| Hasse's bound at 2 (Proposition 44.23) | `abs_le_two_of_sq_le_eight` | An integer a with a² ≤ 8 has \|a\| ≤ 2. |
+| The wall potential (Proposition 44.23) | `wall_potential_at_shift`, `log_six_sub_log_two` | −log(1 − e^{−(log 3 − log 2)}) − log(1 − e^{−log 2}) = log 6, and log 6 − log 2 = log 3. |
+| The overlap term (Proposition 44.23) | `two_mul_abs_le_sq_add_sq` | 2\|xy\| ≤ x² + y². |
+| The first window in every weight (Proposition 44.25) | `one_sub_exp_neg_sub_mul_pos` | 1 − e^{−u} − u e^{−u} > 0 for u > 0, so the constant of the first window increases with the weight. |
 
 ## Building
 
