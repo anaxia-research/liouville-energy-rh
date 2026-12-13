@@ -53,8 +53,9 @@ only on the three standard axioms ([`grand/axioms.txt`](grand/axioms.txt)).
 
 The Riemann hypothesis in weight two (elliptic curves over ℚ and modular forms of weight two)
 is proved in the windows above; Theorem 44.19 of the paper reduces the rest to one residual
-statement, Appendix W shows it is the positivity of the stamp function on every window, and
-only the finite steps above are formalized.
+statement, Appendix W shows it is the positivity of the stamp function on every window,
+Appendix X shows it is the positivity of the global certificate (the measure of the zeros),
+and only the finite steps above are formalized.
 
 ### The window-bound route to RH and GRH
 
