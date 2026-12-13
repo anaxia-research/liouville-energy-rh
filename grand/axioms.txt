@@ -1,0 +1,25 @@
+'OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.GRH.generalized_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ERH.extended_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GaloisGRH.riemannZeta_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.LFunction_ne_zero_of_half_lt_re_of_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.LFunction_zero_re_eq_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.dedekindZeta_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.heckeLFunction_zero_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.artinLFunction_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.sq_ne_mul_prime_pow_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.gaussian_eq_of_norm_sub_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.sato_tate_mean_sin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.sato_tate_mean_cos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.cm_mean_sin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.hodge_pieces_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.no_siegel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

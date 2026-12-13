@@ -103,3 +103,12 @@ corollaries/LiouvilleEnergyRH/Unconditional.lean
 corollaries/LiouvilleEnergyRH/TwoPointChowla.lean
   Applies OpenAI's two-point theorem (see corollaries/OAI/) and
   ChowlaRH/SignPatterns.lean.
+
+grand/OAI/, grand/ComparatorChallenges/  (Apache License 2.0,
+  grand/LICENSE-APACHE)
+  OpenAI, the Lean library of the preprint "The extended Riemann hypothesis
+  for Dedekind zeta functions" (release of 12 December 2026), copied
+  unchanged from directory lean/ of https://github.com/openai/math at commit
+  0a7d702, restricted to the import closure of the solution (1,083 files).
+  grand/lakefile.lean and grand/lake-manifest.json are adapted from the same
+  directory (package renamed GrandRH).

@@ -1,0 +1,8 @@
+import OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Main
+
+#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis
+#print axioms OAI.NumberTheory.GRH.generalized_riemann_hypothesis
+#print axioms OAI.NumberTheory.ERH.extended_riemann_hypothesis
+#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction
+#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction

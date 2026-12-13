@@ -327,6 +327,17 @@ L-functions (`LiouvilleEnergyRH.HypothesisH`) as an explicit argument.
 
 All names in this table are in the namespace `LiouvilleEnergyRH`.
 
+### The Grand Riemann hypothesis
+
+The separate Lake project [`grand/`](grand/README.md) holds the formal proof of
+the extended Riemann hypothesis for every number field, with every finite-order
+Hecke and Artin L-function, from OpenAI's release of 12 December 2026 (copied
+unchanged, Apache 2.0), together with the consequences proved for the paper:
+the zero-free half-planes for ζ, Dirichlet, Dedekind, Hecke and Artin
+L-functions, the absence of Siegel zeros, and the finite statements behind the
+weight-two section and the prime transport. Every theorem depends only on the
+three standard axioms ([`grand/axioms.txt`](grand/axioms.txt)).
+
 ## Building
 
 Requirements: [elan](https://github.com/leanprover/elan). The toolchain and
@@ -406,6 +417,11 @@ corollaries/            consequences (Lean 4.34.1); list in corollaries/README.m
   OAI/                  OpenAI's Lean library: half-plane Re s > 7/8, two-point theorem
   PrimeNumberTheoremAnd/, StrongPNT/, RellichKondrachov/
                         files imported by OAI/
+grand/                  separate Lake project (Lean 4.34.1): the Grand Riemann hypothesis
+  OAI/, ComparatorChallenges/
+                        OpenAI's formal proof of the extended Riemann hypothesis
+  GaloisGRH/            consequences: zero-free half-planes, no Siegel zero, weight two
+  Check/                #print axioms and the comparison of challenge and solution
 ```
 
 ## Credits and licence
@@ -415,7 +431,9 @@ project, with only the import lines changed. See [`NOTICE`](NOTICE) for these
 and the other third-party files. Our own Lean files are under the MIT licence
 ([`LICENSE`](LICENSE)). The Vinogradov files and OpenAI's library in
 `corollaries/OAI/` are under Apache 2.0
-([`corollaries/LICENSE-APACHE`](corollaries/LICENSE-APACHE)).
+([`corollaries/LICENSE-APACHE`](corollaries/LICENSE-APACHE)), and so is
+OpenAI's library in `grand/OAI/` and `grand/ComparatorChallenges/`
+([`grand/LICENSE-APACHE`](grand/LICENSE-APACHE)).
 
 ## anaxia and eBLLM
 
