@@ -34,8 +34,10 @@ Files [`GaloisGRH/Consequences.lean`](GaloisGRH/Consequences.lean),
 [`GaloisGRH/FirstWindow.lean`](GaloisGRH/FirstWindow.lean),
 [`GaloisGRH/StampFunction.lean`](GaloisGRH/StampFunction.lean),
 [`GaloisGRH/GlobalCertificate.lean`](GaloisGRH/GlobalCertificate.lean),
-[`GaloisGRH/BoundTube.lean`](GaloisGRH/BoundTube.lean) and
-[`GaloisGRH/HilbertPolyaCoverage.lean`](GaloisGRH/HilbertPolyaCoverage.lean), namespace `GaloisGRH`.
+[`GaloisGRH/BoundTube.lean`](GaloisGRH/BoundTube.lean),
+[`GaloisGRH/HilbertPolyaCoverage.lean`](GaloisGRH/HilbertPolyaCoverage.lean),
+[`GaloisGRH/TubeEquivalences.lean`](GaloisGRH/TubeEquivalences.lean) and
+[`GaloisGRH/ZetaValues.lean`](GaloisGRH/ZetaValues.lean), namespace `GaloisGRH`.
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
@@ -66,6 +68,8 @@ Files [`GaloisGRH/Consequences.lean`](GaloisGRH/Consequences.lean),
 | Weight two in the windows (Corollary X.8) | `certificate_shrink`, `cosSum_disjSum`, `freqAtLeast_mono`, `le_log_of_exp_le`, `wall_series`, `abs_inv_sqrt_two_lt_one`, `one_lt_sqrt_two'` | A window certificate of length log 4 gives one of every shorter length with the same margin, the prime terms between e^L and 4 moving into the certificate with frequencies log n ≥ L; Σ_{m≥0} 2^{−(m+1)/2}/(m+1) = −log(1 − 2^{−1/2}). |
 | Bhattacharjee's bound tube (Definition X.9, Corollary X.10) | `sealed_of_le`, `sealed_eq_Ioi_of_unbounded`, `Ioc_subset_sealed`, `sealed_eq_Ioi_of_nonneg`, `fibre_eq_iInter`, `fibre_of_le`, `boundTube_slice`, `boundTube_eq_univ_iff`, `weil_sum_nonneg` | The sealed set of a non-increasing stamp is an interval with left end 0, and so is every fibre (an intersection of sealed sets); a sealed set that reaches every length is the whole half-line; a stamp ≥ c ≥ 0 at L₀ seals (0, L₀]; the slice of the tube over weight k is the fibre of weight k, and the tube is all of ℕ × (0, ∞) exactly when every fibre is the whole half-line; at real ordinates the explicit formula is a sum of nonnegative masses. |
 | The Hilbert–Pólya coverage (Theorem X.11) | `eigenvalue_im_eq_zero`, `re_half_add_ordinate`, `eq_half_add_of_re`, `diagOp_isSymmetric`, `diagOp_single` | Every eigenvalue of a symmetric operator is real; a real ordinate γ gives the zero 1/2 + iγ on the critical line, and a zero with real part 1/2 is 1/2 + i·Im ρ; a diagonal operator with real entries is symmetric, with the standard basis as eigenvectors. |
+| The tube equivalences (Appendix Y, Theorem Y.8) | `sealedSet_eq_Ioi_iff`, `sealedSet_eq_Ioi_iff_not_bddAbove`, `stamp_neg_beyond`, `limit_le_stamp`, `stamp_nonneg_iff_limit_eq_zero`, `exists_nonneg_stamp_iff`, `fibre_eq_Ioi_iff`, `fibre_eq_Ioi_iff_forall`, `tube_equivalences`, `explicit_term_real` | For a stamp non-increasing on (0, ∞): the sealed set is the half-line exactly when the stamp is nonnegative, exactly when Bhattacharjee's ceiling is infinite, exactly when Bhattacharjee's limit is 0 (given a limit ≤ 0), exactly when a nonnegative stamp exists; past a negative value it stays negative; a fibre is the half-line exactly when every member's sealed set is; with Weil's criterion each of these is the Riemann hypothesis, and a fibre is full exactly when the hypothesis holds for every member; at a real ordinate a term of the explicit formula is \|w\|². |
+| Values and decimal periods (Section 49, Remark 48.2) | `ZetaValues.zeta_two`, `ZetaValues.zeta_zero`, `ZetaValues.zeta_trivial_zero`, `ZetaValues.orderOf_ten`, `ZetaValues.fullPeriod_primes`, `ZetaValues.not_fullPeriod_primes` | ζ(2) = π²/6, ζ(0) = −1/2, ζ(−2(n+1)) = 0; 10 has order p − 1 modulo p exactly for the primes 7, 17, 19, 23, 29, 47, 59, 61, 97 among the primes below 100 other than 2 and 5. |
 
 ## Building
 
@@ -82,9 +86,10 @@ lake env lean Check/AxiomsFW.lean
 lake env lean Check/AxiomsGC.lean
 lake env lean Check/AxiomsBT.lean
 lake env lean Check/AxiomsHP.lean
+lake env lean Check/AxiomsTE.lean
 ```
 
-The library builds 10,014 jobs with no errors. The nine `Check/` files print
+The library builds 10,016 jobs with no errors. The ten `Check/` files print
 the axioms of every theorem above; the output is in [`axioms.txt`](axioms.txt).
 [`Check/Compare.lean`](Check/Compare.lean) compares the comparator challenge
 statements with the solution declarations.
