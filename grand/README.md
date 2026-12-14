@@ -36,8 +36,9 @@ Files [`GaloisGRH/Consequences.lean`](GaloisGRH/Consequences.lean),
 [`GaloisGRH/GlobalCertificate.lean`](GaloisGRH/GlobalCertificate.lean),
 [`GaloisGRH/BoundTube.lean`](GaloisGRH/BoundTube.lean),
 [`GaloisGRH/HilbertPolyaCoverage.lean`](GaloisGRH/HilbertPolyaCoverage.lean),
-[`GaloisGRH/TubeEquivalences.lean`](GaloisGRH/TubeEquivalences.lean) and
-[`GaloisGRH/ZetaValues.lean`](GaloisGRH/ZetaValues.lean), namespace `GaloisGRH`.
+[`GaloisGRH/TubeEquivalences.lean`](GaloisGRH/TubeEquivalences.lean),
+[`GaloisGRH/ZetaValues.lean`](GaloisGRH/ZetaValues.lean) and
+[`GaloisGRH/GroundState.lean`](GaloisGRH/GroundState.lean), namespace `GaloisGRH`.
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
@@ -70,6 +71,7 @@ Files [`GaloisGRH/Consequences.lean`](GaloisGRH/Consequences.lean),
 | The Hilbert–Pólya coverage (Theorem X.11) | `eigenvalue_im_eq_zero`, `re_half_add_ordinate`, `eq_half_add_of_re`, `diagOp_isSymmetric`, `diagOp_single` | Every eigenvalue of a symmetric operator is real; a real ordinate γ gives the zero 1/2 + iγ on the critical line, and a zero with real part 1/2 is 1/2 + i·Im ρ; a diagonal operator with real entries is symmetric, with the standard basis as eigenvectors. |
 | The tube equivalences (Appendix Y, Theorem Y.8) | `sealedSet_eq_Ioi_iff`, `sealedSet_eq_Ioi_iff_not_bddAbove`, `stamp_neg_beyond`, `limit_le_stamp`, `stamp_nonneg_iff_limit_eq_zero`, `exists_nonneg_stamp_iff`, `fibre_eq_Ioi_iff`, `fibre_eq_Ioi_iff_forall`, `tube_equivalences`, `explicit_term_real` | For a stamp non-increasing on (0, ∞): the sealed set is the half-line exactly when the stamp is nonnegative, exactly when Bhattacharjee's ceiling is infinite, exactly when Bhattacharjee's limit is 0 (given a limit ≤ 0), exactly when a nonnegative stamp exists; past a negative value it stays negative; a fibre is the half-line exactly when every member's sealed set is; with Weil's criterion each of these is the Riemann hypothesis, and a fibre is full exactly when the hypothesis holds for every member; at a real ordinate a term of the explicit formula is \|w\|². |
 | Values and decimal periods (Section 49, Remark 48.2) | `ZetaValues.zeta_two`, `ZetaValues.zeta_zero`, `ZetaValues.zeta_trivial_zero`, `ZetaValues.orderOf_ten`, `ZetaValues.fullPeriod_primes`, `ZetaValues.not_fullPeriod_primes` | ζ(2) = π²/6, ζ(0) = −1/2, ζ(−2(n+1)) = 0; 10 has order p − 1 modulo p exactly for the primes 7, 17, 19, 23, 29, 47, 59, 61, 97 among the primes below 100 other than 2 and 5. |
+| The ground-state bound (Proposition 44.25, Corollary 44.26) | `GroundState.ground_state_identity`, `GroundState.ground_state_identity'`, `GroundState.ground_state_lower`, `GroundState.prime_term_bound`, `GroundState.abs_mul_kernel_le_one`, `GroundState.lipschitz_kernel_le`, `GroundState.wall_term_nonneg`, `GroundState.exchange`, `GroundState.discrete_ground_state`, `GroundState.form_nonneg_of_weight` | With f = hg, (f(x) − f(y))² = h(x)h(y)(g(x) − g(y))² + (h(x) − h(y))(f(x)²/h(x) − f(y)²/h(y)), so for positive h the square is at least the second term; 2\|f(x)f(y)\| ≤ f(x)²h(y)/h(x) + f(y)²h(x)/h(y); \|u\|(e^{\|u\|} − 1)^{−1} ≤ 1, so a Lipschitz h makes the second term integrable against the kernel; −log(1 − e^{−t}) ≥ 0 for t > 0, so the wall potential is nonnegative; for a symmetric kernel the exchange of the two variables gives Σᵢ Σⱼ (hᵢ − hⱼ)(aᵢ − aⱼ)wᵢⱼ = 2 Σᵢ aᵢ Σⱼ (hᵢ − hⱼ)wᵢⱼ, and with it the discrete ground-state bound ½ Σᵢ Σⱼ (fᵢ − fⱼ)²wᵢⱼ ≥ Σᵢ fᵢ² (Σⱼ (hᵢ − hⱼ)wᵢⱼ)/hᵢ; a nonnegative weight gives ∫ f²W ≥ 0. |
 
 ## Building
 
@@ -87,9 +89,10 @@ lake env lean Check/AxiomsGC.lean
 lake env lean Check/AxiomsBT.lean
 lake env lean Check/AxiomsHP.lean
 lake env lean Check/AxiomsTE.lean
+lake env lean Check/AxiomsGS.lean
 ```
 
-The library builds 10,016 jobs with no errors. The ten `Check/` files print
+The library builds 10,017 jobs with no errors. The eleven `Check/` files print
 the axioms of every theorem above; the output is in [`axioms.txt`](axioms.txt).
 [`Check/Compare.lean`](Check/Compare.lean) compares the comparator challenge
 statements with the solution declarations.
