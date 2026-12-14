@@ -24,10 +24,11 @@ no `sorry` and depends only on the three standard axioms `propext`,
 
 ## The paper and what is formalized
 
-The paper is *Proof of the Grand Riemann Hypothesis* (Preprints 202606.1350, version 10,
-14 December 2026). Statement numbers below are those of version 10. The Lean files for
-statements that only version 9 contains are still in the repository; their table is in the
-[README of version 9](https://github.com/anaxia-research/liouville-energy-rh/blob/5aeb8c4/README.md).
+The paper is *Proof of the Grand Riemann Hypothesis* (Preprints 202606.1350, version 9,
+14 December 2026). Statement numbers below are those of this version. The Lean files for
+statements of earlier versions that this version no longer contains are still in the
+repository; their table is in the
+[earlier README](https://github.com/anaxia-research/liouville-energy-rh/blob/5aeb8c4/README.md).
 
 ### The Grand Riemann hypothesis over finite Galois groups
 
@@ -298,14 +299,14 @@ ReadableRH/
   Mills.lean            the least Mills constant, from primes between cubes
   CosetIdentity.lean    coset identity for the commutator subgroup
   NumberFields.lean     threshold and counting steps of Section 31 (Lemmas 31.4, 31.5,
-                        Theorem 31.6, Corollary 31.9); Liu's constant and matrix counts (version 9)
+                        Theorem 31.6, Corollary 31.9); Liu's constant and matrix counts (earlier versions)
   TotallyRealCM.lean    characters and the test function (Corollary 31.2, Theorem 31.11);
-                        complex conjugation (version 9)
+                        complex conjugation (earlier versions)
   CMDegreeBound.lean    single terms, combination step and final arithmetic of Theorem 31.17
   CMClassNumber.lean    discriminant bounds, counts and the centre of S₃ (Remark 31.23)
   BrumerStarkTwo.lean, CocycleCriterion.lean, TwoGroupsAndReach.lean, DoubleStarRamsey.lean,
   ResidualFactor.lean, Shuttle23.lean
-                        statements of version 9 (see the README of version 9)
+                        statements of earlier versions (see the earlier README)
   GoldbachFamilies.lean Goldbach numbers in short intervals (Corollary 29.30); families of
                         number fields (Theorems 31.12, 31.13)
   Main.lean             window bound ⇒ RH and GRH
