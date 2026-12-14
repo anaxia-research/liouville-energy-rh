@@ -88,6 +88,13 @@ theorem window_five_data_card :
     ((Finset.Icc (-2 : ℤ) 2).card + 2 + 1) * (Finset.Icc (-3 : ℤ) 3).card = 56 := by
   decide
 
+/-- The window data at `log 7`: those at `log 5` and the trace `|a₅| ≤ 4` at `5` (the datum
+records `s₅ = a₅` in every reduction type): at most `504` values. -/
+theorem window_seven_data_card :
+    ((Finset.Icc (-2 : ℤ) 2).card + 2 + 1) * (Finset.Icc (-3 : ℤ) 3).card *
+      (Finset.Icc (-4 : ℤ) 4).card = 504 := by
+  decide
+
 /-- The certificate principle: if `F̂ ≥ 0`, `∫ F̂ q = 0` (the frequencies of `q` lie outside the
 support of `F`) and `H + q ≥ t` everywhere, then `∫ F̂ H ≥ t ∫ F̂`. -/
 theorem certificate (Fh H q : ℝ → ℝ) (t : ℝ) (hF : ∀ r, 0 ≤ Fh r)

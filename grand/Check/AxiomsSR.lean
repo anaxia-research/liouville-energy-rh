@@ -21,5 +21,6 @@ import GaloisGRH.WindowFive
 #print axioms GaloisGRH.WindowFive.frobenius_square
 #print axioms GaloisGRH.WindowFive.abs_le_four_of_sq_le_twenty
 #print axioms GaloisGRH.WindowFive.window_five_data_card
+#print axioms GaloisGRH.WindowFive.window_seven_data_card
 #print axioms GaloisGRH.WindowFive.certificate
 #print axioms GaloisGRH.WindowFive.certificate_mono

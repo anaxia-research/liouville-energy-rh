@@ -117,5 +117,6 @@
 'GaloisGRH.WindowFive.frobenius_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaloisGRH.WindowFive.abs_le_four_of_sq_le_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaloisGRH.WindowFive.window_five_data_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.WindowFive.window_seven_data_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaloisGRH.WindowFive.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaloisGRH.WindowFive.certificate_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
