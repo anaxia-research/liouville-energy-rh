@@ -34,8 +34,10 @@ Files [`GaloisGRH/Consequences.lean`](GaloisGRH/Consequences.lean),
 [`GaloisGRH/FirstWindow.lean`](GaloisGRH/FirstWindow.lean),
 [`GaloisGRH/StampFunction.lean`](GaloisGRH/StampFunction.lean),
 [`GaloisGRH/GlobalCertificate.lean`](GaloisGRH/GlobalCertificate.lean),
-[`GaloisGRH/BoundTube.lean`](GaloisGRH/BoundTube.lean) and
-[`GaloisGRH/HilbertPolyaCoverage.lean`](GaloisGRH/HilbertPolyaCoverage.lean), namespace `GaloisGRH`.
+[`GaloisGRH/BoundTube.lean`](GaloisGRH/BoundTube.lean),
+[`GaloisGRH/HilbertPolyaCoverage.lean`](GaloisGRH/HilbertPolyaCoverage.lean),
+[`GaloisGRH/TubeEquivalences.lean`](GaloisGRH/TubeEquivalences.lean) and
+[`GaloisGRH/ZetaValues.lean`](GaloisGRH/ZetaValues.lean), namespace `GaloisGRH`.
 
 | Statement | Lean theorem | What is proved |
 |---|---|---|
@@ -59,13 +61,15 @@ Files [`GaloisGRH/Consequences.lean`](GaloisGRH/Consequences.lean),
 | The wall potential (Proposition 44.23) | `wall_potential_at_shift`, `log_six_sub_log_two` | −log(1 − e^{−(log 3 − log 2)}) − log(1 − e^{−log 2}) = log 6, and log 6 − log 2 = log 3. |
 | The overlap term (Proposition 44.23) | `two_mul_abs_le_sq_add_sq` | 2\|xy\| ≤ x² + y². |
 | The window of the primes 2 and 3 (Proposition 44.23) | `window_log_four`, `abs_le_three_of_sq_le_twelve` | The integers n ≥ 2 with log n < log 4 are 2 and 3; an integer a with a² ≤ 12 has \|a\| ≤ 3 (Hasse's bound at 3). |
-| The first window in every weight (Proposition 44.25) | `one_sub_exp_neg_sub_mul_pos` | 1 − e^{−u} − u e^{−u} > 0 for u > 0, so the constant of the first window increases with the weight. |
-| The first window for every character (Proposition 44.25) | `dirichlet_even_mod_one`, `dirichlet_even_mod_two`, `neg_one_pow_odd_ne_one`, `no_odd_weight_mod_le_two` | Every Dirichlet character of modulus 1 or 2 is even, so a newform of odd weight, whose character satisfies χ(−1) = (−1)^k, has level at least 3. |
-| Bhattacharjee's stamp function (Proposition 44.26, Appendix W) | `stamp_antitone`, `antitone_neg_of_neg`, `no_uniform_positive_stamp`, `add_sq_le_two_mul` | The infimum over nested windows is non-increasing in the length; a non-increasing function negative at one length stays negative beyond it; a function tending to 0 has no positive constant below it; (a + b)² ≤ 2a² + 2b². |
+| The first window in every weight (Proposition 44.28) | `one_sub_exp_neg_sub_mul_pos` | 1 − e^{−u} − u e^{−u} > 0 for u > 0, so the constant of the first window increases with the weight. |
+| The first window for every character (Proposition 44.28) | `dirichlet_even_mod_one`, `dirichlet_even_mod_two`, `neg_one_pow_odd_ne_one`, `no_odd_weight_mod_le_two` | Every Dirichlet character of modulus 1 or 2 is even, so a newform of odd weight, whose character satisfies χ(−1) = (−1)^k, has level at least 3. |
+| Bhattacharjee's stamp function (Proposition 44.29, Appendix W) | `stamp_antitone`, `antitone_neg_of_neg`, `no_uniform_positive_stamp`, `add_sq_le_two_mul` | The infimum over nested windows is non-increasing in the length; a non-increasing function negative at one length stays negative beyond it; a function tending to 0 has no positive constant below it; (a + b)² ≤ 2a² + 2b². |
 | Bhattacharjee's global certificate (Appendix X) | `margin_of_pointwise`, `mass_at_real_ordinate`, `norm_sq_le_one_add_sq`, `margins_eventually_small`, `small_of_tendsto_zero` | A pointwise margin passes to every nonnegative average (Lemma X.2(b)); at a real ordinate the mass is w·w̄ = \|w\|²; \|1/2 + iγ\|² ≤ 1 + γ²; margins below a non-increasing stamp that falls below every positive number are eventually below every positive number (Theorem X.4(iv)). |
 | Weight two in the windows (Corollary X.8) | `certificate_shrink`, `cosSum_disjSum`, `freqAtLeast_mono`, `le_log_of_exp_le`, `wall_series`, `abs_inv_sqrt_two_lt_one`, `one_lt_sqrt_two'` | A window certificate of length log 4 gives one of every shorter length with the same margin, the prime terms between e^L and 4 moving into the certificate with frequencies log n ≥ L; Σ_{m≥0} 2^{−(m+1)/2}/(m+1) = −log(1 − 2^{−1/2}). |
 | Bhattacharjee's bound tube (Definition X.9, Corollary X.10) | `sealed_of_le`, `sealed_eq_Ioi_of_unbounded`, `Ioc_subset_sealed`, `sealed_eq_Ioi_of_nonneg`, `fibre_eq_iInter`, `fibre_of_le`, `boundTube_slice`, `boundTube_eq_univ_iff`, `weil_sum_nonneg` | The sealed set of a non-increasing stamp is an interval with left end 0, and so is every fibre (an intersection of sealed sets); a sealed set that reaches every length is the whole half-line; a stamp ≥ c ≥ 0 at L₀ seals (0, L₀]; the slice of the tube over weight k is the fibre of weight k, and the tube is all of ℕ × (0, ∞) exactly when every fibre is the whole half-line; at real ordinates the explicit formula is a sum of nonnegative masses. |
 | The Hilbert–Pólya coverage (Theorem X.11) | `eigenvalue_im_eq_zero`, `re_half_add_ordinate`, `eq_half_add_of_re`, `diagOp_isSymmetric`, `diagOp_single` | Every eigenvalue of a symmetric operator is real; a real ordinate γ gives the zero 1/2 + iγ on the critical line, and a zero with real part 1/2 is 1/2 + i·Im ρ; a diagonal operator with real entries is symmetric, with the standard basis as eigenvectors. |
+| The tube equivalences (Appendix Y, Theorem Y.8) | `sealedSet_eq_Ioi_iff`, `sealedSet_eq_Ioi_iff_not_bddAbove`, `stamp_neg_beyond`, `limit_le_stamp`, `stamp_nonneg_iff_limit_eq_zero`, `exists_nonneg_stamp_iff`, `fibre_eq_Ioi_iff`, `fibre_eq_Ioi_iff_forall`, `tube_equivalences`, `explicit_term_real` | For a stamp non-increasing on (0, ∞): the sealed set is the half-line exactly when the stamp is nonnegative, exactly when Bhattacharjee's ceiling is infinite, exactly when Bhattacharjee's limit is 0 (given a limit ≤ 0), exactly when a nonnegative stamp exists; past a negative value it stays negative; a fibre is the half-line exactly when every member's sealed set is; with Weil's criterion each of these is the Riemann hypothesis, and a fibre is full exactly when the hypothesis holds for every member; at a real ordinate a term of the explicit formula is \|w\|². |
+| Values and decimal periods (Section 49, Remark 48.2) | `ZetaValues.zeta_two`, `ZetaValues.zeta_zero`, `ZetaValues.zeta_trivial_zero`, `ZetaValues.orderOf_ten`, `ZetaValues.fullPeriod_primes`, `ZetaValues.not_fullPeriod_primes` | ζ(2) = π²/6, ζ(0) = −1/2, ζ(−2(n+1)) = 0; 10 has order p − 1 modulo p exactly for the primes 7, 17, 19, 23, 29, 47, 59, 61, 97 among the primes below 100 other than 2 and 5. |
 
 ## Building
 
@@ -82,9 +86,10 @@ lake env lean Check/AxiomsFW.lean
 lake env lean Check/AxiomsGC.lean
 lake env lean Check/AxiomsBT.lean
 lake env lean Check/AxiomsHP.lean
+lake env lean Check/AxiomsTE.lean
 ```
 
-The library builds 10,014 jobs with no errors. The nine `Check/` files print
+The library builds 10,016 jobs with no errors. The ten `Check/` files print
 the axioms of every theorem above; the output is in [`axioms.txt`](axioms.txt).
 [`Check/Compare.lean`](Check/Compare.lean) compares the comparator challenge
 statements with the solution declarations.
