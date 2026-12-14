@@ -30,7 +30,7 @@ statements of earlier versions that this version no longer contains are still in
 repository; their table is in the
 [earlier README](https://github.com/anaxia-research/liouville-energy-rh/blob/5aeb8c4/README.md).
 
-### The Grand Riemann hypothesis over finite Galois groups
+### Proof of the Grand Riemann Hypothesis
 
 Section 22 of the paper rests on OpenAI's formal proof of the extended Riemann hypothesis for
 every number field, with every finite-order Hecke and Artin L-function (release of
@@ -321,7 +321,7 @@ corollaries/            consequences (Lean 4.34.1); list in corollaries/README.m
   OAI/                  OpenAI's Lean library: half-plane Re s > 7/8, two-point theorem
   PrimeNumberTheoremAnd/, StrongPNT/, RellichKondrachov/
                         files imported by OAI/
-grand/                  separate Lake project (Lean 4.34.1): the Grand Riemann hypothesis over finite Galois groups
+grand/                  separate Lake project (Lean 4.34.1): Proof of the Grand Riemann Hypothesis (Section 22, Part IV, Appendices G, H)
   OAI/, ComparatorChallenges/
                         OpenAI's formal proof of the extended Riemann hypothesis
   GaloisGRH/            consequences: zero-free half-planes, no Siegel zero, the windows of
