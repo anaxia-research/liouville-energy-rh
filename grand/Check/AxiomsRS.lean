@@ -10,3 +10,10 @@ import GaloisGRH.ResidualStrip
 #print axioms GaloisGRH.ResidualStrip.residual_empty_iff
 #print axioms GaloisGRH.ResidualStrip.closure_equivalence
 #print axioms GaloisGRH.ResidualStrip.closure_theorem
+#print axioms GaloisGRH.ResidualStrip.residual_subset_exceptional
+#print axioms GaloisGRH.ResidualStrip.s_eight_good
+#print axioms GaloisGRH.ResidualStrip.s_nine_good
+#print axioms GaloisGRH.ResidualStrip.dataAtTwo_card
+#print axioms GaloisGRH.ResidualStrip.dataAtThree_card
+#print axioms GaloisGRH.ResidualStrip.window_nine_data_card
+#print axioms GaloisGRH.ResidualStrip.window_ten_data_card

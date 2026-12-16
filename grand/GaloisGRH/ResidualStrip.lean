@@ -10,17 +10,20 @@ by the explicit formula. Those inputs enter as hypotheses:
 * the stamps `S i` are non-increasing on `(0, ∞)` (Section 24);
 * the analytic bound `S i L ≥ log N_i - C - 8.32 e^{L/2}` (Theorem 26.10 and Corollary 26.11,
   with `C = 2 log 2π + 2γ₀`);
-* every window of length at most `log 8` is sealed (Proposition 26.15);
+* every window of length at most `log 8` is sealed (Proposition 26.15), and every window of
+  length at most `log 10` outside the isogeny classes 11a, 14a, 15a, 17a (Proposition 26.17);
 * only finitely many curves have conductor at most `X` (Shafarevich's theorem);
 * the Riemann hypothesis for a curve is the statement that its sealed set is the whole
   half-line (Theorem 26.8, through Weil's criterion).
 
 From them we prove: the residual set is finite at every length and empty up to `log 8`
-(`residual_finite`, `residual_empty_of_le`); it grows with the length (`residual_mono`);
+(`residual_finite`, `residual_empty_of_le`), and up to `log 10` it lies in the four
+exceptional classes (`residual_subset_exceptional`); it grows with the length (`residual_mono`);
 a curve lies in it only beyond `2 log ((log N - C) / 8.32)`, a bound that blows up with the
 conductor (`sealed_below_blowup`, `blowup_tendsto`); and the Riemann hypothesis for every curve
 is equivalent to the residual set being empty at every length (`closure_equivalence`).
-`closure_theorem` collects these statements.
+`closure_theorem` collects these statements. The counts of the window data at `log 9` and
+`log 10` (Lemma 26.14(iv)) are `window_nine_data_card` and `window_ten_data_card`.
 -/
 
 namespace GaloisGRH.ResidualStrip
@@ -70,6 +73,17 @@ theorem residual_empty_of_le {ι : Type*} (S : ι → ℝ → ℝ) (L₀ : ℝ)
     residual S L = ∅ := by
   refine Set.subset_empty_iff.mp fun i hi => ?_
   exact (hi ⟨hL, h₀ i L hL hL₀⟩).elim
+
+/-- Corollary I.2(ii), second statement: if every member outside a set `E` has every window of
+length at most `L₁` sealed, then for `0 < L ≤ L₁` the residual set lies in `E` (in the paper
+`L₁ = log 10` and `E` is the set of curves in the isogeny classes 11a, 14a, 15a and 17a,
+Proposition 26.17). -/
+theorem residual_subset_exceptional {ι : Type*} (S : ι → ℝ → ℝ) (E : Set ι) (L₁ : ℝ)
+    (h₁ : ∀ i, i ∉ E → ∀ L, 0 < L → L ≤ L₁ → 0 ≤ S i L) (L : ℝ) (hL : 0 < L) (hL₁ : L ≤ L₁) :
+    residual S L ⊆ E := by
+  intro i hi
+  by_contra h
+  exact hi ⟨hL, h₁ i h L hL hL₁⟩
 
 /-- Corollary I.2(iii): the residual set grows with the length. -/
 theorem residual_mono {ι : Type*} (S : ι → ℝ → ℝ) (hanti : ∀ i, AntitoneOn (S i) (Ioi 0))
@@ -169,5 +183,45 @@ theorem closure_theorem {ι : Type*} (S : ι → ℝ → ℝ) (N : ι → ℝ) (
    fun L L' hL hLL' => residual_mono S hanti L L' hL hLL',
    fun i hc L hL hLc => sealed_below_blowup (S i) (N i) C (hS i) hc L hL hLc,
    closure_equivalence S RH htube⟩
+
+/-! ### The window data at `log 9` and `log 10` (Lemma 26.14) -/
+
+/-- Lemma 26.14(i) at `p = 2`: at good reduction `s₈ = a₂ s₄ - 2 s₂ = a₂³ - 6 a₂`, where
+`s₄ = a₂² - 2·2`. -/
+theorem s_eight_good (a : ℤ) : a * (a ^ 2 - 2 * 2) - 2 * a = a ^ 3 - 6 * a := by ring
+
+/-- Lemma 26.14(i) at `p = 3`: at good reduction `s₉ = a₃² - 2·3`. -/
+theorem s_nine_good (a : ℤ) : a ^ 2 - 2 * 3 = a ^ 2 - 6 := by ring
+
+/-- The entries `(s₂, s₄, s₈)` of the window datum: `(a, a² - 4, a³ - 6a)` with `|a| ≤ 2` at good
+reduction, `(±1, 1, ±1)` at multiplicative and `(0, 0, 0)` at additive reduction. -/
+def dataAtTwo : Finset (ℤ × ℤ × ℤ) :=
+  ({-2, -1, 0, 1, 2} : Finset ℤ).image (fun a => (a, a ^ 2 - 4, a ^ 3 - 6 * a)) ∪
+    {(1, 1, 1), (-1, 1, -1), (0, 0, 0)}
+
+/-- The eight values of `(s₂, s₄, s₈)`: `s₈` adds no new values at `log 9`. -/
+theorem dataAtTwo_card : dataAtTwo.card = 8 := by decide
+
+/-- The entries `(s₃, s₉)`: `(a, a² - 6)` with `|a| ≤ 3` at good reduction, `(±1, 1)` at
+multiplicative and `(0, 0)` at additive reduction. -/
+def dataAtThree : Finset (ℤ × ℤ) :=
+  ({-3, -2, -1, 0, 1, 2, 3} : Finset ℤ).image (fun a => (a, a ^ 2 - 6)) ∪ {(1, 1), (-1, 1), (0, 0)}
+
+/-- The ten values of `(s₃, s₉)`. -/
+theorem dataAtThree_card : dataAtThree.card = 10 := by decide
+
+/-- Lemma 26.14(iv) at `log 9`: with `|a₅| ≤ 4` and `|a₇| ≤ 5`, the datum
+`(s₂, s₃, s₄, s₅, s₇, s₈)` takes at most `5544` values, as at `log 8`. -/
+theorem window_nine_data_card :
+    dataAtTwo.card * (Finset.Icc (-3 : ℤ) 3).card * (Finset.Icc (-4 : ℤ) 4).card *
+      (Finset.Icc (-5 : ℤ) 5).card = 5544 := by
+  rw [dataAtTwo_card]; decide
+
+/-- Lemma 26.14(iv) at `log 10`: the datum `(s₂, s₃, s₄, s₅, s₇, s₈, s₉)` takes at most `7920`
+values. -/
+theorem window_ten_data_card :
+    dataAtTwo.card * dataAtThree.card * (Finset.Icc (-4 : ℤ) 4).card *
+      (Finset.Icc (-5 : ℤ) 5).card = 7920 := by
+  rw [dataAtTwo_card, dataAtThree_card]; decide
 
 end GaloisGRH.ResidualStrip
