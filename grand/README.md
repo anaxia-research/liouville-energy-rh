@@ -80,6 +80,7 @@ Files [`GaloisGRH/Consequences.lean`](GaloisGRH/Consequences.lean),
 | Symmetric powers of every degree (Proposition 24.14, Table 12) | `SymPowers.archimedean_sign`, `SymPowers.sign_odd`, `SymPowers.forced_iff`, `SymPowers.forced_11a1`, `SymPowers.central_zero`, `SymPowers.gammaShifts_length`, `SymPowers.shifts_match_pari` | For odd n, i^((n+1)(n+3)/4) = −(−2/n), so the sign of Sym^n E is (−2/n)·w(E); it is −1 exactly when n ≡ 5, 7 (mod 8), which for 11a1 gives n = 5, 7, 13, 15 below 17; the sign −1 forces Λ(1/2) = 0; Sym^n has n + 1 gamma factors, and for n = 5, 6, 7, 8 their shifts are PARI's Vga + n/2. |
 | The junction of the prime fluid (Definition K.9, Proposition K.10, Corollary K.11, Table 34) | `Junction.clear_left`, `Junction.cert_le_blowup`, `Junction.debruijn_step`, `Junction.not_real_after_zero`, `Junction.junction_of_upper`, `Junction.junction_point_iff`, `Junction.mj_arith`, `Junction.junction_11a1`, `Junction.cleared_11a1`, `Junction.table_cuts`, `Junction.poles_window` | If the times with all poles real are (−∞, −Λ], a certificate at the right end of an interval clears it and every interval to its left; de Bruijn's bound gives T ≥ −(t₀ + y₀²/2); 0 ≤ Λ ≤ Λ⁺ puts T in [−Λ⁺, 0], and [−Λ, 0] = {0} iff Λ = 0; 19/50 + 0.374²/2 = 0.449938, so the junction of 11a1 is [−0.449938, 0] and every earlier time is cleared. |
 | The Sato–Tate measure and the explicit bound for 11a1 (Corollary 24.18, Remark 24.19) | `SatoTate.st_cdf`, `SatoTate.st_total`, `SatoTate.ratio_antitone`, `SatoTate.hijts_11a1_e7`, `SatoTate.hijts_11a1_e8` | (2/π)∫₀^θ sin² = (θ − sin θ cos θ)/π and the total mass is 1; log(cL)/√L decreases once log(cL₀) ≥ 2; 58.1·log(11L)/√L < 0.35 for L ≥ 10⁷ and < 0.13 for L ≥ 10⁸. |
+| The window of the prime fluid (Lemmas K.12, K.13, Theorem K.14) | `FarField.mirror_ne_zero`, `FarField.mirror_simple`, `FarField.ratio_re_pos`, `FarField.complete_square`, `FarField.strip_exponent`, `FarField.chernoff_exponent`, `FarField.tail_exponent`, `FarField.gamma_two_sub`, `FarField.gamma_ratio_le`, `FarField.stirling_step` | If \|A(y)\| strictly decreases on [−Y, Y], then A(y) + conj A(−y) ≠ 0 for y ≠ 0, and at a real zero its y-derivative 2iβ·Re q is not 0, so the zero is simple; Re((m + e₂)/(1 + e₁)) > 0 when \|e₁\| < 1 and Re m > \|e₂\| + \|m\|\|e₁\| + \|e₁\|\|e₂\|; the completions of the square for the Gaussian weight, for Q^(2−σ) and for the tail n^(−2)·e^(−(μ−2)²/t); \|Γ(2 − iT)\| = \|T\|·\|1 − iT\|·\|Γ(iT)\| ≤ (1 + T²)\|Γ(iT)\|; 7/12 + σ + σ²/(2T) ≤ 1.3σ for 2 ≤ σ ≤ √T/2 and T ≥ 10⁴. |
 
 ## Building
 
@@ -90,7 +91,7 @@ lake build GaloisGRH
 for f in Check/Axioms*.lean; do lake env lean $f; done
 ```
 
-The library builds with no errors. The eighteen `Check/Axioms*.lean` files print
+The library builds with no errors. The nineteen `Check/Axioms*.lean` files print
 the axioms of every theorem above; the output is in [`axioms.txt`](axioms.txt).
 [`Check/Compare.lean`](Check/Compare.lean) compares the comparator challenge
 statements with the solution declarations.
