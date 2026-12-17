@@ -13,3 +13,8 @@ import GaloisGRH.Seam
 #print axioms GaloisGRH.Seam.pair_law
 #print axioms GaloisGRH.Seam.collision_time
 #print axioms GaloisGRH.Seam.table_first_meetings
+#print axioms GaloisGRH.Seam.galois_junction
+#print axioms GaloisGRH.Seam.kkl_threshold
+#print axioms GaloisGRH.Seam.strict_strip_bound
+#print axioms GaloisGRH.Seam.strict_bound
+#print axioms GaloisGRH.Seam.blowup_time_window

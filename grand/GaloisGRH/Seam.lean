@@ -305,4 +305,38 @@ theorem table_first_meetings :
     (2 * (29.2817 - 29.0297 : ℝ)) ^ 2 / 8 ≤ 0.0332 := by
   norm_num
 
+/-! ## Appendices J and K: the junction over finite Galois groups and the strict bound -/
+
+/-- Theorem J.2(ii): a de Bruijn--Newman constant that is at most `0` (all zeros real at blur `0`)
+and at least `0` (Dobner) is `0`. -/
+theorem galois_junction {Λ : ℝ} (hle : Λ ≤ 0) (hge : 0 ≤ Λ) : Λ = 0 :=
+  le_antisymm hle hge
+
+/-- Lemma K.4: the blur `λ` of Ki, Kim and Lee is a quarter of the blur `t` of the seam, so
+their threshold `1/8` is the blur `1/2`. -/
+theorem kkl_threshold : 4 * (1 / 8 : ℝ) = 1 / 2 := by norm_num
+
+/-- The arithmetic of Theorem K.6, in general form: if the zeros at blur `t₁` lie in the strip of
+half-width `Δ₀` with `Δ₀² = 1 - 2t₁`, and after a further blur `λ > 0` they lie in a strip of
+half-width `Δ` with `Δ² < Δ₀² - 2λ`, then the blur `t₁ + λ + Δ²/2` at which every zero is real
+lies below `1/2`. -/
+theorem strict_strip_bound {t₁ lam Δ₀ Δ : ℝ} (h₀ : Δ₀ ^ 2 = 1 - 2 * t₁)
+    (hΔ : Δ ^ 2 < Δ₀ ^ 2 - 2 * lam) : t₁ + lam + Δ ^ 2 / 2 < 1 / 2 := by
+  rw [h₀] at hΔ
+  linarith
+
+/-- Theorem K.6: with `t₁ = 1/4` and `λ = 1/8`, any `Λ ≤ 3/8 + Δ²/2` with `Δ² < 1/4` satisfies
+`Λ < 1/2`. -/
+theorem strict_bound {Λ Δ : ℝ} (hΛ : Λ ≤ 3 / 8 + Δ ^ 2 / 2) (hΔ : Δ ^ 2 < 1 / 4) :
+    Λ < 1 / 2 := by
+  have h := strict_strip_bound (t₁ := 1 / 4) (lam := 1 / 8) (Δ₀ := Real.sqrt (1 / 2)) (Δ := Δ)
+    (by rw [Real.sq_sqrt (by norm_num)]; norm_num)
+    (by rw [Real.sq_sqrt (by norm_num)]; linarith)
+  linarith
+
+/-- Corollary K.7: the first blow-up time `T = -Λ` of the prime fluid lies in `(-1/2, 0]`. -/
+theorem blowup_time_window {Λ : ℝ} (hge : 0 ≤ Λ) (hlt : Λ < 1 / 2) :
+    -(1 / 2 : ℝ) < -Λ ∧ -Λ ≤ 0 := by
+  constructor <;> linarith
+
 end GaloisGRH.Seam

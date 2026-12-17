@@ -168,3 +168,8 @@
 'GaloisGRH.Seam.pair_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaloisGRH.Seam.collision_time' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaloisGRH.Seam.table_first_meetings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.Seam.galois_junction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.Seam.kkl_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.Seam.strict_strip_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.Seam.strict_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaloisGRH.Seam.blowup_time_window' depends on axioms: [propext, Classical.choice, Quot.sound]
