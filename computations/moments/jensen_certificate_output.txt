@@ -1,0 +1,5 @@
+mu_0 = Lambda(1, 11a1) = [0.1339922614700938907984135 +/- 2.81e-26]
+Turan quotients for m = 1..60 all > 1; first [1.069552455 +/- 3.53e-10], last [1.008555573 +/- 3.23e-10]
+Jensen polynomials J^{d,n}, 2 <= d <= 20, 0 <= n <= 40: 779 polynomials, 779 certified hyperbolic
+exceptions: none
+RESULT: CERTIFIED

@@ -1,0 +1,4 @@
+g''''(u) < 0 certified on [0, 0.45] in 450 pieces; largest upper bound: -49.5430
+g''''(0) = [-55.5784091660725 +/- 4.63e-14]
+p(4.6)/4.6 = [-1.5760000 +/- 3e-12]    2 pi e^{0.9}/sqrt(11) = [4.6595992 +/- 2.73e-8]  > 4.6
+RESULT: CERTIFIED
