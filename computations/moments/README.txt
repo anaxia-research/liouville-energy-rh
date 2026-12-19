@@ -10,6 +10,18 @@ jensen_certificate.py    PROOF COMPUTATION for the proposition "A certified tabl
 moments_check.py         a check in ordinary floating point (mpmath): g'(0) = g'''(0) = 0, g'''(u) < 0 and
                          u g'' - g' < 0 at sample points, L(1, 11a1) = 0.2538418608..., and the first Turan quotients.
 
+cubic_certificate.py     PROOF COMPUTATION for the lemma "The kernel of 11a1, third order": with lambda = -(d/ds) log Phi(sqrt s),
+                         the conditions lambda'' > 0, (lambda + 1/4) lambda'' < lambda'^2 and the two conditions on
+                         a = lambda'/(lambda - 1/2) are certified for 0 < u <= 2 (50 pieces by mean values, then 22948 balls).
+                         For u >= 2 they are proved in the paper.  About 40 s.  -> cubic_certificate_output.txt
+hazard_check.py, lambda_check.py   floating-point checks (mpmath): the hazard rate h, the ratio h''^2/(4 h'^3) (at most
+                         0.017 at the sample points; one value, at s = 4, is affected by numerical differentiation),
+                         and lambda, lambda', lambda'' at sample points.
+
+What is proved in degree 3: every Jensen polynomial of degree 3 of H_{E,t}, E = 11a1, is hyperbolic at every shift, for
+-1/4 <= t <= 1/2.  It also holds for -1/4 <= t < 0, where the function has non-real zeros, so degree 3 gives no bound for
+the de Bruijn-Newman constant either.
+
 What is proved: the Turan inequalities (degree 2 of the Jensen-Polya criterion) for 11a1 at every order and every
 time t, and the finite table.  What is not: the criterion in every degree at every shift, which is the Riemann
 hypothesis for L(s, 11a1).  The Turan inequalities also hold for t < 0, where the heat-deformed function has

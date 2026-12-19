@@ -1,0 +1,4 @@
+0 < u <= 0.1: (C2), (C3), (C4) certified on 50 pieces by mean values; largest bound for (lambda - TMIN) lambda''/lambda'^2: 0.7868
+0.1 <= u <= 2: (C2), (C3), (C4) certified on 22948 balls (bisected until each test passes)
+at u = 2: P = 2 pi y = [103.4335554 +/- 2.82e-8]   17 P^3 e^-P = [2.2585e-38 +/- 4.78e-43]
+RESULT: CERTIFIED for t in [-1/4, 1/2]
