@@ -1,0 +1,2 @@
+zeros a + ib with b > lambda: 382;  for each a non-real zero of a shifted pair with real part a was found;
+largest relative residual |g|/|f(z + i lambda)| and | |e^{2 i theta}| - 1 |: 4.41e-47
