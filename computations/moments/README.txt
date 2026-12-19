@@ -37,3 +37,21 @@ an.gp, an_*.txt          the coefficients a_n of the three curves from PARI/GP (
 reduced_moments.py       a check: the moments mu_{r+2m}, m <= 9, as balls, and the stated inequalities for m = 1..8.
                          -> reduced_moments_output.txt
 Not treated for these three curves: degree 3, and the times t != 0 (where the zero at the centre is no longer of order r).
+
+Every degree up to T^2 (theorem "Zeros in a sector", corollary "Every degree up to T^2, at every shift"):
+  no new computation.  The corollary uses the certified heights of the zeros and the positivity of the moments.
+  heat_moments_check.py computes, as a check, 99 Jensen polynomials (2 <= d <= 12, 0 <= n <= 8) of the reduced
+  sequence of each of 37a1, 389a1, 5077a1 and finds all zeros real.
+
+Heat times for the curves of positive rank (lemma "The kernels of 37a1, 389a1 and 5077a1", theorem "The Turan
+inequalities at heat times"):
+
+heat_turan_certificate.py  PROOF COMPUTATION.  Sign pattern of the kernel and log-concavity of |Phi(sqrt s)| (389a1) or
+                           |Phi(sqrt s)/sqrt s| (37a1; 5077a1 on the interval where Phi > 0) on 0 < u <= U_M.  It imports
+                           reduced_certificate.py and needs an_*.txt.  A few seconds.  -> heat_turan_certificate_output.txt
+heat_moments_check.py      a check (mpmath): the Turan quotients at t = -1/2 ... 1/2 (5077a1: t >= 0), m = 1..8.
+                           -> heat_moments_check_output.txt
+selfconcordance_check.py   a check in floating point (numpy, scipy), NOT a proof: the self-concordance quotient of the
+                           reduced kernels at heat times (remark "Degree three at heat times").
+                           -> selfconcordance_check_output.txt
+Not proved: degree 3 at t != 0 for 37a1, 389a1, 5077a1; any degree above T^2; the Riemann hypothesis for L(s,E).

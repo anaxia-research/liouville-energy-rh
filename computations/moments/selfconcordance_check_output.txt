@@ -1,0 +1,24 @@
+37a1 Phi0 sign changes on (0,U]: at u = []  Phi0 near 0: 1.7023644687624637
+   Q_eps/u^6: min 6.618e-36 at u=1.900 ; value near 0: 30.57 ; min of Q_eps/(Phi0^2+u^6): 6.618e-36
+   Q_eps<0 on u in (0.0001, 0.00045000000000000004)
+   reduced: lambda(0+)=4.5822 min lambda=4.5822 min lam'=2.425 min lam''=0.2714 max lam*lam''/lam'^2=1.0032
+   t=-0.25: max (lam-t)lam''/lam'^2=1.0470 (u=0.65) min lam''=0.271  max 2a/(lam-t)=0.2077  max[a-(lam-t)(1-2a/(lam-t))^3]=-1.901 | direct: max L'''^2/(4L''^3)=0.0230 min L''=2.39  at u=0.49
+   t=+0.00: max (lam-t)lam''/lam'^2=1.0032 (u=0.66) min lam''=0.271  max 2a/(lam-t)=0.2310  max[a-(lam-t)(1-2a/(lam-t))^3]=-1.555 | direct: max L'''^2/(4L''^3)=0.0232 min L''=2.38  at u=0.48
+   t=+0.25: max (lam-t)lam''/lam'^2=0.9597 (u=0.68) min lam''=0.271  max 2a/(lam-t)=0.2584  max[a-(lam-t)(1-2a/(lam-t))^3]=-1.207 | direct: max L'''^2/(4L''^3)=0.0235 min L''=2.37  at u=0.48
+   t=+0.50: max (lam-t)lam''/lam'^2=0.9168 (u=0.70) min lam''=0.271  max 2a/(lam-t)=0.2911  max[a-(lam-t)(1-2a/(lam-t))^3]=-0.8605 | direct: max L'''^2/(4L''^3)=0.0239 min L''=2.36  at u=0.47
+389a1 Phi0 sign changes on (0,U]: at u = [0.5484]  Phi0 near 0: -1.8359055794083659
+   Q_eps/u^3: min 1.853e-35 at u=2.500 ; value near 0: 170.7 ; min of Q_eps/(Phi0^2+u^3): 1.853e-35
+   Q_eps<0 on u in nowhere (grid)
+   reduced: lambda(0+)=1.8493 min lambda=1.8493 min lam'=1.039 min lam''=0.1629 max lam*lam''/lam'^2=0.9347
+   t=-0.25: max (lam-t)lam''/lam'^2=0.9815 (u=1.52) min lam''=0.163  max 2a/(lam-t)=0.4715  max[a-(lam-t)(1-2a/(lam-t))^3]=0.1851 | direct: max L'''^2/(4L''^3)=0.0186 min L''=0.979  at u=1.30
+   t=+0.00: max (lam-t)lam''/lam'^2=0.9347 (u=1.53) min lam''=0.163  max 2a/(lam-t)=0.6076  max[a-(lam-t)(1-2a/(lam-t))^3]=0.4502 | direct: max L'''^2/(4L''^3)=0.0189 min L''=0.965  at u=1.29
+   t=+0.25: max (lam-t)lam''/lam'^2=0.8889 (u=1.56) min lam''=0.163  max 2a/(lam-t)=0.8125  max[a-(lam-t)(1-2a/(lam-t))^3]=0.6391 | direct: max L'''^2/(4L''^3)=0.0193 min L''=0.948  at u=1.28
+   t=+0.50: max (lam-t)lam''/lam'^2=0.8445 (u=1.58) min lam''=0.163  max 2a/(lam-t)=1.1414  max[a-(lam-t)(1-2a/(lam-t))^3]=0.7739 | direct: max L'''^2/(4L''^3)=0.0210 min L''=0.928  at u=0.01
+5077a1 Phi0 sign changes on (0,U]: at u = [1.2443]  Phi0 near 0: -10.228701345477916
+   Q_eps/u^6: min -4744 at u=0.020 ; value near 0: -4744 ; min of Q_eps/(Phi0^2+u^6): -0.1871
+   Q_eps<0 on u in (0.00105, 0.4487)
+   reduced: lambda(0+)=0.9616 min lambda=0.9616 min lam'=0.3607 min lam''=0.02231 max lam*lam''/lam'^2=3.2116
+   t=-0.25: max (lam-t)lam''/lam'^2=4.0465 (u=0.01) min lam''=0.0223  max 2a/(lam-t)=0.5066  max[a-(lam-t)(1-2a/(lam-t))^3]=0.1677 | direct: max L'''^2/(4L''^3)=0.0663 min L''=0.376  at u=0.01
+   t=+0.00: max (lam-t)lam''/lam'^2=3.2116 (u=0.01) min lam''=0.0223  max 2a/(lam-t)=0.7926  max[a-(lam-t)(1-2a/(lam-t))^3]=0.3893 | direct: max L'''^2/(4L''^3)=0.0659 min L''=0.366  at u=0.01
+   t=+0.25: max (lam-t)lam''/lam'^2=2.3767 (u=0.01) min lam''=0.0223  max 2a/(lam-t)=1.4282  max[a-(lam-t)(1-2a/(lam-t))^3]=0.5792 | direct: max L'''^2/(4L''^3)=0.0694 min L''=0.353  at u=0.01
+   t=+0.50: max (lam-t)lam''/lam'^2=1.5417 (u=0.01) min lam''=0.0223  max 2a/(lam-t)=3.3856  max[a-(lam-t)(1-2a/(lam-t))^3]=7.048 | direct: max L'''^2/(4L''^3)=0.0793 min L''=0.335  at u=0.01
