@@ -1,0 +1,6 @@
+samples: X=49621 J=284649 U=5.736462 M0=76864 prec=256
+a_2..a_13: -2 -3 2 -2 6 -1 0 6 4 -5 -6 -2
+sign check at u = 0.1250: w=+1 excluded, w=-1 possible
+sign of the functional equation proved: w = -1
+Phi(0+iv) = [+/- 2.31e-59] + [489.316401494995231316079297581 +/- 2.51e-28]*I
+written samples_N37_49621.txt

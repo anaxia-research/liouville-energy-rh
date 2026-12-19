@@ -1,4 +1,4 @@
-# Proof of the Grand Riemann Hypothesis, with P<sup>#</sup> in all L(s, E): Lean formalization
+# Proof of the Riemann Hypothesis for η-Deformed L-Functions in GL(n): Lean formalization
 
 **Deep Bhattacharjee**\* and **Ushashi Bhattacharya**
 
@@ -16,7 +16,9 @@ ORCID [0009-0002-2254-3914](https://orcid.org/0009-0002-2254-3914).
 \*Corresponding author and head of the project. Code and GitHub contact:
 egspl@proton.me, GitHub [creelie](https://github.com/creelie).
 
-This repository holds Lean 4 files only. Every theorem listed below builds with
+This repository holds Lean 4 files, except the folder [`computations/`](computations/README.md): the
+programs in C and C++ behind the computations of Appendices L and N of the paper, which are not
+formalized in Lean. Every Lean theorem listed below builds with
 no `sorry` and depends only on the three standard axioms `propext`,
 `Classical.choice` and `Quot.sound` (see [`axioms.txt`](axioms.txt),
 [`corollaries/axioms.txt`](corollaries/axioms.txt) and
@@ -24,13 +26,14 @@ no `sorry` and depends only on the three standard axioms `propext`,
 
 ## The paper and what is formalized
 
-The paper is *Proof of the Grand Riemann Hypothesis, with P<sup>#</sup> in all L(s, E)* (Preprints 202606.1350,
-version 10, 18 December 2026; version 9 was titled *Proof of the Grand Riemann Hypothesis*). Statement numbers below are those of this version. The Lean files for
+The paper is *Proof of the Riemann Hypothesis for η-Deformed L-Functions in GL(n)* (Preprints 202606.1350,
+version 10, 19 December 2026). Earlier drafts of version 10 were titled *Proof of the Grand Riemann Hypothesis, with P<sup>#</sup> in all L(s, E)*, and version 9 was
+titled *Proof of the Grand Riemann Hypothesis*. Statement numbers below are those of this version. The Lean files for
 statements of earlier versions that this version no longer contains are still in the
 repository; their table is in the
 [earlier README](https://github.com/anaxia-research/liouville-energy-rh/blob/5aeb8c4/README.md).
 
-### Proof of the Grand Riemann Hypothesis, with P<sup>#</sup> in all L(s, E)
+### Section 22: the extended Riemann hypothesis, newforms and GL(n)
 
 Section 22 of the paper rests on OpenAI's formal proof of the extended Riemann hypothesis for
 every number field, with every finite-order Hecke and Artin L-function (release of
@@ -72,6 +75,14 @@ L-functions; only the finite and order-theoretic steps are checked here. For a h
 newform of weight at least 2 and for a cuspidal representation of GL(n), the paper proves the
 Riemann hypothesis equivalent to the fibre of its weight being the whole half-line and to the
 vanishing of its Cantor limit (Theorem 26.8, Theorem G.5).
+
+### Not in Lean: the computations for elliptic curves
+
+The η-deformed Riemann hypothesis for L(s, E) and the statements that the zeros of L(s, E) lie on the
+critical line below an explicit height (Appendix L of the paper) rest on computations in interval (ball)
+arithmetic with FLINT/Arb. Those programs and their output are in [`computations/`](computations/README.md)
+and in the paper's Supplementary Files S20 and S21; they are not formalized in Lean.
+At η = 0 the statement is the Riemann hypothesis for L(s, E) itself, which the paper does not prove.
 
 ### The window-bound route to RH and GRH
 
@@ -264,7 +275,7 @@ The corollaries project contains OpenAI's Lean library for the half-plane and th
 theorem (about 4,500 files), so a first build takes about three and a half hours on a
 four-core machine after the Mathlib cache download.
 
-The formalization for *Proof of the Grand Riemann Hypothesis, with P<sup>#</sup> in all L(s, E)* is a third project, also on Lean 4.34.1:
+The formalization of Section 22 and of the steps for newforms and GL(n) is a third project, also on Lean 4.34.1:
 
 ```
 cd grand
@@ -322,7 +333,7 @@ corollaries/            consequences (Lean 4.34.1); list in corollaries/README.m
   OAI/                  OpenAI's Lean library: half-plane Re s > 7/8, two-point theorem
   PrimeNumberTheoremAnd/, StrongPNT/, RellichKondrachov/
                         files imported by OAI/
-grand/                  separate Lake project (Lean 4.34.1): Proof of the Grand Riemann Hypothesis, with P# in all L(s, E) (Section 22, Part IV, Appendices G, H, K)
+grand/                  separate Lake project (Lean 4.34.1): Section 22, Part IV, Appendices G, H, K of the paper
   OAI/, ComparatorChallenges/
                         OpenAI's formal proof of the extended Riemann hypothesis
   GaloisGRH/            consequences: zero-free half-planes, no Siegel zero, the windows of
@@ -330,6 +341,7 @@ grand/                  separate Lake project (Lean 4.34.1): Proof of the Grand 
                         tube equivalences, the sealed region, the higher tube for GL(n),
                         the model inequalities of Appendix H and the residual strip
   Check/                #print axioms and the comparison of challenge and solution
+computations/           not Lean: ball-arithmetic and integer programs for Appendices L and N, with logs
 ```
 
 ## Credits and licence

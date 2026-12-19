@@ -1,0 +1,25 @@
+# Computations for elliptic curves (not Lean)
+
+This folder is the one part of the repository that is **not** a Lean formalization. It holds the
+programs and their output behind the computational statements of Appendices L and N of the paper
+*Proof of the Riemann Hypothesis for η-Deformed L-Functions in GL(n)* (Preprints 202606.1350,
+version 10). They are the same files as the paper's Supplementary Files S20 and S21.
+
+The programs are written in C and C++. They use ball (interval) arithmetic from FLINT 3 / Arb, in
+which every number is an enclosure and every rounding error is carried, and exact integer
+arithmetic. Their correctness rests on the programs and on FLINT and PARI/GP, **not** on a Lean
+kernel check. Mathlib has no modular forms or L-functions of elliptic curves, so these statements
+cannot be stated in Lean today.
+
+| Folder | Statement of the paper | What the computation proves |
+|---|---|---|
+| [`elliptic_11a1/`](elliptic_11a1) | Appendix L: the zeros of L(s, 11a1), the barriers, the far-field thresholds, and the theorem Λ ≤ t₀ + y₀²/2 | Every zero of L(s, 11a1) up to the stated height is simple and on the critical line; the barriers and thresholds of each row hold, which gives the η-deformed Riemann hypothesis for 11a1 at the stated η. |
+| [`elliptic_rank123/`](elliptic_rank123) | Appendix L: three curves of positive rank | The same for 37a1, 389a1 and 5077a1 (ranks 1, 2, 3), with the central order proved exact. |
+| [`prime_traces_11a1/`](prime_traces_11a1) | Appendix N: the sign condition on pairs of prime traces | Integer computation of the sign condition for 11a1 on every window below 5·10⁸, with every prime below 10⁹ (folder `bound/`). |
+
+What these computations do **not** prove: the Riemann hypothesis for L(s, E). Each statement holds
+below an explicit height, on an explicit range of primes, or for the deformed function at an explicit
+time η > 0. At η = 0 the statement is the Riemann hypothesis for L(s, E), which is open.
+
+Each folder has its own README with the commands, the run times and the result lines
+(`RESULT: CERTIFIED ...`) of every log.

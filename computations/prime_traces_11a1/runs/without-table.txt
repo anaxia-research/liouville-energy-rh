@@ -1,0 +1,6 @@
+Prime traces recomputed: 664579 through 10000000
+Endpoint checks (both sides): 2392234
+Largest upper bound before log/truncation error: 8077/10000 at 2x=64426
+Diagonal blocks: 192
+Smallest lower bound: 12969/10000 in block starting at 2x=300
+PASS: |U(x)| < 81/100 and D(x)>1 on [50, 5000000].

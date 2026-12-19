@@ -1,0 +1,12 @@
+zeros: X=109021 N=2097152 Dz=0.326633 mmax=333774 K=40 P=128
+S0=[2934.7 +/- 0.0306]  Taylor remainder=[5.0629e-46 +/- 2.08e-51]  global=[5.3741e-50 +/- 1.90e-55]
+Lambda(1,E) = [0.1339922614700938907984135 +/- 2.81e-26]
+L(1,E)      = [0.2538418608559106843377589 +/- 2.34e-26]
+points=42722830 undecided=0 sign changes on (0,X] = 160798  (min |value|/error among decided = 1.398e+20)
+L(3+iT)  = [1.2423405880052035491 +/- 4.66e-20] + [0.084167171429801468775 +/- 3.86e-22]*I
+L(1+iT)  = [2.5514120654283502638 +/- 3.73e-20] + [0.72901767663660989423 +/- 3.72e-23]*I
+arg L(1+iT) (continuous) = [0.27831516821119936374 +/- 1.62e-21]
+theta(T)/pi = [160797.91140953048347 +/- 5.76e-16]
+N(T) = (theta + arg L)/pi = [160798.00000000000000 +/- 3e-19]
+argument-principle tests ok=1  unique integer=1  N(T)=160798
+RESULT: CERTIFIED: all zeros with 0<gamma<=T are simple and on the line

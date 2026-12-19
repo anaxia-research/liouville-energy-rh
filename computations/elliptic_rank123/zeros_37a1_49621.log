@@ -1,0 +1,18 @@
+zeros: X=49621 N=1048576 Dz=0.297335 mmax=166888 K=40 P=192
+S0=[3802.7 +/- 0.0156]  Taylor remainder=[8.1651e-48 +/- 1.94e-53]  global=[3.6877e-50 +/- 4.13e-55]
+  fft 0 done
+  fft 8 done
+  fft 16 done
+  fft 24 done
+  fft 32 done
+Lambda(1,E)/i-part at 0 = [+/- 8.21e-48]
+L(1,E)      = [+/- 8.48e-48]
+points=32042122 undecided=0 sign changes on (0,X] = 71761  (min |value|/error among decided = 4.755e+22)
+L(3+iT)  = [0.71184339988903397348 +/- 4.15e-21] + [0.098919888528152501716 +/- 1.02e-22]*I
+L(1+iT)  = [0.020896524902808565296 +/- 2.17e-22] + [0.14162739011469635947 +/- 4.94e-21]*I
+arg L(1+iT) (continuous) = [1.4243074461873834483 +/- 2.47e-20]
+theta(T)/pi = [71761.046628858913368 +/- 4.19e-16]
+N(T) = (theta + arg L)/pi = [71761.500000000000000 +/- 3e-19]
+argument-principle tests ok=1  unique integer=1  total = 2(theta+arg L)/pi = 143523   2*changes + r = 143523  (r = 1, w = -1, N = 37)
+
+RESULT: CERTIFIED: all zeros with 0<|gamma|<=T are simple and on the line; order at the centre = r
