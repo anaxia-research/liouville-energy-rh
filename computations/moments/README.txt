@@ -26,3 +26,14 @@ What is proved: the Turan inequalities (degree 2 of the Jensen-Polya criterion) 
 time t, and the finite table.  What is not: the criterion in every degree at every shift, which is the Riemann
 hypothesis for L(s, 11a1).  The Turan inequalities also hold for t < 0, where the heat-deformed function has
 non-real zeros, so degree 2 alone gives no bound for the de Bruijn-Newman constant.
+
+Curves of positive rank (lemma "The reduced kernels", theorem "The Turan inequalities for the four curves"):
+
+reduced_certificate.py   PROOF COMPUTATION.  For 37a1 (r = 1), 389a1 (r = 2), 5077a1 (r = 3) the reduced kernel Phi_r, the r-fold
+                         tail integral of the kernel, is positive and log-concave in u^2 on 0 <= u <= U (U = 1.9, 2.45, 3.1);
+                         beyond U the statement is proved in the paper.  Run in the folder that holds an_*.txt.  About 2 minutes.
+                         -> reduced_certificate_output.txt
+an.gp, an_*.txt          the coefficients a_n of the three curves from PARI/GP (ellan), 3000 or 4000 terms.
+reduced_moments.py       a check: the moments mu_{r+2m}, m <= 9, as balls, and the stated inequalities for m = 1..8.
+                         -> reduced_moments_output.txt
+Not treated for these three curves: degree 3, and the times t != 0 (where the zero at the centre is no longer of order r).
