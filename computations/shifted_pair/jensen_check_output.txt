@@ -1,0 +1,3 @@
+zeros of g tested: 3442; non-real: 728; outside every disc: 0; least depth inside a disc: 8.2143e-6
+multiple real zeros outside the discs: 0
+ladder: 2846 non-real zeros checked against sqrt(n(Delta^2 - n lam^2)); violations: 0; largest displacement/bound: 0.6731
