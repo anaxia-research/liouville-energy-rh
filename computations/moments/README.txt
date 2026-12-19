@@ -55,3 +55,9 @@ selfconcordance_check.py   a check in floating point (numpy, scipy), NOT a proof
                            reduced kernels at heat times (remark "Degree three at heat times").
                            -> selfconcordance_check_output.txt
 Not proved: degree 3 at t != 0 for 37a1, 389a1, 5077a1; any degree above T^2; the Riemann hypothesis for L(s,E).
+
+From degrees to heights (theorem "A zero off the real axis is seen at a finite degree", corollary "Degrees give heights"):
+  no proof computation.  converse_check.py (mpmath, a check, under a minute) takes four test polynomials with one pair of
+  non-real zeros and compares the first degree at which a Jensen polynomial has a non-real zero with the lower bound of
+  the theorem "Zeros in a sector" and the upper bound of part (i) of the new theorem.  -> converse_check_output.txt
+  The two theorems together are an equivalence with explicit bounds; they do not prove the Riemann hypothesis for L(s,E).
