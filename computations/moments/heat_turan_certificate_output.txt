@@ -1,0 +1,4 @@
+37a1 (w = -1): q = Phi/u > 0 and (log q)'''' < 0 on [0, 3/10] (92 balls, largest upper bound -0.0927);  Phi > 0 and Q1 > 0 on [3/10, 1] (150 balls).  CERTIFIED
+389a1 (w = +1): Phi < 0 and (log|Phi|)'''' < 0 on [0, 1/8] (25 balls, largest upper bound -146.0573);  Phi < 0 on [1/8, 1/2] (75);  Phi' > 0 on [1/2, 3/5] (20);  Phi > 0 on [3/5, 13/10] (140);  Q0 > 0 on [1/8, 13/10] (235).  CERTIFIED
+5077a1 (w = -1): Phi' < 0 on [0, 1/10] (20 balls);  Phi < 0 on [1/10, 6/5] (220);  Phi' > 0 on [6/5, 13/10] (20);  Phi > 0 on [13/10, 2] (140);  Q1 > 0 on [6/5, 2] (160).  CERTIFIED
+   check: Q1(1/4) = [-0.64625814 +/- 4.98e-9] < 0, so |Phi(sqrt s)/sqrt s| is not log-concave on the interval where Phi < 0.
