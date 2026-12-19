@@ -1,0 +1,2 @@
+D = 6/5, eps = 1/5: largest |L(w)/L(w+D)| / bound over 1260 points = 0.9999888446447754312 (must be <= 1);  largest |log |Lambda(w)/Lambda(w+D)|| on the left edge = 1.1754943508222875080 E-38
+D = 3/2, eps = 9/50: largest |L(w)/L(w+D)| / bound over 1260 points = 0.9999899307092109692 (must be <= 1);  largest |log |Lambda(w)/Lambda(w+D)|| on the left edge = 1.1754943508222875080 E-38

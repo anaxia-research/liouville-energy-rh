@@ -19,3 +19,23 @@ ladder11a1.gp        11a1, the ladder sum_k binom(n,k) Lambda(s + (2k - n) delta
                      heights for (6, 0.3) and (10, 0.2), where the threshold of the theorem is higher; (3, 0.4) does not
                      satisfy the hypothesis of the theorem.  The theorem itself is proved in the paper for all heights
                      above a threshold that is not computed.   gp -q ladder11a1.gp  -> ladder11a1_output.txt
+
+Files for the theorems "An explicit far field for the ladder" and "The three layers closed for one ladder".
+
+ladder_far_certificate.py   THE PROOF COMPUTATION of the second theorem, in ball arithmetic (python-flint 0.9 / Arb, 160 bits).
+                     It evaluates the quantities S0, S1 and t of the first theorem as balls and tests S0 < 1 and
+                     t > S1/(1 - S0), for (n, lambda) = (11, 3/10): 11a1 at T = 188360 and 5077a1 at T = 10160
+                     (both CERTIFIED).  A third run, 11a1 with (11, 73/250) at T = 10^6, is CERTIFIED as an inequality,
+                     but the zeros of L(s, 11a1) are not certified up to that height, so it gives no theorem.
+                     python3 ladder_far_certificate.py   (about 15 s)   -> ladder_far_certificate_output.txt
+                     python3 ladder_far_certificate.py scan   searches (n, lambda) for the four curves at their heights.
+closed11a1.gp        check at low height, 11a1: sum_k binom(11,k) Lambda(s + 3(2k-11)/20) has 47 sign changes on
+                     Re s = 1, 0 < Im s <= 60.005, and winding number 94 around the rectangle 1/2 <= Re s <= 3/2.
+lemma_checks.py      checks of the digamma bound, of the Gamma quotient on the mirror line and of the circle lemma
+                     (4000 random points each).
+mirror_check.gp      check of the lemma "The mirror line" for 11a1 (2 x 1260 points, heights up to 300).
+ladder_terms_11a1.gp, ladder_terms_11a1_3000.gp
+                     the terms c_m G_m, 1 + g, g' and Re W'/W computed for 11a1 at heights 200, 600, 1000 and 3000,
+                     to compare with the bounds of the certificate (each bound holds; Re W'/W is between 5 and 7.6).
+All of these except ladder_far_certificate.py are checks, not proofs.  A run of the comparison at height 20000 was
+started and stopped at its time limit without output; no check above height 3000 was made.
