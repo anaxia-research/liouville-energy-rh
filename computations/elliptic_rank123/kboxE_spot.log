@@ -1,0 +1,36 @@
+== 37a1 17 50 2 25 15 100 100 10585
+T = [40840.0342161188 +/- 3.98e-11], X = 2T = [81680.0684322377 +/- 2.05e-11]
+cells = 1, least margin 1 - lhs/Delta^- = 0.0140
+RESULT: CERTIFIED: the hypotheses of the theorem hold at this L
+== 37a1 17 50 2 25 15 100 100 12085
+T = [183032.334978612 +/- 4.01e-10], X = 2T = [366064.669957225 +/- 1.99e-10]
+cells = 1, least margin 1 - lhs/Delta^- = 0.8412
+RESULT: CERTIFIED: the hypotheses of the theorem hold at this L
+== 37a1 17 50 2 25 15 100 100 20085
+T = [545611700.841392 +/- 2.66e-7], X = 2T = [1091223401.68278 +/- 3.47e-6]
+cells = 1, least margin 1 - lhs/Delta^- = 0.9955
+RESULT: CERTIFIED: the hypotheses of the theorem hold at this L
+== 389a1 8 25 3 50 12 100 100 11335
+T = [26664.4739464810 +/- 4.09e-11], X = 2T = [53328.9478929621 +/- 1.83e-11]
+cells = 2, least margin 1 - lhs/Delta^- = 0.2967
+RESULT: CERTIFIED: the hypotheses of the theorem hold at this L
+== 389a1 8 25 3 50 12 100 100 12835
+T = [119501.881452258 +/- 1.67e-10], X = 2T = [239003.762904516 +/- 3.33e-10]
+cells = 1, least margin 1 - lhs/Delta^- = 0.7727
+RESULT: CERTIFIED: the hypotheses of the theorem hold at this L
+== 389a1 8 25 3 50 12 100 100 20835
+T = [356230087.981623 +/- 2.53e-7], X = 2T = [712460175.963245 +/- 4.96e-7]
+cells = 1, least margin 1 - lhs/Delta^- = 0.9920
+RESULT: CERTIFIED: the hypotheses of the theorem hold at this L
+== 5077a1 3 10 3 50 12 100 1000 12150
+T = [16674.5545858806 +/- 6.38e-12], X = 2T = [33349.1091717612 +/- 1.28e-11]
+cells = 2, least margin 1 - lhs/Delta^- = 0.2412
+RESULT: CERTIFIED: the hypotheses of the theorem hold at this L
+== 5077a1 3 10 3 50 12 100 1000 13650
+T = [74730.1690402966 +/- 2.98e-11], X = 2T = [149460.338080593 +/- 1.41e-10]
+cells = 1, least margin 1 - lhs/Delta^- = 0.7381
+RESULT: CERTIFIED: the hypotheses of the theorem hold at this L
+== 5077a1 3 10 3 50 12 100 1000 21650
+T = [222767494.273651 +/- 4.54e-7], X = 2T = [445534988.547301 +/- 9.40e-8]
+cells = 1, least margin 1 - lhs/Delta^- = 0.9931
+RESULT: CERTIFIED: the hypotheses of the theorem hold at this L

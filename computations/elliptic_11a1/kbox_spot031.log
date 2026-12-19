@@ -1,0 +1,15 @@
+== 7 25 3 50 12 100 1000 11725
+a_2..a_13: -2 -1 2 1 2 -2 0 -2 -2 1 -2 4;  primes up to 10^7: 664579
+T = [234199.695508442 +/- 1.30e-10], X = 2T = [468399.391016884 +/- 2.60e-10]
+cells = 2, least margin 1 - lhs/Delta^- = 0.0797
+RESULT: CERTIFIED: the hypotheses of the theorem hold at this L
+== 7 25 3 50 12 100 1000 13225
+a_2..a_13: -2 -1 2 1 2 -2 0 -2 -2 1 -2 4;  primes up to 10^7: 664579
+T = [1049610.21563669 +/- 3.30e-9], X = 2T = [2099220.43127337 +/- 3.41e-9]
+cells = 1, least margin 1 - lhs/Delta^- = 0.5850
+RESULT: CERTIFIED: the hypotheses of the theorem hold at this L
+== 7 25 3 50 12 100 1000 21225
+a_2..a_13: -2 -1 2 1 2 -2 0 -2 -2 1 -2 4;  primes up to 10^7: 664579
+T = [3128843955.58277 +/- 1.94e-6], X = 2T = [6257687911.16554 +/- 3.88e-6]
+cells = 1, least margin 1 - lhs/Delta^- = 0.9923
+RESULT: CERTIFIED: the hypotheses of the theorem hold at this L
