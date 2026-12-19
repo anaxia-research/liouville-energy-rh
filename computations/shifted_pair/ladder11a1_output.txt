@@ -1,0 +1,4 @@
+n = 4, lambda = 0.4500: n lambda^2 = 0.8100, n lambda = 1.8000 > 1 + sqrt(1 - n lambda^2) = 1.4358 ? yes;  identity error 1.1931 E-38;  |W| increasing across the strip at T = 20, 40, 60: 111
+n = 6, lambda = 0.3000: n lambda^2 = 0.5400, n lambda = 1.8000 > 1 + sqrt(1 - n lambda^2) = 1.6782 ? yes;  identity error 9.8037 E-39;  |W| increasing across the strip at T = 20, 40, 60: 000
+n = 10, lambda = 0.2000: n lambda^2 = 0.4000, n lambda = 2.0000 > 1 + sqrt(1 - n lambda^2) = 1.7745 ? yes;  identity error 1.0196 E-38;  |W| increasing across the strip at T = 20, 40, 60: 000
+n = 3, lambda = 0.4000: n lambda^2 = 0.4800, n lambda = 1.2000 > 1 + sqrt(1 - n lambda^2) = 1.7211 ? no;  identity error 1.2290 E-38;  |W| increasing across the strip at T = 20, 40, 60: 000
