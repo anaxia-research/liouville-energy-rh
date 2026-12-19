@@ -1,0 +1,3 @@
+1. largest |psi(s) - log s + 1/(2s)| * 12 Re(s) |s| over 4000 points: 0.99677641  (must be <= 1)
+2. largest |Gamma(1+D/2+it)/Gamma(1-D/2+it)| / |2-D/2+it|^D over 4000 points: 0.99999373  (must be <= 1)
+3. largest |q| (1-v)/(1-u): 0.99999981 (must be <= 1);  largest |arg q| - arcsin((v-u)/(1-uv)): 0.0 (must be <= 0)
