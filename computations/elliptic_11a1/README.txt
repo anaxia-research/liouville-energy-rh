@@ -1,9 +1,10 @@
 S21  box_cleared/ball   (Appendix L, subsection "The boxes of 11a1 in ball arithmetic")
 
 Ball-arithmetic (FLINT/Arb, 256 bits) proofs of
-  Proposition "Zeros of L(s,11a1) up to height 142060.5, in ball arithmetic"
-  Proposition "Five barriers for 11a1, in ball arithmetic"
-and hence part (i) of Theorem "Lambda <= 31/100 for 11a1".
+  Proposition "Zeros of L(s,11a1) up to height 255260.5, in ball arithmetic"
+  Proposition "Seven barriers for 11a1, in ball arithmetic"
+  Proposition "The thresholds of seven rows, in ball arithmetic"
+and hence Theorem "Lambda <= 29/100 for 11a1".
 
 seam.c   one program, four modes.  The header comment states the method and the four error
          bounds (E1)-(E4); they are Lemma "The seam on a rotated contour" of the paper.
@@ -34,6 +35,24 @@ the first command of each group):
 seam2.c is seam.c with two changes in the mode "zeros", made to fit 8 GB of memory: the FFT length is the
 least 2^a*{1,3,5,7} >= 2J+2 (here 5*2^20), and the Taylor coefficients are stored with 128-bit midpoints,
 the rounding error going into their radii.  At X = 40621 and X = 109021 it reproduces the counts of seam.c.
+seam3.c is seam2.c with two new modes:
+           msamples X [Mdir]              the samples, by the series where it has at most Mdir terms (default 600)
+                                          and otherwise by the modular group (Lemma "The samples by the modular
+                                          group"): reduction of tau = ix/sqrt(11) to the fundamental domain of
+                                          SL2(Z), the Gamma_0(11) and Fricke transformation laws of f, and at most
+                                          about 420 terms of the q-series; the time falls from order X^2 to order
+                                          X log X (at X = 510521, one minute against about five hours)
+           cmp X j0 step count            the two methods at chosen nodes
+         The modes zeros and barrier are those of seam2.c.
+Build:   gcc -O2 -fopenmp -o seam3 seam3.c -lflint -lm
+  ./seam3 msamples 510521                       -> samples_510521.log  1 minute
+  ./seam3 zeros    510521 40 256                -> zeros_510521.log    N(255260.5) = 878424   90 minutes (10 GB swap file)
+  ./seam3 barrier  510521 510500 13 50 3 50     -> barrier_510500.log  t0 = 0.26, y0^2 = 0.06  39 minutes
+Validation of the modular samples at X = 40621 (both sample files are reproduced by the commands above):
+  ./seam samples 40621 (direct) and ./seam3 msamples 40621 (modular): cmpfiles.c compares them ball by ball,
+  cmp_samples_40621.log: 433278 balls, 0 pairs that do not overlap, largest midpoint difference 0.0023 of
+  the sum of the radii; zeros_40621_modular.log: the zero count from the modular samples, N(20310.5) = 53531,
+  with the same arg L(1+iT) and L(1,E) as zeros_40621.log.
 Each log ends with a line "RESULT: CERTIFIED ..." (or "NOT CERTIFIED").
 
 Checks of the program: L(1,E) = 0.2538418608559106843377589... is reproduced (printed by "zeros");
@@ -53,7 +72,12 @@ Usage:   ./kbox tnum tden y2num y2den epsnum epsden n1 Lnum Lden [ap file]      
   ./kbox 3 10 3 50 12 100 1000 10713 1000                                   -> kbox_033.log  (X = 170259.09)
   ./kbox 7 25 3 50 12 100 1000 11225 1000                                   -> kbox_031.log  (X = 284098.59)
   ./kbox 27 100 3 50 12 100 1000 11507 1000                                 -> kbox_030.log  (X = 376651.87)
-kbox_spot.log: the same at L + 1/2, L + 2 and L + 10 in each row; kbox_spot031.log for the row 0.31, kbox_spot030.log for the row 0.30.
+  ./kbox 13 50 3 50 12 100 1000 11811 1000                                  -> kbox_029.log  (X = 510464.62)
+kbox_spot.log: the same at L + 1/2, L + 2 and L + 10 in each row; kbox_spot031.log for the row 0.31, kbox_spot030.log for the row 0.30,
+kbox_spot029.log for the row 0.29.
+kbox_scan.txt: the least L, found by bisection with kbox, for further pairs (t0, y0^2): for the bound 0.29,
+(0.265, 0.05), (0.27, 0.04) and (0.25, 0.08) give larger boxes than (0.26, 0.06); for the bound 0.28,
+(0.24, 0.10) and (0.25, 0.06) give X = 655449.55 and 707913.09.
 
 Not part of these computations: the proofs of the theorems they feed (the barrier criterion, the strip above
 a height, de Bruijn's theorem) and the monotonicity in L used in the corollary on the box; these are analytic.

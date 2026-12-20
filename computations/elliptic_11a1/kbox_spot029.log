@@ -1,0 +1,9 @@
+T = [420806.938882793 +/- 1.40e-10], X = 2T = [841613.877765586 +/- 2.79e-10]
+cells = 3, least margin 1 - lhs/Delta^- = 0.3547
+RESULT: CERTIFIED: the hypotheses of the theorem hold at this L
+T = [1885925.85871343 +/- 7.99e-10], X = 2T = [3771851.71742686 +/- 1.60e-9]
+cells = 1, least margin 1 - lhs/Delta^- = 0.4162
+RESULT: CERTIFIED: the hypotheses of the theorem hold at this L
+T = [5621865751.50033 +/- 1.52e-6], X = 2T = [11243731503.0007 +/- 3.70e-5]
+cells = 1, least margin 1 - lhs/Delta^- = 0.9931
+RESULT: CERTIFIED: the hypotheses of the theorem hold at this L

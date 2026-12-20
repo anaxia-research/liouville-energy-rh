@@ -1,0 +1,4 @@
+msamples: X=40621 J=216638 U=5.333153 direct up to M=600, modular otherwise, prec=256
+modular samples: 82214 of 216639; largest relative radius of a real part 2.465e-52
+Phi(0+iv) = [136.880905983615374411680788349 +/- 4.15e-28] + [+/- 1.91e-71]*I
+written samples_40621.txt
