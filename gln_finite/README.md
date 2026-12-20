@@ -12,7 +12,7 @@ lake env lean Axioms.lean      # prints the axioms of every theorem below (outpu
 Every theorem builds with no `sorry`. Each depends only on `propext` and `Quot.sound`, or on no
 axiom at all (`axioms.txt`); none uses `Classical.choice`.
 
-The paper is *Zeros of Heat-Deformed L-Functions* (formerly *Proof of the Riemann Hypothesis for
+The paper is *The Riemann Hypothesis for GL(n) under Deformation* (formerly *Proof of the Riemann Hypothesis for
 η-Deformed L-Functions in GL(n)*). Statement names below are those of the current version.
 
 | Statement of the paper | Lean theorem | What is proved |
