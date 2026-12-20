@@ -1,0 +1,11 @@
+PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
+11a1 Sym^1 feq -133 -L'/L(1) = -0.72976501448629074848583011244237708313 order at centre 0
+11a1 Sym^2 feq -126 -L'/L(1) = -0.197409782747686456511515351696699653059 order at centre 0
+11a1 Sym^3 feq -137 -L'/L(1) = 0.0437077880112141852232350333108008411792 order at centre 0
+11a1 Sym^4 feq -116 -L'/L(1) = -0.163080321867505764227095063272086060434 order at centre 0
+11a1 Sym^5 feq -96 -L'/L(1) = -0.78958258375632602776504053429931672285 order at centre 1
+11a1 M=2 f = -0.9420981721446782349  predicted centre offset of G/sqrt(y): 0.0
+11a1 M=3 f = -0.9371237138411111729  predicted centre offset of G/sqrt(y): 0.0
+11a1 M=4 f = -0.7412682840649514865  predicted centre offset of G/sqrt(y): 0.0
+11a1 M=6 f = -0.6728514292899881821  predicted centre offset of G/sqrt(y): 0.6666666666666666
+11a1 a_p written: 5761455

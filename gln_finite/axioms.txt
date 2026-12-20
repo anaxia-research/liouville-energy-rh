@@ -1,0 +1,20 @@
+'GLnFinite.Fejer.c_of_le' depends on axioms: [propext, Quot.sound]
+'GLnFinite.Fejer.c_last' depends on axioms: [propext, Quot.sound]
+'GLnFinite.Fejer.c_of_ge' depends on axioms: [propext, Quot.sound]
+'GLnFinite.Fejer.c_pos' depends on axioms: [propext, Quot.sound]
+'GLnFinite.Fejer.telescope' depends on axioms: [propext, Quot.sound]
+'GLnFinite.Fejer.coeff_identity' depends on axioms: [propext, Quot.sound]
+'GLnFinite.Fejer.massSum_eq' depends on axioms: [propext, Quot.sound]
+'GLnFinite.Fejer.weight_form_small' does not depend on any axioms
+'GLnFinite.ClebschGordan.cg_used' does not depend on any axioms
+'GLnFinite.ClebschGordan.cg_upto8' does not depend on any axioms
+'GLnFinite.ClebschGordan.degree_identity' depends on axioms: [propext, Quot.sound]
+'GLnFinite.ClebschGordan.conductor_identity' depends on axioms: [propext, Quot.sound]
+'GLnFinite.Count.length_le_sum' depends on axioms: [propext, Quot.sound]
+'GLnFinite.Count.all_one_of_sum_eq_length' depends on axioms: [propext, Quot.sound]
+'GLnFinite.Count.count_closes' depends on axioms: [propext, Quot.sound]
+'GLnFinite.ClassNumber.markov' depends on axioms: [propext, Quot.sound]
+'GLnFinite.ClassNumber.proportion' depends on axioms: [propext, Quot.sound]
+'GLnFinite.Tables.elliptic_rows_close' does not depend on any axioms
+'GLnFinite.Tables.sym_rows_close' does not depend on any axioms
+'GLnFinite.Tables.eight_curves_total' does not depend on any axioms

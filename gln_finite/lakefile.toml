@@ -1,0 +1,5 @@
+name = "GLnFinite"
+defaultTargets = ["GLnFinite"]
+
+[[lean_lib]]
+name = "GLnFinite"

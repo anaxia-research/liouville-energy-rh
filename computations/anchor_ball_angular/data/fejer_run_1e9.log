@@ -1,0 +1,29 @@
+split primes 25423491, inert primes 25424042
+M=2 f0=-1.816868491421
+  decade 1e3: max G/sqrt(y) =    0.4454   min =    0.0051
+  decade 1e4: max G/sqrt(y) =    0.3312   min =   -0.1882
+  decade 1e5: max G/sqrt(y) =    0.2558   min =   -0.1356
+  decade 1e6: max G/sqrt(y) =    0.2423   min =   -0.2006
+  decade 1e7: max G/sqrt(y) =    0.2071   min =   -0.2065
+  decade 1e8: max G/sqrt(y) =    0.2296   min =   -0.1904
+  decade 1e9: max G/sqrt(y) =    0.0843   min =    0.0843
+M=4 f0=-2.056120091817
+  decade 1e3: max G/sqrt(y) =    0.5929   min =   -0.1697
+  decade 1e4: max G/sqrt(y) =    0.6685   min =   -0.2939
+  decade 1e5: max G/sqrt(y) =    0.5528   min =   -0.2866
+  decade 1e6: max G/sqrt(y) =    0.3998   min =   -0.4300
+  decade 1e7: max G/sqrt(y) =    0.1890   min =   -0.3165
+  decade 1e8: max G/sqrt(y) =    0.4069   min =   -0.3862
+  decade 1e9: max G/sqrt(y) =    0.1095   min =    0.1095
+M=8 f0=-3.148552448575
+  decade 1e3: max G/sqrt(y) =    4.6080   min =    3.6871
+  decade 1e4: max G/sqrt(y) =    4.6525   min =    3.4184
+  decade 1e5: max G/sqrt(y) =    4.9955   min =    3.6464
+  decade 1e6: max G/sqrt(y) =    4.6907   min =    3.1746
+  decade 1e7: max G/sqrt(y) =    4.4393   min =    3.4816
+  decade 1e8: max G/sqrt(y) =    4.9031   min =    3.0954
+  decade 1e9: max G/sqrt(y) =    3.9309   min =    3.9309
+
+real	1m4.329s
+user	1m4.212s
+sys	0m0.020s

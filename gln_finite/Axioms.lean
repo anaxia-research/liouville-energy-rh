@@ -1,0 +1,21 @@
+import GLnFinite
+#print axioms GLnFinite.Fejer.c_of_le
+#print axioms GLnFinite.Fejer.c_last
+#print axioms GLnFinite.Fejer.c_of_ge
+#print axioms GLnFinite.Fejer.c_pos
+#print axioms GLnFinite.Fejer.telescope
+#print axioms GLnFinite.Fejer.coeff_identity
+#print axioms GLnFinite.Fejer.massSum_eq
+#print axioms GLnFinite.Fejer.weight_form_small
+#print axioms GLnFinite.ClebschGordan.cg_used
+#print axioms GLnFinite.ClebschGordan.cg_upto8
+#print axioms GLnFinite.ClebschGordan.degree_identity
+#print axioms GLnFinite.ClebschGordan.conductor_identity
+#print axioms GLnFinite.Count.length_le_sum
+#print axioms GLnFinite.Count.all_one_of_sum_eq_length
+#print axioms GLnFinite.Count.count_closes
+#print axioms GLnFinite.ClassNumber.markov
+#print axioms GLnFinite.ClassNumber.proportion
+#print axioms GLnFinite.Tables.elliptic_rows_close
+#print axioms GLnFinite.Tables.sym_rows_close
+#print axioms GLnFinite.Tables.eight_curves_total

@@ -1,4 +1,4 @@
-# Proof of the Riemann Hypothesis for η-Deformed L-Functions in GL(n): Lean formalization
+# Zeros of Heat-Deformed L-Functions: Lean formalization
 
 **Deep Bhattacharjee**\* and **Ushashi Bhattacharya**
 
@@ -26,12 +26,24 @@ no `sorry` and depends only on the three standard axioms `propext`,
 
 ## The paper and what is formalized
 
-The paper is *Proof of the Riemann Hypothesis for η-Deformed L-Functions in GL(n)* (Preprints 202606.1350,
-version 10, 19 December 2026). Earlier drafts of version 10 were titled *Proof of the Grand Riemann Hypothesis, with P<sup>#</sup> in all L(s, E)*, and version 9 was
+The paper is *Zeros of Heat-Deformed L-Functions* (Preprints 202606.1350). Version 10 (19 December 2026)
+was titled *Proof of the Riemann Hypothesis for η-Deformed L-Functions in GL(n)*. Earlier drafts of version 10 were titled *Proof of the Grand Riemann Hypothesis, with P<sup>#</sup> in all L(s, E)*, and version 9 was
 titled *Proof of the Grand Riemann Hypothesis*. Statement numbers below are those of this version. The Lean files for
 statements of earlier versions that this version no longer contains are still in the
 repository; their table is in the
 [earlier README](https://github.com/anaxia-research/liouville-energy-rh/blob/5aeb8c4/README.md).
+
+### The finite steps of the GL(n) results: [`gln_finite/`](gln_finite/README.md)
+
+A separate Lake package in core Lean 4.33.1, with no dependencies, which builds in seconds. It
+formalizes the combinatorial and arithmetic steps of the new GL(n) material: the Fejér kernel in
+Chebyshev form (the weights of the symmetric-power family), the Clebsch–Gordan decomposition
+behind the Rankin–Selberg corollary, the counting step that turns a computed argument count into
+"every zero below the height is on the line and simple", the counting step of the class-number
+corollary, and the integers of the certified tables. Twenty theorems, no `sorry`; each depends only
+on `propext` and `Quot.sound` or on no axiom ([`gln_finite/axioms.txt`](gln_finite/axioms.txt)). The
+analytic input (L-functions of GL(n), Newton–Thorne, the local Langlands correspondence) and the
+ball-arithmetic computations themselves are not formalized; see that README.
 
 ### Section 22: the extended Riemann hypothesis, newforms and GL(n)
 
