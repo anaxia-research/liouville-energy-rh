@@ -1,0 +1,27 @@
+X0 = 2945.000, t0 = 0.3, y0^2 = 0.06, z_c = X0 + 1/2 + 0.622474 i, r = 0.626519, u_c = 0.188763 + 1472.7500 i
+evaluator: c = 40.5, h = 0.15, d = 20, beta = 0.01, Y = 240, Yfar = 800, N = 344284, P = 864; K = 360, R0 = 8, V = 14, R1 = 5.7354, J = 60, KW = 45
+nodes read: 3200, l from 8219 to 11418
+log of the evaluator errors on the disc: discretisation -3624.72, window -3592.17 (sre = 8.811)
+on Omega: e1 [8.68e-1561 +/- 2.30e-1564], sup|1/g| [1.80 +/- 3.40e-3], eG [3.71e-192 +/- 1.05e-195], sup|S_K| [7.38e-1476 +/- 2.42e-1479], ehigh [7.88e-1616 +/- 1.93e-1619], epsE [1.57e-1560 +/- 4.24e-1563]
+|P(u_c)| = [1.09411e-1502 +/- 3.73e-1508]
+|Lambda_inf(1/2 + i tau)| in [+/- 1.42e-1503], B = [4.53e+3 +/- 1.50]
+errors: epsE [1.57e-1560 +/- 4.24e-1563], T2 [+/- 2.43e-1516], T3 [4.72e-1519 +/- 1.32e-1522], dropped model terms [6.51e-1527 +/- 4.86e-1530]; total [+/- 2.44e-1516]
+factorised model: ell = [10.583410 +/- 3.07e-7] + i [2.3561945 +/- 9.81e-9];  tail of N bounded by [4.58e-1526 +/- 4.20e-1529]
+model at z = 2945.00 (real), t = 0: [4.374705535e-1504 +/- 4.52e-1514] + i [7.04e-1522 +/- 3.89e-1525]   [= Lambda(1/2 + 1472.500 i)]
+model at z = 2945.25 (real), t = 0: [-2.307947050e-1505 +/- 4.50e-1516] + i [-3.8e-1523 +/- 5.01e-1525]   [= Lambda(1/2 + 1472.625 i)]
+model at z = 2945.50 (real), t = 0: [-6.276486919e-1504 +/- 9.71e-1515] + i [-1.038e-1521 +/- 5.77e-1525]   [= Lambda(1/2 + 1472.750 i)]
+model at z = 2945.75 (real), t = 0: [-2.454366834e-1504 +/- 1.95e-1514] + i [-4.12e-1522 +/- 4.75e-1525]   [= Lambda(1/2 + 1472.875 i)]
+model at z = 2946.00 (real), t = 0: [1.782579386e-1504 +/- 4.26e-1514] + i [3.03e-1522 +/- 2.87e-1525]   [= Lambda(1/2 + 1473.000 i)]
+model at z = X0 + 1/2 + i y0, t = 0: [-1.3150903e-1503 +/- 4.56e-1511] + i [6.2212859e-1506 +/- 2.29e-1514]
+model at z = X0 + 1/2 + i y0, t = 0.15: [1.5366881e-1502 +/- 1.41e-1510] + i [1.0500275e-1501 +/- 2.86e-1509]
+model at z = X0 + 1/2 + i y0, t = 0.3: [6.9907671e-1500 +/- 7.55e-1509] + i [-2.9355759e-1500 +/- 3.16e-1508]
+  slab 0: the remainders of the slab model are below 2^-5034 (in t, with the errors above) and 2^-5097 (in w)
+  slab 0/30 t in [0.000,0.010]: cells so far 4888, of them from subdivision 684
+  slab 5/30 t in [0.050,0.060]: cells so far 28640, of them from subdivision 4000
+  slab 10/30 t in [0.100,0.110]: cells so far 53366, of them from subdivision 7438
+  slab 15/30 t in [0.150,0.160]: cells so far 87554, of them from subdivision 12202
+  slab 20/30 t in [0.200,0.210]: cells so far 128279, of them from subdivision 17877
+  slab 25/30 t in [0.250,0.260]: cells so far 178359, of them from subdivision 24857
+  slab 29: the remainders of the slab model are below 2^-5034 (in t, with the errors above) and 2^-5086 (in w)
+cells 227699 (31737 cells were subdivided), every enclosure excludes 0
+RESULT: no zero of H_{2,t} in the barrier region for t in [0,t0]

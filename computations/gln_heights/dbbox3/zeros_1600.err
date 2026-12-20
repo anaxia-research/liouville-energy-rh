@@ -1,0 +1,54 @@
+k=2 m=3 eps=1 mu2=2 4 2  c=40.5
+b_n done; b_2=[1.00000000000000 +/- 3e-20] b_4=[+/- 1.83e-240]
+  n=20000
+  n=40000
+  n=60000
+  n=80000
+  n=100000
+  n=120000
+  n=140000
+  n=160000
+  n=180000
+  n=200000
+  n=220000
+  n=240000
+  n=260000
+  n=280000
+  n=300000
+  n=320000
+  n=340000
+tail radius [3.0002e-213 +/- 2.12e-218]
+A_l done, L=13870
+dumped 13870 values of A_l to /home/claude/sym2/A_1600_full.txt
+  window 0/320 t0=2.5 nsc=2 undet=0 lE=-247.5
+  window 10/320 t0=52.5 nsc=73 undet=0 lE=-354.0
+  window 20/320 t0=102.5 nsc=172 undet=0 lE=-462.2
+  window 30/320 t0=152.5 nsc=281 undet=0 lE=-571.7
+  window 40/320 t0=202.5 nsc=400 undet=0 lE=-682.2
+  window 50/320 t0=252.5 nsc=524 undet=0 lE=-793.5
+  window 60/320 t0=302.5 nsc=654 undet=0 lE=-905.4
+  window 70/320 t0=352.5 nsc=786 undet=0 lE=-1017.8
+  window 80/320 t0=402.5 nsc=922 undet=0 lE=-1130.7
+  window 90/320 t0=452.5 nsc=1061 undet=0 lE=-1243.9
+  window 100/320 t0=502.5 nsc=1203 undet=0 lE=-1357.5
+  window 110/320 t0=552.5 nsc=1347 undet=0 lE=-1471.3
+  window 120/320 t0=602.5 nsc=1493 undet=0 lE=-1585.3
+  window 130/320 t0=652.5 nsc=1641 undet=0 lE=-1699.6
+  window 140/320 t0=702.5 nsc=1791 undet=0 lE=-1814.1
+  window 150/320 t0=752.5 nsc=1942 undet=0 lE=-1928.8
+  window 160/320 t0=802.5 nsc=2096 undet=0 lE=-2043.6
+  window 170/320 t0=852.5 nsc=2251 undet=0 lE=-2158.5
+  window 180/320 t0=902.5 nsc=2407 undet=0 lE=-2273.6
+  window 190/320 t0=952.5 nsc=2563 undet=0 lE=-2388.8
+  window 200/320 t0=1002.5 nsc=2723 undet=0 lE=-2504.1
+  window 210/320 t0=1052.5 nsc=2883 undet=0 lE=-2619.4
+  window 220/320 t0=1102.5 nsc=3044 undet=0 lE=-2734.9
+  window 230/320 t0=1152.5 nsc=3206 undet=0 lE=-2850.5
+  window 240/320 t0=1202.5 nsc=3369 undet=0 lE=-2966.2
+  window 250/320 t0=1252.5 nsc=3534 undet=0 lE=-3081.9
+  window 260/320 t0=1302.5 nsc=3699 undet=0 lE=-3197.7
+  window 270/320 t0=1352.5 nsc=3865 undet=0 lE=-3313.5
+  window 280/320 t0=1402.5 nsc=4031 undet=0 lE=-3429.4
+  window 290/320 t0=1452.5 nsc=4199 undet=0 lE=-3545.4
+  window 300/320 t0=1502.5 nsc=4367 undet=0 lE=-3661.4
+  window 310/320 t0=1552.5 nsc=4537 undet=0 lE=-3777.5
