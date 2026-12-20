@@ -1,4 +1,4 @@
-# The Riemann Hypothesis for GL(n) under Deformation: Lean formalization
+# The Deformed Riemann Hypothesis in GL(n): Lean formalization
 
 **Deep Bhattacharjee**\* and **Ushashi Bhattacharya**
 
@@ -26,7 +26,7 @@ no `sorry` and depends only on the three standard axioms `propext`,
 
 ## The paper and what is formalized
 
-The paper is *The Riemann Hypothesis for GL(n) under Deformation* (Preprints 202606.1350). Version 10 (19 December 2026)
+The paper is *The Deformed Riemann Hypothesis in GL(n)* (Preprints 202606.1350). Version 10 (19 December 2026)
 was titled *Proof of the Riemann Hypothesis for η-Deformed L-Functions in GL(n)*. Earlier drafts of version 10 were titled *Proof of the Grand Riemann Hypothesis, with P<sup>#</sup> in all L(s, E)*, and version 9 was
 titled *Proof of the Grand Riemann Hypothesis*. Statement numbers below are those of this version. The Lean files for
 statements of earlier versions that this version no longer contains are still in the
