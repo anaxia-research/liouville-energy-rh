@@ -1,4 +1,4 @@
-# Proof of the Riemann Hypothesis for Artin L-Functions: Lean formalization and programs
+# Proof of the Riemann Hypothesis for Artin and Heat-Deformed GL(n) L-Functions: Lean formalization and programs
 
 **Deep Bhattacharjee**\* and **Ushashi Bhattacharya**
 
@@ -26,7 +26,7 @@ no `sorry` and depends only on the three standard axioms `propext`,
 
 ## The paper and what is formalized
 
-The paper is *Proof of the Riemann Hypothesis for Artin L-Functions*, by Deep Bhattacharjee and Ushashi
+The paper is *Proof of the Riemann Hypothesis for Artin and Heat-Deformed GL(n) L-Functions*, by Deep Bhattacharjee and Ushashi
 Bhattacharya (Preprints 202606.1350, version 10, 20 December 2026). It proves the Riemann hypothesis for every
 L-function of a finite Galois group over a number field, building on the extended Riemann hypothesis of OpenAI,
 and, for elliptic curves and their symmetric powers, the Riemann hypothesis after heat deformation: at time 0.29
