@@ -30,7 +30,7 @@ The paper is *Proof of the Riemann Hypothesis for Finite Galois Groups*, by Deep
 Bhattacharya (Preprints 202606.1350, version 10, 20 December 2026). It proves the Riemann hypothesis for every
 L-function of a finite Galois group over a number field, building on the extended Riemann hypothesis of OpenAI,
 and, for elliptic curves and their symmetric powers, the Riemann hypothesis after heat deformation: at time 0.29
-for 11a1, 0.33 for its symmetric square in GL(3) and 0.29 for its symmetric cube in GL(4), and at a time below 1/2
+for 11a1, 0.33 for its symmetric square in GL(3) and 0.27 for its symmetric cube in GL(4), and at a time below 1/2
 in every degree. Statement numbers below are those of version 10.
 
 ### The finite steps of the GL(n) results: [`gln_finite/`](gln_finite/README.md)
@@ -99,7 +99,7 @@ The programs and their output are in [`computations/`](computations/README.md):
 | `elliptic_11a1/`, `elliptic_rank123/` | Λ ≤ 0.29 for 11a1; Λ ≤ 0.38, 0.35, 0.33 for 37a1, 389a1, 5077a1 |
 | `gln_heights/` | zeros of L(s, Sym^k 11a1), k = 2, …, 5, on the line below explicit heights |
 | `gln_heights/dbbox3/` | Λ ≤ 0.33 for Sym² of 11a1: zeros to height 1600, thresholds, barrier at Re z = 2945 |
-| `gln_heights/dbbox4/` | Λ ≤ 0.29 for Sym³ of 11a1: zeros to height 420, thresholds, barrier at Re z = 767 |
+| `gln_heights/dbbox4/` | Λ ≤ 0.27 for Sym³ of 11a1: zeros to height 520, thresholds, barrier at Re z = 985 |
 | `gln_heights/dh_test/` | four zeros of the Davenport–Heilbronn function off the critical line |
 | `sympow_zeros/`, `anchor_ball_angular/`, `moments/`, `shifted_pair/`, `prime_traces_11a1/` | the other computations of Appendices L and N |
 
