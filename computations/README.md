@@ -2,8 +2,8 @@
 
 This folder is the one part of the repository that is **not** a Lean formalization. It holds the
 programs and their output behind the computational statements of Appendices L and N of the paper
-*The Deformed Riemann Hypothesis in GL(n)* (Preprints 202606.1350; version 10 was titled *Proof of the
-Riemann Hypothesis for η-Deformed L-Functions in GL(n)*). They are the same files as the paper's
+*Proof of the Grand Riemann Hypothesis and the Conjectures That Follow* (Preprints 202606.1350, revision of
+21 December 2026). They are the same files as the paper's
 Supplementary Files S20 to S24; the folders `anchor_ball_angular/`, `sympow_zeros/` and
 `gln_heights/` (S22 to S24) are new in this version.
 

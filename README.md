@@ -1,4 +1,4 @@
-# Proof of the Riemann Hypothesis for Artin and Heat-Deformed GL(n) L-Functions: Lean formalization and programs
+# Proof of the Grand Riemann Hypothesis and the Conjectures That Follow: Lean formalization and programs
 
 **Deep Bhattacharjee**\* and **Ushashi Bhattacharya**
 
@@ -26,12 +26,15 @@ no `sorry` and depends only on the three standard axioms `propext`,
 
 ## The paper and what is formalized
 
-The paper is *Proof of the Riemann Hypothesis for Artin and Heat-Deformed GL(n) L-Functions*, by Deep Bhattacharjee and Ushashi
-Bhattacharya (Preprints 202606.1350, version 10, 20 December 2026). It proves the Riemann hypothesis for every
-L-function of a finite Galois group over a number field, building on the extended Riemann hypothesis of OpenAI,
-and, for elliptic curves and their symmetric powers, the Riemann hypothesis after heat deformation: at time 0.29
-for 11a1, 0.33 for its symmetric square in GL(3) and 0.27 for its symmetric cube in GL(4), and at a time below 1/2
-in every degree. Statement numbers below are those of version 10.
+The paper is *Proof of the Grand Riemann Hypothesis and the Conjectures That Follow*, by Deep Bhattacharjee and
+Ushashi Bhattacharya (Preprints 202606.1350, revision of 21 December 2026; version 9 was titled *Proof of the Grand
+Riemann Hypothesis*). It proves the Riemann hypothesis for every L-function of a finite Galois group over a number
+field, building on the extended Riemann hypothesis of OpenAI, and, for elliptic curves and their symmetric powers,
+the Riemann hypothesis after heat deformation: at time 0.29 for 11a1, 0.33 for its symmetric square in GL(3) and
+0.27 for its symmetric cube in GL(4), and at a time below 1/2 in every degree. With the Riemann hypothesis for every
+elliptic curve over Q, proved by OpenAI (release of 19 December 2026) and credited in the paper as Theorem L.191,
+the heat-deformed statements close at time 0 for every curve (Corollary L.194). The paper settles 169 conjectures,
+listed in its ranked table. Statement numbers below are those of this revision.
 
 ### The finite steps of the GL(n) results: [`gln_finite/`](gln_finite/README.md)
 
@@ -106,7 +109,8 @@ The programs and their output are in [`computations/`](computations/README.md):
 The Davenport–Heilbronn function has real coefficients, a functional equation and a Gamma factor of the usual
 shape, but no Euler product; its zeros off the line show that every proof of the paper has to use the Euler
 product, and the paper lists the places where it does. At η = 0 the deformed statement for L(s, E) is the
-Riemann hypothesis for L(s, E) itself, which these computations do not give.
+Riemann hypothesis for L(s, E) itself, which the paper takes from OpenAI's theorem for every elliptic curve
+over Q (Theorem L.191); that Lean development is part of OpenAI's release and is not copied here.
 
 ### The window-bound route to RH and GRH
 
