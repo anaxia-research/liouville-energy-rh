@@ -1,0 +1,21 @@
+k=2 m=3 eps=1 mu2=2 4 2  c=50.5
+b_n done; b_2=[1.00000000000000 +/- 3e-20] b_4=[+/- 1.55e-261]
+  n=20000
+  n=40000
+  n=60000
+tail radius [7.1770e-237 +/- 4.81e-242]
+A_l done, L=6747
+  window 0/140 t0=2.5 nsc=2 undet=0 lE=-159.7
+  window 10/140 t0=52.5 nsc=73 undet=0 lE=-263.4
+  window 20/140 t0=102.5 nsc=172 undet=0 lE=-369.3
+  window 30/140 t0=152.5 nsc=281 undet=0 lE=-476.8
+  window 40/140 t0=202.5 nsc=400 undet=0 lE=-585.5
+  window 50/140 t0=252.5 nsc=524 undet=0 lE=-695.2
+  window 60/140 t0=302.5 nsc=654 undet=0 lE=-805.7
+  window 70/140 t0=352.5 nsc=786 undet=0 lE=-916.8
+  window 80/140 t0=402.5 nsc=922 undet=0 lE=-1028.4
+  window 90/140 t0=452.5 nsc=1061 undet=0 lE=-1140.5
+  window 100/140 t0=502.5 nsc=1203 undet=0 lE=-1253.0
+  window 110/140 t0=552.5 nsc=1347 undet=0 lE=-1365.9
+  window 120/140 t0=602.5 nsc=1493 undet=0 lE=-1479.0
+  window 130/140 t0=652.5 nsc=1641 undet=0 lE=-1592.5

@@ -1,0 +1,14 @@
+chi(2) = 0 + i 1.000000000
+chibar(2) = 0 + i -1.000000000
+xi = [0.28407904384041229603 +/- 1.71e-21]
+s = 0.3 + 7i: |F(s)| = [-0.0424409 +/- 1.67e-8], |F(s) - F(1-s)| <= [+/- 3.36e-77]
+      |F(s)| in [0.0427494 +/- 2.45e-8], |F(s) - F(1-s)| in [+/- 4.46e-77]
+s = 0.9 + 40i: |F(s)| = [5.66563e-14 +/- 3.07e-20], |F(s) - F(1-s)| <= [+/- 8.12e-88]
+      |F(s)| in [1.54780e-13 +/- 1.51e-19], |F(s) - F(1-s)| in [+/- 1.20e-87]
+s = -0.4 + 85.7i: |F(s)| = [1.33754e-28 +/- 2.76e-34], |F(s) - F(1-s)| <= [+/- 1.86e-102]
+      |F(s)| in [1.98588e-28 +/- 4.85e-34], |F(s) - F(1-s)| in [+/- 2.65e-102]
+zero 1: box centre 0.8085171824566373855533520 + 85.69934848537759217192927 i, radius 1e-30; Krawczyk image inside the box, contraction < 1; Re s - 1/2 in [0.308517182457 +/- 3.63e-13]
+zero 2: box centre 0.6508300806097370824037606 + 114.1633427307569809041644 i, radius 1e-30; Krawczyk image inside the box, contraction < 1; Re s - 1/2 in [0.150830080610 +/- 2.63e-13]
+zero 3: box centre 0.5743560504508059907214821 + 166.4793059131681558764777 i, radius 1e-30; Krawczyk image inside the box, contraction < 1; Re s - 1/2 in [0.0743560504508 +/- 6.01e-15]
+zero 4: box centre 0.7242576946268097802111861 + 176.7024612428558250544739 i, radius 1e-30; Krawczyk image inside the box, contraction < 1; Re s - 1/2 in [0.224257694627 +/- 1.91e-13]
+RESULT: each box holds exactly one zero of the Davenport-Heilbronn function, off the critical line

@@ -1,4 +1,4 @@
-# Proof of the Riemann Hypothesis for η-Deformed L-Functions in GL(n): Lean formalization
+# Proof of the Riemann Hypothesis for Artin and Heat-Deformed GL(n) L-Functions: Lean formalization and programs
 
 **Deep Bhattacharjee**\* and **Ushashi Bhattacharya**
 
@@ -26,12 +26,24 @@ no `sorry` and depends only on the three standard axioms `propext`,
 
 ## The paper and what is formalized
 
-The paper is *Proof of the Riemann Hypothesis for η-Deformed L-Functions in GL(n)* (Preprints 202606.1350,
-version 10, 19 December 2026). Earlier drafts of version 10 were titled *Proof of the Grand Riemann Hypothesis, with P<sup>#</sup> in all L(s, E)*, and version 9 was
-titled *Proof of the Grand Riemann Hypothesis*. Statement numbers below are those of this version. The Lean files for
-statements of earlier versions that this version no longer contains are still in the
-repository; their table is in the
-[earlier README](https://github.com/anaxia-research/liouville-energy-rh/blob/5aeb8c4/README.md).
+The paper is *Proof of the Riemann Hypothesis for Artin and Heat-Deformed GL(n) L-Functions*, by Deep Bhattacharjee and Ushashi
+Bhattacharya (Preprints 202606.1350, version 10, 20 December 2026). It proves the Riemann hypothesis for every
+L-function of a finite Galois group over a number field, building on the extended Riemann hypothesis of OpenAI,
+and, for elliptic curves and their symmetric powers, the Riemann hypothesis after heat deformation: at time 0.29
+for 11a1, 0.33 for its symmetric square in GL(3) and 0.27 for its symmetric cube in GL(4), and at a time below 1/2
+in every degree. Statement numbers below are those of version 10.
+
+### The finite steps of the GL(n) results: [`gln_finite/`](gln_finite/README.md)
+
+A separate Lake package in core Lean 4.33.1, with no dependencies, which builds in seconds. It
+formalizes the combinatorial and arithmetic steps of the new GL(n) material: the Fejér kernel in
+Chebyshev form (the weights of the symmetric-power family), the Clebsch–Gordan decomposition
+behind the Rankin–Selberg corollary, the counting step that turns a computed argument count into
+"every zero below the height is on the line and simple", the counting step of the class-number
+corollary, and the integers of the certified tables. Twenty theorems, no `sorry`; each depends only
+on `propext` and `Quot.sound` or on no axiom ([`gln_finite/axioms.txt`](gln_finite/axioms.txt)). The
+analytic input (L-functions of GL(n), Newton–Thorne, the local Langlands correspondence) and the
+ball-arithmetic computations themselves are not formalized; see that README.
 
 ### Section 22: the extended Riemann hypothesis, newforms and GL(n)
 
@@ -76,13 +88,25 @@ newform of weight at least 2 and for a cuspidal representation of GL(n), the pap
 Riemann hypothesis equivalent to the fibre of its weight being the whole half-line and to the
 vanishing of its Cantor limit (Theorem 26.8, Theorem G.5).
 
-### Not in Lean: the computations for elliptic curves
+### Not in Lean: the computations in ball arithmetic
 
-The η-deformed Riemann hypothesis for L(s, E) and the statements that the zeros of L(s, E) lie on the
-critical line below an explicit height (Appendix L of the paper) rest on computations in interval (ball)
-arithmetic with FLINT/Arb. Those programs and their output are in [`computations/`](computations/README.md)
-and in the paper's Supplementary Files S20 and S21; they are not formalized in Lean.
-At η = 0 the statement is the Riemann hypothesis for L(s, E) itself, which the paper does not prove.
+The deformed Riemann hypothesis for L(s, E) and for the symmetric powers of 11a1, and the statements that their
+zeros lie on the critical line below explicit heights, rest on computations in ball arithmetic with FLINT/Arb.
+The programs and their output are in [`computations/`](computations/README.md):
+
+| Folder | Result |
+| --- | --- |
+| `elliptic_11a1/`, `elliptic_rank123/` | Λ ≤ 0.29 for 11a1; Λ ≤ 0.38, 0.35, 0.33 for 37a1, 389a1, 5077a1 |
+| `gln_heights/` | zeros of L(s, Sym^k 11a1), k = 2, …, 5, on the line below explicit heights |
+| `gln_heights/dbbox3/` | Λ ≤ 0.33 for Sym² of 11a1: zeros to height 1600, thresholds, barrier at Re z = 2945 |
+| `gln_heights/dbbox4/` | Λ ≤ 0.27 for Sym³ of 11a1: zeros to height 520, thresholds, barrier at Re z = 985 |
+| `gln_heights/dh_test/` | four zeros of the Davenport–Heilbronn function off the critical line |
+| `sympow_zeros/`, `anchor_ball_angular/`, `moments/`, `shifted_pair/`, `prime_traces_11a1/` | the other computations of Appendices L and N |
+
+The Davenport–Heilbronn function has real coefficients, a functional equation and a Gamma factor of the usual
+shape, but no Euler product; its zeros off the line show that every proof of the paper has to use the Euler
+product, and the paper lists the places where it does. At η = 0 the deformed statement for L(s, E) is the
+Riemann hypothesis for L(s, E) itself, which these computations do not give.
 
 ### The window-bound route to RH and GRH
 

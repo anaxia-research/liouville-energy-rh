@@ -1,0 +1,2 @@
+eps = 15/100, Q = 7/2 + 2 eps, T' in [0, 200]: 588310 pieces, largest upper bound of f = -2.919e-10
+RESULT: f < 0 on the whole range

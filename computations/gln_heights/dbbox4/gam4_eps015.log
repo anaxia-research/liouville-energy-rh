@@ -1,0 +1,2 @@
+degree 4: eps = 15/100, Q = 2 + 2 eps, T' in [0, 200]: 1603635 pieces, largest upper bound of f = -1.260e-11
+RESULT: f < 0 on the whole range
