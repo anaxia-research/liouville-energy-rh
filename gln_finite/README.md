@@ -12,8 +12,8 @@ lake env lean Axioms.lean      # prints the axioms of every theorem below (outpu
 Every theorem builds with no `sorry`. Each depends only on `propext` and `Quot.sound`, or on no
 axiom at all (`axioms.txt`); none uses `Classical.choice`.
 
-The paper is *The Deformed Riemann Hypothesis in GL(n)* (formerly *Proof of the Riemann Hypothesis for
-η-Deformed L-Functions in GL(n)*). Statement names below are those of the current version.
+The paper is *Proof of the Grand Riemann Hypothesis and the Conjectures That Follow* (Preprints 202606.1350,
+revision of 21 December 2026). Statement names below are those of this revision.
 
 | Statement of the paper | Lean theorem | What is proved |
 |---|---|---|

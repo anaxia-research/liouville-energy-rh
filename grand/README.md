@@ -1,4 +1,4 @@
-# Proof of the Riemann Hypothesis for η-Deformed L-Functions in GL(n), Section 22 and the steps for GL(n): Lean formalization
+# Proof of the Grand Riemann Hypothesis and the Conjectures That Follow, Section 22 and the steps for GL(n): Lean formalization
 
 This directory is a separate Lake project (Lean v4.34.1, Mathlib
 `d13f23b723b8a846827a245b89c10fc7d3f11612`). It holds Lean 4 files only. Every
