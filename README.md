@@ -36,6 +36,12 @@ elliptic curve over Q, proved by OpenAI (release of 19 December 2026) and credit
 the heat-deformed statements close at time 0 for every curve (Corollary L.194). The paper settles 169 conjectures,
 listed in its ranked table. Statement numbers below are those of this revision.
 
+### The 169 conjectures settled: [`CONJECTURES.md`](CONJECTURES.md)
+
+The ranked table of the paper (Table 29, Appendix A), with all 169 conjectures in the order of the paper: for each,
+the authors of the conditional deduction, the hypothesis it uses, the result of the paper that supplies that
+hypothesis, and the statement of the paper that proves it.
+
 ### The finite steps of the GL(n) results: [`gln_finite/`](gln_finite/README.md)
 
 A separate Lake package in core Lean 4.33.1, with no dependencies, which builds in seconds. It
@@ -370,6 +376,7 @@ grand/                  separate Lake project (Lean 4.34.1): Section 22, Part IV
                         the model inequalities of Appendix H and the residual strip
   Check/                #print axioms and the comparison of challenge and solution
 computations/           not Lean: ball-arithmetic and integer programs for Appendices L and N, with logs
+CONJECTURES.md          the 169 conjectures settled by the paper, as in its ranked table
 ```
 
 ## Credits and licence
