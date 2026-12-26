@@ -1,7 +1,7 @@
-# The 169 conjectures settled
+# The 175 conjectures settled
 
-The paper *Proof of the Grand Riemann Hypothesis and the Conjectures That Follow*, by Deep Bhattacharjee and
-Ushashi Bhattacharya (Preprints 202606.1350, revision of 21 December 2026), lists the conjectures it settles in
+The paper *Proof of the Grand Riemann Hypothesis and Its Closure*, by Deep Bhattacharjee and
+Ushashi Bhattacharya (Preprints 202606.1350, revision of 26 December 2026), lists the conjectures it settles in
 Table 29 of its Appendix A, ordered by significance. The table below reproduces that list. Statement numbers are
 those of this revision.
 
@@ -185,3 +185,9 @@ OpenAI, both credited in the paper.
 | 167 | The uniform window and the elliptic window (Hypotheses L.26 and L.149) for every elliptic curve |  | (E) | Cor. L.194 |
 | 168 | The angular window of the curve of conductor $`32`$, a one-sided bound for Gaussian primes in sectors |  | (E) | Cor. L.194 |
 | 169 | Every elliptic curve over $`\mathbb Q`$ has a nonnegative stamp (Definition 26.5): the Hilbert–Pólya edge is reached for every curve |  | (E) | Cor. L.194 |
+| 170 | Ramanujan's ternary form: the odd positive integers not of the form $`x^{2}+y^{2}+10z^{2}`$ are exactly 3, 7, 21, 31, 33, 43, 67, 79, 87, 133, 217, 219, 223, 253, 307, 391, 679 and 2719 | Ono, Soundararajan 1997 | (E), (G) | Thm. L.198 |
+| 171 | Average analytic rank of elliptic curves over $`\mathbb Q`$ by height at most $`2`$; at most $`\frac32`$ in every family of quadratic twists; the proportion with rank $`\ge R`$ decays faster than exponentially | Brumer 1992; Heath-Brown 2004 | (E) | Cor. L.199 |
+| 172 | Every $`L(s,E)`$ has a zero $`1+i\gamma`$ with $`\vert\gamma\vert\ll1/\log\log N_{E}`$ | Mestre 1986 | (E) | Cor. L.199 |
+| 173 | Ramanujan–Petersson bound $`c(n)\ll n^{1/4+\varepsilon}`$ for weight-$`\frac32`$ eigenforms in Kohnen's plus space attached to elliptic curves of odd squarefree conductor | Kohnen, Zagier 1981; Kohnen 1985 | (E) | Thm. L.201 |
+| 174 | Riemann hypothesis for $`L(s,E/K)`$, $`E/\mathbb Q`$, $`K`$ multiquadratic, and for every abelian variety over $`\mathbb Q`$ isogenous to a product of elliptic curves |  | (E) | Thm. L.203 |
+| 175 | Riemann hypothesis for the Hasse–Weil zeta function of every genus-two curve $`y^{2}=f(x^{2})`$ over $`\mathbb Q`$ | Kani, Rosen 1989 | (E), RH | Cor. L.204 |
