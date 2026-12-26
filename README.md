@@ -39,6 +39,10 @@ listed in its ranked table. Statement numbers below are those of this revision.
 
 ### Closure map beyond the Grand Riemann hypothesis (Subsection L.20, Figure 75)
 
+![Closure map beyond the Grand Riemann hypothesis](closure-map/beyond-grand-rh.png)
+
+The same map as a flowchart:
+
 ```mermaid
 flowchart TD
   A["GRH for Dirichlet L-functions<br/>(Theorem 18.1)"]
