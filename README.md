@@ -1,4 +1,4 @@
-# Proof of the Grand Riemann Hypothesis and the Conjectures That Follow: Lean formalization and programs
+# Proof of the Grand Riemann Hypothesis and Its Closure: Lean formalization and programs
 
 **Deep Bhattacharjee**\* and **Ushashi Bhattacharya**
 
@@ -26,19 +26,51 @@ no `sorry` and depends only on the three standard axioms `propext`,
 
 ## The paper and what is formalized
 
-The paper is *Proof of the Grand Riemann Hypothesis and the Conjectures That Follow*, by Deep Bhattacharjee and
-Ushashi Bhattacharya (Preprints 202606.1350, revision of 21 December 2026; version 9 was titled *Proof of the Grand
-Riemann Hypothesis*). It proves the Riemann hypothesis for every L-function of a finite Galois group over a number
+The paper is *Proof of the Grand Riemann Hypothesis and Its Closure*, by Deep Bhattacharjee and
+Ushashi Bhattacharya (Preprints 202606.1350, revision of 26 December 2026; version 10 was titled *Proof of the Grand
+Riemann Hypothesis and the Conjectures That Follow*). It proves the Riemann hypothesis for every L-function of a finite Galois group over a number
 field, building on the extended Riemann hypothesis of OpenAI, and, for elliptic curves and their symmetric powers,
 the Riemann hypothesis after heat deformation: at time 0.29 for 11a1, 0.33 for its symmetric square in GL(3) and
 0.27 for its symmetric cube in GL(4), and at a time below 1/2 in every degree. With the Riemann hypothesis for every
 elliptic curve over Q, proved by OpenAI (release of 19 December 2026) and credited in the paper as Theorem L.191,
-the heat-deformed statements close at time 0 for every curve (Corollary L.194). The paper settles 169 conjectures,
+the heat-deformed statements close at time 0 for every curve (Corollary L.194). Subsection L.20 goes beyond the
+Grand Riemann hypothesis over finite Galois groups (see the closure map below). The paper settles 175 conjectures,
 listed in its ranked table. Statement numbers below are those of this revision.
 
-### The 169 conjectures settled: [`CONJECTURES.md`](CONJECTURES.md)
+### Closure map beyond the Grand Riemann hypothesis (Subsection L.20, Figure 75)
 
-The ranked table of the paper (Table 29, Appendix A), with all 169 conjectures in the order of the paper: for each,
+```mermaid
+flowchart TD
+  A["GRH for Dirichlet L-functions<br/>(Theorem 18.1)"]
+  B["RH for every L(s,E), E over Q<br/>(OpenAI; Theorem L.191)"]
+  C["Lindelöf for every twist L(s,E^(D))<br/>(Corollary L.195)"]
+  D["Ramanujan's form x²+y²+10z²<br/>(Theorem L.198)"]
+  E["Average analytic rank ≤ 2, twists ≤ 3/2,<br/>low zero (Corollary L.199)"]
+  F["Weight 3/2: c(n) ≪ n^(1/4+ε)<br/>(Theorem L.201)"]
+  G["RH for L(s,E/K), K multiquadratic;<br/>abelian varieties split into elliptic curves (Theorem L.203)"]
+  H["RH for ζ_C, genus two C: y² = f(x²)<br/>(Corollary L.204)"]
+  A --> D
+  B --> D
+  B --> E
+  B --> C --> F
+  B --> G --> H
+  classDef input fill:#F6D5D5,stroke:#C62828,color:#000
+  classDef cons fill:#D6E3F3,stroke:#1F5FA8,color:#000
+  classDef motive fill:#D5E8DA,stroke:#1B6E35,color:#000
+  classDef curve fill:#E5DDF0,stroke:#6A3D9A,color:#000
+  class A,B,C input
+  class D,E,F cons
+  class G motive
+  class H curve
+```
+
+Each arrow is a proof written out in the paper: the cited theorem (Ono–Soundararajan 1997, Heath-Brown 2004,
+Mestre 1986, Kohnen–Zagier 1981 and Kohnen 1985, Kani–Rosen 1989) was proved under exactly the hypotheses in the red
+boxes, which the paper supplies. These steps are not formalized in Lean.
+
+### The 175 conjectures settled: [`CONJECTURES.md`](CONJECTURES.md)
+
+The ranked table of the paper (Table 29, Appendix A), with all 175 conjectures in the order of the paper: for each,
 the authors of the conditional deduction, the hypothesis it uses, the result of the paper that supplies that
 hypothesis, and the statement of the paper that proves it.
 
@@ -376,7 +408,7 @@ grand/                  separate Lake project (Lean 4.34.1): Section 22, Part IV
                         the model inequalities of Appendix H and the residual strip
   Check/                #print axioms and the comparison of challenge and solution
 computations/           not Lean: ball-arithmetic and integer programs for Appendices L and N, with logs
-CONJECTURES.md          the 169 conjectures settled by the paper, as in its ranked table
+CONJECTURES.md          the 175 conjectures settled by the paper, as in its ranked table
 ```
 
 ## Credits and licence
