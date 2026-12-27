@@ -27,17 +27,52 @@ no `sorry` and depends only on the three standard axioms `propext`,
 ## The paper and what is formalized
 
 The paper is *Proof of the Grand Riemann Hypothesis and Its Closure*, by Deep Bhattacharjee and
-Ushashi Bhattacharya (Preprints 202606.1350, revision of 26 December 2026; version 10 was titled *Proof of the Grand
+Ushashi Bhattacharya (Preprints 202606.1350, revision of 27 December 2026; version 10 was titled *Proof of the Grand
 Riemann Hypothesis and the Conjectures That Follow*). It proves the Riemann hypothesis for every L-function of a finite Galois group over a number
 field, building on the extended Riemann hypothesis of OpenAI, and, for elliptic curves and their symmetric powers,
 the Riemann hypothesis after heat deformation: at time 0.29 for 11a1, 0.33 for its symmetric square in GL(3) and
 0.27 for its symmetric cube in GL(4), and at a time below 1/2 in every degree. With the Riemann hypothesis for every
 elliptic curve over Q, proved by OpenAI (release of 19 December 2026) and credited in the paper as Theorem L.191,
 the heat-deformed statements close at time 0 for every curve (Corollary L.194). Subsection L.20 goes beyond the
-Grand Riemann hypothesis over finite Galois groups (see the closure map below). The paper settles 175 conjectures,
-listed in its ranked table. Statement numbers below are those of this revision.
+Grand Riemann hypothesis over finite Galois groups (see the closure map below), and Subsection L.21 proves
+Chebyshev's bias in natural density, the product of Birch and Swinnerton-Dyer at the centre, Mazur's bias and almost
+prime Frobenius traces. Subsection I.3 reads the closure theorem as Bhattacharjee's K-deformed ladder. The paper
+settles 179 conjectures, listed in its ranked table. Statement numbers below are those of this revision.
 
-### Closure map beyond the Grand Riemann hypothesis (Subsection L.20, Figure 75)
+### Closure map of the whole paper
+
+![Closure map of the paper](closure-map/grand-rh-closure-map.png)
+
+Every theorem, proposition, lemma, corollary and definition of the paper, with its dependencies, drawn from the
+TeX source by the program in the Supplementary Files (`closure_map/make_closure_map.py grh`): 785 results, 1396 dependencies, 411 cited works, 30 closure points.
+Pink: the trunk from the final theorem down to the Riemann hypothesis and its generalization, and the closure points
+that rest on no named statement; green: proved results; blue: corollaries and the threads to the cited works along the
+bottom; silver: results that rest on a named statement (abc, Schanuel, the symmetric powers).
+
+### Bhattacharjee's K-deformed ladder (Subsection I.3, Theorem I.5, Corollary I.6, Figure 52)
+
+![Bhattacharjee's K-deformed ladder](closure-map/k-deformed-ladder.png)
+
+A ladder for an L-function is a sequence of sealed window lengths L₀ < L₁ < ⋯; its step constants are
+K_j = L_j/L_{j−1}, so L_r = L₀K₁⋯K_r. The Riemann hypothesis for the L-function holds exactly when it has a ladder
+of infinite total constant, equivalently when the doubling ladder L_j = 2^j L₀ is sealed. The first rungs are proved:
+log 2 for every newform of weight at least 2, log 8 for every elliptic curve over Q (log 10 outside four isogeny
+classes), and 0.1918 for every cuspidal representation of GL(n) in every degree; at each length all but finitely many
+L-functions of each family have a ladder that high. With the Riemann hypothesis for every Artin L-function and every
+elliptic curve, the ladders of GL(1), of the newforms of weight one and of the elliptic curves over Q are infinite.
+
+### New in this revision: Subsection L.21 (rows 176–179)
+
+| Row | Result | Proved under | Supplied by | Paper |
+|---|---|---|---|---|
+| 176 | Chebyshev's bias in natural density: π_{1/2}(x;4,3) > π_{1/2}(x;4,1) and π_{1/2}(x;3,2) > π_{1/2}(x;3,1) for almost all x | Hayani 2025; Sheth 2025 (GRH mod q) | Theorem 18.1 | Thm. L.206 |
+| 177 | ∏_{p≤x} N_p/p ∼ C_E (log x)^{r_E}, with Goldfeld's factor √2, outside a set of finite logarithmic measure | Goldfeld 1982; Sheth (RH for L(E,s)) | Theorem L.191 | Thm. L.207 |
+| 178 | Mazur's bias: Σ_{p≤x} a_p(E)/p = (1/2 − r_E) log log x + c_E + o(1) outside a set of finite logarithmic measure | Sheth 2025 (RH for L(E,s)) | Theorem L.191 | Thm. L.207 |
+| 179 | Almost prime Frobenius traces: ω(\|a_p(E)\|) ≤ 4 and Ω(\|a_p(E)\|) ≤ 5 for ≫ x/log²x primes, and at most (6+o(1))C(E)x/log²x prime traces | Cojocaru, Meyer 2022 (GRH for number fields) | Theorem 22.1 | Thm. L.208 |
+
+These steps are written out in the paper and are not formalized in Lean.
+
+### Closure map beyond the Grand Riemann hypothesis (Subsection L.20, Figure 76)
 
 ![Closure map beyond the Grand Riemann hypothesis](closure-map/beyond-grand-rh.png)
 
@@ -72,9 +107,9 @@ Each arrow is a proof written out in the paper: the cited theorem (Ono–Soundar
 Mestre 1986, Kohnen–Zagier 1981 and Kohnen 1985, Kani–Rosen 1989) was proved under exactly the hypotheses in the red
 boxes, which the paper supplies. These steps are not formalized in Lean.
 
-### The 175 conjectures settled: [`CONJECTURES.md`](CONJECTURES.md)
+### The 179 conjectures settled: [`CONJECTURES.md`](CONJECTURES.md)
 
-The ranked table of the paper (Table 29, Appendix A), with all 175 conjectures in the order of the paper: for each,
+The ranked table of the paper (Table 29, Appendix A), with all 179 conjectures in the order of the paper: for each,
 the authors of the conditional deduction, the hypothesis it uses, the result of the paper that supplies that
 hypothesis, and the statement of the paper that proves it.
 
@@ -412,7 +447,8 @@ grand/                  separate Lake project (Lean 4.34.1): Section 22, Part IV
                         the model inequalities of Appendix H and the residual strip
   Check/                #print axioms and the comparison of challenge and solution
 computations/           not Lean: ball-arithmetic and integer programs for Appendices L and N, with logs
-CONJECTURES.md          the 175 conjectures settled by the paper, as in its ranked table
+CONJECTURES.md          the 179 conjectures settled by the paper, as in its ranked table
+closure-map/            the closure map of the whole paper, the ladder figure and the map of Subsection L.20
 ```
 
 ## Credits and licence
