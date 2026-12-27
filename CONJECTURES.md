@@ -1,7 +1,7 @@
-# The 175 conjectures settled
+# The 179 conjectures settled
 
 The paper *Proof of the Grand Riemann Hypothesis and Its Closure*, by Deep Bhattacharjee and
-Ushashi Bhattacharya (Preprints 202606.1350, revision of 26 December 2026), lists the conjectures it settles in
+Ushashi Bhattacharya (Preprints 202606.1350, revision of 27 December 2026), lists the conjectures it settles in
 Table 29 of its Appendix A, ordered by significance. The table below reproduces that list. Statement numbers are
 those of this revision.
 
@@ -191,3 +191,7 @@ OpenAI, both credited in the paper.
 | 173 | Ramanujan–Petersson bound $`c(n)\ll n^{1/4+\varepsilon}`$ for weight-$`\frac32`$ eigenforms in Kohnen's plus space attached to elliptic curves of odd squarefree conductor | Kohnen, Zagier 1981; Kohnen 1985 | (E) | Thm. L.201 |
 | 174 | Riemann hypothesis for $`L(s,E/K)`$, $`E/\mathbb Q`$, $`K`$ multiquadratic, and for every abelian variety over $`\mathbb Q`$ isogenous to a product of elliptic curves |  | (E) | Thm. L.203 |
 | 175 | Riemann hypothesis for the Hasse–Weil zeta function of every genus-two curve $`y^{2}=f(x^{2})`$ over $`\mathbb Q`$ | Kani, Rosen 1989 | (E), RH | Cor. L.204 |
+| 176 | Chebyshev's bias in natural density: $`\pi_{1/2}(x;4,3)>\pi_{1/2}(x;4,1)`$ and $`\pi_{1/2}(x;3,2)>\pi_{1/2}(x;3,1)`$ for almost all $`x`$; for every $`q`$, $`\pi_{1/2}(x;q,a)-\pi_{1/2}(x;q,b)=-\mathcal M(q;a,b)\log\log x+C+o(1)`$ for almost all $`x`$ | Hayani 2025; Sheth 2025 | (G) | Thm. L.206 |
+| 177 | The asymptotic of Birch and Swinnerton-Dyer: $`\prod_{p\le x}N_{p}/p\sim C_{E}(\log x)^{r_{E}}`$, with Goldfeld's factor $`\sqrt2`$ in $`C_{E}`$, outside a set of finite logarithmic measure, for every $`E`$ over $`\mathbb Q`$ | Goldfeld 1982; Sheth 2023 | (E) | Thm. L.207 |
+| 178 | Mazur's bias: $`\sum_{p\le x}a_{p}(E)/p=(\frac12-r_{E})\log\log x+c_{E}+o(1)`$ outside a set of finite logarithmic measure; positive traces prevail in rank $`0`$, negative traces in positive rank | Sheth 2025 | (E) | Thm. L.207 |
+| 179 | Almost prime Frobenius traces: for $`E`$ without CM and $`C(E)>0`$, $`\vert a_{p}(E)\vert`$ has at most four distinct prime factors, and at most five counted with multiplicity, for $`\gg x/\log^{2}x`$ primes $`p\le x`$; at most $`(6+o(1))C(E)x/\log^{2}x`$ primes with $`\vert a_{p}(E)\vert`$ prime | Cojocaru, Meyer 2022 | (O) | Thm. L.208 |
