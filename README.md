@@ -39,6 +39,8 @@ Chebyshev's bias in natural density, the product of Birch and Swinnerton-Dyer at
 prime Frobenius traces. Subsection I.3 reads the closure theorem as Bhattacharjee's K-deformed ladder. The paper
 settles 179 conjectures, listed in its ranked table. Statement numbers below are those of this revision.
 
+This revision was accepted by Preprints.org (submission 253013) and is published on alphaXiv: [alphaxiv.org/abs/2612.proof-grand-riemann-hypothesis-and-its-closure](https://www.alphaxiv.org/abs/2612.proof-grand-riemann-hypothesis-and-its-closure).
+
 ### Closure map of the whole paper
 
 ![Closure map of the paper](closure-map/grand-rh-closure-map.png)
